@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Communications Midterm Study Guide — Dr. Fayeq (Lectures 2–23)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+              925: '#0d1322',
+              950: '#080c16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.65rem 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.25rem; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    /* View Mode Toggles */
+    body.mode-eli5 .math-block { display: none !important; }
+    body.mode-eli5 .dual-grid { grid-template-columns: 1fr !important; }
+    body.mode-math .eli5-block { display: none !important; }
+    body.mode-math .dual-grid { grid-template-columns: 1fr !important; }
+  </style>
+</head>
+<body class="bg-stone-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-stone-50/90 dark:bg-slate-925/90 border-b border-stone-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" aria-label="Toggle Table of Contents" class="lg:hidden p-2 rounded-xl bg-stone-200/70 dark:bg-slate-800 hover:bg-stone-300 dark:hover:bg-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">MIDTERM PREP</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Slides 1–94 • Lectures 2–23</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Mobile Communications — Dr. Fayeq</h1>
+        </div>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Filter formulas, examples, Fresnel, GSM, Doppler..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-slate-400" />
+        <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
+      </div>
+
+      <!-- Right: Study Mode Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="inline-flex rounded-xl p-1 bg-stone-200/80 dark:bg-slate-800/90 border border-stone-300/70 dark:border-slate-700/80 text-xs font-semibold" role="group" aria-label="Study View Mode">
+          <button data-mode="both" class="mode-btn px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">Side-by-Side</button>
+          <button data-mode="eli5" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">ELI5 Only</button>
+          <button data-mode="math" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Math & Formulas</button>
+        </div>
+
+        <button id="themeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-xl bg-stone-200/80 dark:bg-slate-800 hover:bg-stone-300 dark:hover:bg-slate-700 border border-stone-300/70 dark:border-slate-700 transition">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Collapsible / Sticky Sidebar Table of Contents -->
+    <aside id="sidebar" class="fixed lg:sticky top-[61px] left-0 z-30 h-[calc(100vh-61px)] w-80 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-stone-50 dark:bg-slate-925 border-r border-stone-200 dark:border-slate-800 flex flex-col">
+      <!-- Progress Header -->
+      <div class="p-4 border-b border-stone-200 dark:border-slate-800">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Midterm Mastery Progress</span>
+          <span id="progressText" class="font-mono text-amber-600 dark:text-amber-400">0 / 10 Modules (0%)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-stone-200 dark:bg-slate-800 overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Check off modules as you master them</span>
+          <button id="resetProgress" class="hover:underline text-rose-500 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm">
+        <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Part I: Large-Scale Propagation</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-1" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-1" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">1. EM Spectrum & Jordan Carriers</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 2 • Slides 1–2</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-2" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-2" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">2. Free-Space Model & Friis Eq.</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 3 • Slides 5–9 • Ex 3.1, 3.2</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-3" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-3" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">3. Antenna Matching & 3 Mechanisms</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 4 • Slides 10–14 • Ex 3.3</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-4" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-4" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">4. Two-Ray Ground Reflection</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 5 • Slides 15–20 • Ex 3.6</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-5" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-5" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5. Fresnel Zones & Knife-Edge Diff.</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 6–9 • Slides 20–34 • Ex 3.7, 3.8 &amp; Proof</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-6" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-6" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">6. Scattering, Roughness & RCS</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 10 • Slides 35–39</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Part II: Small-Scale Fading</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-7" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-7" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">7. Doppler Shift & Impulse Response</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 11–12 • Slides 40–47</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-8" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-8" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">8. Delay Spread, $B_c$ & Coherence $T_c$</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 13–15 • Slides 48–57</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-9" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-9" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">9. 4 Fading Types & Rayleigh/Ricean</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 16–17 • Slides 58–71</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Part III: Multiple Access & GSM</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-slate-800/70 transition">
+          <input type="checkbox" data-module="mod-10" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-10" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">10. FDD/TDD, FDMA/TDMA & GSM</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lec 18–23 • Slides 72–94</div>
+          </a>
+        </div>
+
+        <div class="pt-3">
+          <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold text-xs transition">
+            <span>⚡ Rapid Formula & Trap Cheat Sheet</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Study Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 space-y-10 max-w-5xl mx-auto">
+
+      <!-- Welcome / Exam Strategy Banner -->
+      <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 text-white p-6 sm:p-7 border border-slate-700/80 shadow-lg">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+              <span>🎯 Complete 94-Slide Coverage • Ready for Saturday</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Everything Dr. Fayeq Covers — Decoded</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Every slide from <strong>Lecture 2 to Lecture 23</strong> is broken into <span class="text-sky-300 font-semibold">ELI5 Intuition</span> (crystal-clear mental models) and <span class="text-amber-300 font-semibold">Exam Formulas & Worked Examples</span>, paired with interactive calculators and warnings about specific typos in the lecture slides.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0 w-full sm:w-auto">
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-slate-400">Speed of Light</div>
+              <div class="font-mono font-bold text-amber-300 text-sm">$c = 3 \times 10^8\text{ m/s}$</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-slate-400">Free-Space Impedance</div>
+              <div class="font-mono font-bold text-sky-300 text-sm">$\eta = 120\pi \approx 377\,\Omega$</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-slate-400">dBm vs dBW</div>
+              <div class="font-mono font-bold text-emerald-300 text-sm">$\text{dBm} = \text{dBW} + 30$</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-slate-400">Free-Space vs Two-Ray</div>
+              <div class="font-mono font-bold text-rose-300 text-sm">$1/d^2 \;\to\; 1/d^4$</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- No Search Results Message -->
+      <div id="noResults" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+        <p class="text-lg font-bold">No matching topics or formulas found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for keywords like "Fresnel", "GSM", "dBm", "Doppler", or "Rayleigh".</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 1: LECTURE 2                                                 -->
+      <!-- =================================================================== -->
+      <article id="mod-1" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lecture 2 • Slides 1–2</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">1. Electromagnetic Spectrum & Jordanian Mobile Carriers</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-1" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- ELI5 Intuition -->
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="flex items-center gap-2 text-sky-700 dark:text-sky-300 font-bold text-sm">
+              <span>💡 ELI5 Intuition</span>
+            </div>
+            <p class="text-sm leading-relaxed">
+              Think of communication like sending notes. <strong>Wired</strong> (fiber, coax, copper) is like passing a note along a string tied between two tin cans. <strong>Wireless / Broadcast</strong> is like shouting through the air—mobile phones use the <strong>microwave</strong> slice of the invisible radio spectrum.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Why antenna size depends on frequency:</strong> Lower frequencies (like Zain & Orange at 900 MHz) have <em>longer</em> waves—like big ocean swells—so your phone needs a slightly longer internal antenna (at least $\lambda/4 \approx 8.25\text{ cm}$). Higher frequencies (like Umniah at 1800 MHz) pack twice as many waves into each second, so each wave is half as long, letting the antenna shrink in half ($\approx 4.125\text{ cm}$)!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Large-Scale vs. Small-Scale Fading:</strong> Walking 500 meters away from a cell tower makes your signal gradually fade away (<em>large-scale</em>). Taking just <em>one half-step</em> ($16\text{ cm}$) behind a metal pole makes reflected echoes cancel each other out abruptly (<em>small-scale</em>).
+            </p>
+          </div>
+
+          <!-- Exam Formula & Math -->
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm">
+              <span>📐 Exam Formulas & Carrier Numbers</span>
+            </div>
+            <ul class="text-sm space-y-2 leading-relaxed">
+              <li><strong>Transmission Media Categories:</strong>
+                <br>• <em>Guided (Wired):</em> Twisted pair, Coaxial cable, Optical fiber.
+                <br>• <em>Unguided (Broadcast):</em> Radio, Microwave (Mobile cellular), Satellite, Infrared (IR).
+              </li>
+              <li><strong>Fundamental Wavelength Relation & Quarter-Wave Antenna Rule:</strong>
+                $$\lambda = \frac{c}{f}, \qquad h_{\text{ant, min}} \ge \frac{\lambda}{4}$$
+              </li>
+              <li><strong>Jordanian Mobile Carriers (Exam Favorite!):</strong>
+                <div class="mt-2 overflow-x-auto">
+                  <table class="w-full text-xs border-collapse border border-stone-300 dark:border-slate-700">
+                    <thead class="bg-stone-100 dark:bg-slate-800">
+                      <tr>
+                        <th class="p-2 border border-stone-300 dark:border-slate-700 text-left">Carrier</th>
+                        <th class="p-2 border border-stone-300 dark:border-slate-700">Frequency $f$</th>
+                        <th class="p-2 border border-stone-300 dark:border-slate-700">Wavelength $\lambda$</th>
+                        <th class="p-2 border border-stone-300 dark:border-slate-700">Min Antenna ($\lambda/4$)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="font-mono">
+                      <tr>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 font-sans font-semibold">Zain &amp; Orange</td>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 text-center">$900\text{ MHz}$</td>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 text-center">$\frac{1}{3}\text{ m} \approx 33.3\text{ cm}$</td>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 text-center text-emerald-600 dark:text-emerald-400">$8.25\text{ cm}$</td>
+                      </tr>
+                      <tr>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 font-sans font-semibold">Umniah</td>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 text-center">$1800\text{ MHz}$</td>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 text-center">$\frac{1}{6}\text{ m} \approx 16.5\text{ cm}$</td>
+                        <td class="p-2 border border-stone-300 dark:border-slate-700 text-center text-emerald-600 dark:text-emerald-400">$4.125\text{ cm}$</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li><strong>Propagation Scale Definitions:</strong>
+                <br>• <em>Large-Scale Models:</em> Predict mean signal strength over $100\text{s}–1000\text{s}$ of meters (coverage estimation).
+                <br>• <em>Small-Scale (Fading) Models:</em> Characterize rapid amplitude/phase fluctuations over a few wavelengths ($\lambda$) or seconds.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 2: LECTURE 3                                                 -->
+      <!-- =================================================================== -->
+      <article id="mod-2" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lecture 3 • Slides 5–9</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">2. Free-Space Propagation Model &amp; Friis Equation</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-2" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- ELI5 -->
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              Imagine turning on a naked light bulb in empty outer space (no walls, no ground, no clouds). The light spreads outward like an inflating soap bubble of surface area $4\pi d^2$. When the bubble's radius doubles ($2d$), the same light stretches over $4\times$ the area—so your receiver captures $\frac{1}{4}$ as much power ($1/d^2$ law!).
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Antenna Gain ($G$) &amp; Effective Aperture ($A_e$):</strong> Putting a reflector behind the bulb focuses the beam instead of wasting energy into space—that's antenna gain $G$. At the receiving end, $A_e$ is the invisible "butterfly net" area your antenna uses to scoop radio energy out of the air.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Far-Field ($d_f$) Rule:</strong> You can't measure the brightness of a giant stadium floodlight while pressing your eyeball against the glass ($d \approx 0$ gives infinite power!). You have to step back beyond the <em>Fraunhofer distance</em> $d_f = 2D^2/\lambda$ before the wave settles into a clean expanding sphere.
+            </p>
+          </div>
+
+          <!-- Math -->
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Exact Equations &amp; Conversions</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Friis Free-Space Equation:</strong></p>
+              $$P_r(d) = \frac{P_t G_t G_r \lambda^2}{(4\pi)^2 d^2 L}$$
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                $P_t$: transmitted power (W), $G_t, G_r$: dimensionless linear gains ($G_{\text{isotropic}} = 1$), $\lambda = c/f = cT$: wavelength (m), $d$: T-R separation (m), $L \ge 1$: system hardware loss factor ($L=1$ means no hardware losses).
+              </p>
+              <p><strong>Antenna Gain &amp; Effective Aperture:</strong></p>
+              $$G = \frac{4\pi A_e}{\lambda^2} \implies A_e = \frac{G \lambda^2}{4\pi}$$
+              <p><strong>Free-Space Path Loss (in dB):</strong></p>
+              $$P_L(\text{dB}) = 10\log_{10}\!\left(\frac{P_t}{P_r(d)}\right) = -10\log_{10}\!\left(\frac{G_t G_r \lambda^2}{(4\pi)^2 d^2 L}\right)$$
+              <p><strong>Far-Field (Fraunhofer) Distance ($d > d_f$ required!):</strong></p>
+              $$d_f = \frac{2D^2}{\lambda} \qquad (d_f \gg D \text{ and } d_f \gg \lambda)$$
+              <p><strong>Reference Distance Scaling ($d \ge d_0 \ge d_f$):</strong></p>
+              $$P_r(d) = P_r(d_0)\left(\frac{d_0}{d}\right)^2 \;\Longleftrightarrow\; P_r(d)\,[\text{dBm}] = 10\log_{10} P_r(d_0) + 20\log_{10}\!\left(\frac{d_0}{d}\right)$$
+              <p><strong>Power Density &amp; Electric Field Relation:</strong></p>
+              $$P_d = \frac{P_t G_t}{4\pi d^2} = \frac{|E|^2}{\eta}, \qquad \eta = R_{fs} = 120\pi \approx 377\,\Omega$$
+              $$P_r(d) = P_d A_{er} = \frac{|E|^2 G_r \lambda^2}{480\pi^2}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Examples 3.1 & 3.2 -->
+        <div class="rounded-2xl p-5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-3">
+          <div class="font-bold text-sm text-emerald-700 dark:text-emerald-300">✅ Step-by-Step Worked Examples (Slides 7–8)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-200/60 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">Example 3.1 — Far-Field Distance</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Given:</strong> Circular antenna $D = 1\text{ m}$, $f = 900\text{ MHz}$.</p>
+              <p class="text-xs mt-1.5 font-mono">
+                1. $\lambda = \frac{3\times 10^8}{900\times 10^6} = \frac{1}{3}\text{ m} \approx 0.333\text{ m}$<br/>
+                2. $d_f = \frac{2D^2}{\lambda} = \frac{2(1)^2}{1/3} = \mathbf{6\text{ m}}$
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-200/60 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">Example 3.2 — Friis Power &amp; Scaling</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Given:</strong> $P_t = 50\text{ W}$, $f_c = 900\text{ MHz}$ ($\lambda = 1/3\text{ m}$), $G_t = G_r = 1$, $L = 1$.</p>
+              <p class="text-xs mt-1.5 font-mono leading-relaxed">
+                (a) $P_t(\text{dBm}) = 10\log(50 \times 10^3) = \mathbf{47\text{ dBm}}$<br/>
+                (b) $P_t(\text{dBW}) = 10\log(50) = \mathbf{17\text{ dBW}}$ (notice $47 - 17 = 30$)<br/>
+                (c) $P_r(100\text{ m}) = \frac{50(1)(1)(1/3)^2}{(4\pi)^2(100)^2(1)} = \mathbf{3.5\times 10^{-6}\text{ W}} = \mathbf{-24.5\text{ dBm}}$<br/>
+                (d) $P_r(10\text{ km}) = -24.5\text{ dBm} + 20\log\!\left(\frac{100}{10000}\right) = -24.5 - 40 = \mathbf{-64.5\text{ dBm}}$ ($3.5\times 10^{-10}\text{ W}$)
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 3: LECTURE 4                                                 -->
+      <!-- =================================================================== -->
+      <article id="mod-3" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lecture 4 • Slides 10–14</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">3. Antenna Matching, E-Field Voltage &amp; 3 Propagation Mechanisms</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-3" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Impedance Matching ($R_{\text{ant}} = R_{\text{rec}}$):</strong> Your antenna acts like a tiny battery with internal resistance $R_{\text{ant}}$. To squeeze the maximum possible power into your phone's receiver circuit, the receiver's resistance must match ($R_{\text{rec}} = R_{\text{ant}}$). Because the two equal resistors form a voltage divider, the receiver sees <em>half</em> the antenna's open-circuit voltage ($V_{\text{rec}} = V_{\text{ant}}/2$).
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The 3 Ways Waves Travel in Real Cities:</strong>
+              <br>1. <strong>Reflection (Giant Mirror):</strong> Wave hits something much <em>bigger</em> than $\lambda$ (ground, skyscrapers, walls) and bounces off.
+              <br>2. <strong>Diffraction (Bending Around Corners):</strong> Wave hits a sharp rooftop edge and bends into the shadow behind the building—this is why your phone still works around corners without line-of-sight!
+              <br>3. <strong>Scattering (Disco Ball):</strong> Wave hits objects much <em>smaller</em> than $\lambda$ or rough surfaces (tree leaves, street signs, lamp posts) and sprays energy in every direction.
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Matching Formulas &amp; Mechanism Definitions</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Maximum Power Transfer (Matched Load $R_{\text{rec}} = R_{\text{ant}}$):</strong></p>
+              $$V_{\text{rec}} = \frac{V_{\text{ant}}}{2} \implies P_r(d) = \frac{|V_{\text{rec}}|^2}{R_{\text{rec}}} = \frac{|V_{\text{ant}}|^2}{4 R_{\text{ant}}}$$
+              <p><strong>Worked Example 3.3 (Slide 11):</strong></p>
+              <div class="p-3 rounded-xl bg-stone-100 dark:bg-slate-800/80 text-xs font-mono space-y-1">
+                <div><strong>Given:</strong> $d = 10\text{ km}$, $P_t = 50\text{ W}$, $f_c = 900\text{ MHz}$ ($\lambda = 1/3\text{ m}$), $G_t = 1$, $G_r = 2$, $R_{\text{ant}} = 50\,\Omega$.</div>
+                <div>(a) $P_r = \frac{50(1)(2)(1/3)^2}{(4\pi)^2(10^4)^2} = \mathbf{7\times 10^{-10}\text{ W}}$ ($-61.5\text{ dBm}$)</div>
+                <div>(b) $|E| = \sqrt{\frac{P_r \cdot 480\pi^2}{G_r \lambda^2}} = \sqrt{\frac{7\times 10^{-10}\cdot 480\pi^2}{2(1/3)^2}} = \mathbf{0.0039\text{ V/m}}$</div>
+                <div>(c) $|V_{\text{ant}}| = \sqrt{4 R_{\text{ant}} P_r} = \sqrt{4(50)(7\times 10^{-10})} = \mathbf{0.374\text{ mV}}$</div>
+              </div>
+              <p class="pt-1"><strong>Three Propagation Mechanisms Comparison:</strong></p>
+              <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
+                <li>• <strong>Reflection:</strong> Object dimensions $\gg \lambda$ (Earth surface, buildings, walls).</li>
+                <li>• <strong>Diffraction:</strong> Sharp edges/irregularities; bends wave into shadow region (NLOS).</li>
+                <li>• <strong>Scattering:</strong> Object dimensions $\ll \lambda$ or rough surfaces (foliage, street signs, lamp posts).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 4: LECTURE 5 + INTERACTIVE FREE-SPACE VS TWO-RAY CALCULATOR  -->
+      <!-- =================================================================== -->
+      <article id="mod-4" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lecture 5 • Slides 15–20</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">4. Two-Ray Ground Reflection Model</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-4" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              In real life, a cell tower isn't floating in empty space—it stands above the ground! So two copies of the signal reach your phone: one travels straight through the air (<strong>Direct LOS</strong>), and a second bounces off the asphalt road (<strong>Ground Reflected</strong>).
+            </p>
+            <p class="text-sm leading-relaxed">
+              When a radio wave grazes the flat ground, it flips upside down ($180^\circ$ phase shift, $\Gamma = -1$). Far away from the tower ($d \gg h_t h_r$), the two paths are almost identical in length, so the upside-down ground wave <em>nearly cancels</em> the direct wave! That partial cancellation makes the signal drop much faster: <strong>$1/d^4$ instead of $1/d^2$</strong> (40 dB per decade instead of 20 dB per decade).
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Bonus takeaway:</strong> Raising the tower height ($h_t$) or your phone height ($h_r$) separates the two rays so they cancel less—increasing received power by $h_t^2 h_r^2$!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Two-Ray Equations &amp; Example 3.6</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Total Electric Field (Far Distance Approximation):</strong></p>
+              $$E_{\text{TOT}} = E_{\text{LOS}} + E_g \approx \frac{4\pi E_0 d_0 h_t h_r}{\lambda d^2} \quad (\text{V/m})$$
+              <p><strong>Two-Ray Received Power ($1/d^4$ Law — Independent of $\lambda$!):</strong></p>
+              $$P_r(d) = \frac{P_t G_t G_r h_t^2 h_r^2}{d^4}$$
+              <p><strong>Two-Ray Path Loss (dB):</strong></p>
+              $$P_L(\text{dB}) = 40\log_{10}(d) - 10\log_{10}(G_t) - 10\log_{10}(G_r) - 20\log_{10}(h_t) - 20\log_{10}(h_r)$$
+              <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-xs font-mono space-y-1">
+                <div class="font-sans font-bold text-emerald-700 dark:text-emerald-300">Worked Example 3.6 (Slides 18–19):</div>
+                <div><strong>Given:</strong> $d = 5\text{ km}$, $\lambda/4$ monopole ($G_r = 2.55\text{ dB} \implies G_r = 10^{0.255} = 1.8$), $E_0 = 10^{-3}\text{ V/m}$ at $d_0 = 1\text{ km}$, $f_c = 900\text{ MHz}$ ($\lambda = 1/3\text{ m}$), $h_t = 50\text{ m}$, $h_r = 1.5\text{ m}$.</div>
+                <div>(a) Antenna length $L = \lambda/4 = (1/3)/4 = \mathbf{8.333\text{ cm}}$</div>
+                <div>(b) $|E_{\text{TOT}}| = \frac{4\pi (10^{-3})(1000)(50)(1.5)}{(1/3)(5000)^2} = \mathbf{113.1\;\mu\text{V/m}}$</div>
+                <div>(c) $P_r(5000) = \frac{(113.1\times 10^{-6})^2 (1.8)(1/3)^2}{480\pi^2} = \mathbf{5.4\times 10^{-13}\text{ W}} = \mathbf{-122.68\text{ dBW}}$</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 1: Free-Space vs Two-Ray -->
+        <div class="rounded-2xl p-5 bg-stone-50 dark:bg-slate-900/90 border border-amber-500/40 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-amber-700 dark:text-amber-300">🧮 Interactive Calculator: Free-Space vs. Two-Ray Propagation</h4>
+            <span class="text-[11px] font-mono text-slate-500">Test Example 3.2 &amp; Two-Ray scaling live</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">$P_t$ (Watts)</label>
+              <input id="calc_pt" type="number" value="50" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$f_c$ (MHz)</label>
+              <input id="calc_fc" type="number" value="900" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Distance $d$ (m)</label>
+              <input id="calc_d" type="number" value="5000" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$G_t$ / $G_r$ (linear)</label>
+              <div class="flex gap-1">
+                <input id="calc_gt" type="number" value="1" step="any" class="w-1/2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+                <input id="calc_gr" type="number" value="1.8" step="any" class="w-1/2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$h_t$ (m)</label>
+              <input id="calc_ht" type="number" value="50" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$h_r$ (m)</label>
+              <input id="calc_hr" type="number" value="1.5" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div id="calc_prop_out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono pt-1"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 5: LECTURES 7–9 + INTERACTIVE FRESNEL / KNIFE-EDGE TOOL      -->
+      <!-- =================================================================== -->
+      <article id="mod-5" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lectures 6–9 • Slides 20–34</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5. Fresnel Zones &amp; Knife-Edge Diffraction</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-5" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Fresnel Zones (Football-Shaped Air Tunnels):</strong> Radio waves don't travel along an infinitely thin laser beam—they travel inside a fat 3D rugby-ball (ellipsoid) tunnel stretching between the transmitter and receiver!
+            </p>
+            <p class="text-sm leading-relaxed">
+              Think of concentric onion layers around the direct line-of-sight: the 1st Fresnel zone ($n=1$) is where a bent path is $\lambda/2$ longer than the direct path; the $n$-th zone has excess path $n\lambda/2$. Odd zones ($n=1, 3, 5$) reinforce the signal; even zones ($n=2, 4$) subtract from it.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The Sign of $h$ and $v$:</strong>
+              <br>• <strong>$h &gt; 0, v &gt; 0$ (Mountain pokes ABOVE the line):</strong> Line-of-sight is blocked! Big diffraction loss.
+              <br>• <strong>$h = 0, v = 0$ (Mountain tip TOUCHES the line):</strong> Grazing incidence—you automatically lose half the wave's energy, which equals <strong>6 dB loss</strong> ($G_{\text{diff}} = -6\text{ dB}$)!
+              <br>• <strong>$h &lt; 0, v &lt; 0$ (Mountain stays BELOW the line):</strong> Clear line-of-sight! Once $v \le -1$, loss is practically $0\text{ dB}$.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Why Odd &amp; Even Fresnel Zones Cancel or Boost (Lecture 6):</strong> Every extra $\lambda/2$ of path detour adds $\pi$ radians ($180^\circ$) of phase lag—flipping the wave upside down! So the 1st Fresnel zone ($\Delta_{10} = \lambda/2$, $\phi_{10} = \pi$) arrives out of phase with the direct ray: if direct amplitude is $a$ and diffracted is $b &lt; a$, they subtract to $(a - b)$ (destructive interference). Moving to the next zone adds another $\pi$ ($2\pi$ total), flipping it back in phase!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Diffraction Geometry, $v$-Parameter &amp; Lee's Formula</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Excess Path Length ($\Delta$), Phase Shift ($\phi$) &amp; $n$-th Fresnel Zone Radius ($r_n$) (Lecture 6):</strong></p>
+              $$\Delta \approx \frac{h^2 (d_1 + d_2)}{2 d_1 d_2} = \frac{n\lambda}{2} \implies r_n = \sqrt{\frac{n \lambda d_1 d_2}{d_1 + d_2}}$$
+              $$\phi = \frac{t_1}{T}2\pi = \frac{\Delta}{\lambda}2\pi = \frac{\pi h^2 (d_1 + d_2)}{\lambda d_1 d_2} = \frac{\pi}{2}v^2$$
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                <strong>Zone-to-Zone Interference (Lec 6, Slide 4):</strong> Successive zones differ by $\Delta_{n,n-1} = L_n - L_{n-1} = \frac{\lambda}{2} \implies \phi_{n,n-1} = \frac{\lambda/2}{\lambda}2\pi = \pi\text{ rad}$ ($180^\circ$). Combining direct path ($a$) + 1st diffracted path ($b &lt; a$, phase $\pi$) yields destructive amplitude $(a - b)$.
+              </p>
+              <p><strong>Small-Angle Geometry &amp; Fresnel-Kirchhoff Parameter ($v$) ($d_1, d_2 \gg h$):</strong></p>
+              $$\tan\beta = \frac{h}{d_1} \approx \beta, \quad \tan\gamma = \frac{h}{d_2} \approx \gamma \implies \alpha = \beta + \gamma \approx \frac{h(d_1 + d_2)}{d_1 d_2}$$
+              $$v = h \sqrt{\frac{2(d_1 + d_2)}{\lambda d_1 d_2}} = \alpha \sqrt{\frac{2 d_1 d_2}{\lambda (d_1 + d_2)}}$$
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                <strong>Unequal Antenna Heights ($h_t \ne h_r$, Lec 6 Slide 3):</strong> Shift reference line to $R_X$ ($h_r$) so $T_X$ sits at $(h_t - h_r)$ and obstacle tip sits at $(h_{\text{obs}} - h_r)$; compute $\beta, \gamma$ from these shifted heights to get $\alpha = \beta + \gamma$.
+              </p>
+              <p><strong>Diffraction Gain &amp; Loss (Lee's Piecewise Approximations — given in exam):</strong></p>
+              $$\text{Loss}_{\text{diff}}(\text{dB}) = -G_{\text{diff}}(\text{dB}) = -20\log_{10}|F(v)|$$
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono bg-stone-100 dark:bg-slate-800/80 p-2.5 rounded-xl">
+                <div>$v \le -1$: $G_{\text{diff}} = 0\text{ dB}$</div>
+                <div>$-1 \le v \le 0$: $20\log(0.5 - 0.62v)$</div>
+                <div>$0 \le v \le 1$: $20\log(0.5 e^{-0.95v})$</div>
+                <div>$1 \le v \le 2.4$: $20\log(0.4 - \sqrt{0.1184 - (0.38-0.1v)^2})$</div>
+                <div class="sm:col-span-2">$v &gt; 2.4$: $G_{\text{diff}} = 20\log(0.225 / v)$</div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400"><em>Multiple Knife-Edge Diffraction (Slide 34):</em> Multiple obstacles along a path are approximated by replacing them with a single equivalent knife edge.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lecture 6 Proof + Worked Examples 3.7 & 3.8 + Book Error Warning -->
+        <div class="rounded-2xl p-5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-4">
+          <div class="font-bold text-sm text-emerald-700 dark:text-emerald-300">✅ Lecture 6 Proof &amp; Worked Examples 3.7–3.8 (Slides 20–33)</div>
+          <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200/60 dark:border-slate-800 text-xs font-mono space-y-1">
+            <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">Lecture 6 Assignment 2 Proof — Show that $\phi = \frac{\pi}{2}v^2$</div>
+            <div>1. From diffraction geometry: $\Delta \approx \frac{h^2(d_1 + d_2)}{2 d_1 d_2}$ and $\phi = \frac{\Delta}{\lambda}2\pi = \frac{\pi h^2(d_1 + d_2)}{\lambda d_1 d_2}$.</div>
+            <div>2. Square the Fresnel-Kirchhoff parameter $v = h\sqrt{\frac{2(d_1 + d_2)}{\lambda d_1 d_2}}$: $\;v^2 = \frac{2 h^2 (d_1 + d_2)}{\lambda d_1 d_2}$.</div>
+            <div>3. Substitute $\frac{h^2(d_1 + d_2)}{\lambda d_1 d_2} = \frac{v^2}{2}$ into $\phi$: $\;\phi = \pi \left(\frac{v^2}{2}\right) = \mathbf{\frac{\pi}{2}v^2}$ (Q.E.D.).</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200/60 dark:border-slate-800 space-y-1.5 font-mono">
+              <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">Example 3.7 ($\lambda = 1/3\text{ m}$, $d_1 = d_2 = 1\text{ km}$)</div>
+              <div><strong>(a) $h = +25\text{ m}$ (above LOS):</strong><br/>
+                $v = 25\sqrt{\frac{2(2000)}{(1/3)(10^6)}} = \mathbf{2.74} \implies G_{\text{diff}} = 20\log(0.225/2.74) = \mathbf{-21.7\text{ dB}}$ ($\text{Loss} \approx \mathbf{22\text{ dB}}$).<br/>
+                $n = \frac{2\Delta}{\lambda} = \frac{h^2(d_1+d_2)}{\lambda d_1 d_2} = \frac{625(2000)}{(1/3)(10^6)} = \mathbf{3.75} \implies$ blocks first 3 Fresnel zones!
+              </div>
+              <div><strong>(b) $h = 0\text{ m}$ (on LOS):</strong><br/>
+                $v = 0 \implies G_{\text{diff}} = 20\log(0.5) = \mathbf{-6\text{ dB}}$ ($\text{Loss} = \mathbf{6\text{ dB}}$), $n = 0$ (middle of 1st FZ).
+              </div>
+              <div><strong>(c) $h = -25\text{ m}$ (below LOS):</strong><br/>
+                $v = \mathbf{-2.74} \implies G_{\text{diff}} \approx \mathbf{0\text{ dB}}$ (slide graph reads $\approx -1\text{ dB}$, negligible loss).
+              </div>
+              <div class="mt-2 p-2 rounded-lg bg-rose-500/15 border border-rose-500/30 font-sans text-rose-700 dark:text-rose-300">
+                <strong>⚠️ Slide 30 Textbook Error Alert:</strong> The textbook solution for part (c) falsely states <em>"blocks the first three Fresnel zones"</em> because it plugged $h = -25$ into $h^2$! Since $h = -25 &lt; 0$, the obstacle is <strong>below</strong> the LOS and blocks <strong>zero</strong> zones. Dr. Fayeq explicitly highlighted this book mistake!
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200/60 dark:border-slate-800 space-y-1.5 font-mono">
+              <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">Example 3.8 — Unequal Antenna Heights (Slides 31–33)</div>
+              <div><strong>Given:</strong> $h_T = 50\text{ m}$, $h_R = 25\text{ m}$, Knife-edge $h_{\text{obs}} = 100\text{ m}$, $d_1 = 10\text{ km}$, $d_2 = 2\text{ km}$, $f = 900\text{ MHz}$ ($\lambda = 1/3\text{ m}$).</div>
+              <div><strong>Trick — Shift reference datum down by $25\text{ m}$ ($h_R' = 0$):</strong><br/>
+                $h_T' = 50 - 25 = 25\text{ m}$, $h_{\text{obs}}' = 100 - 25 = 75\text{ m}$.<br/>
+                $\beta = \tan^{-1}\!\left(\frac{75 - 25}{10000}\right) = \tan^{-1}(0.005) = 0.2865^\circ$<br/>
+                $\gamma = \tan^{-1}\!\left(\frac{75}{2000}\right) = \tan^{-1}(0.0375) = 2.14^\circ$<br/>
+                $\alpha = \beta + \gamma = 2.434^\circ = \mathbf{0.0424\text{ rad}}$<br/>
+                $v = 0.0424 \sqrt{\frac{2(10000)(2000)}{(1/3)(12000)}} = \mathbf{4.24} \implies \text{Loss} = -20\log(0.225/4.24) = \mathbf{25.5\text{ dB}}$
+              </div>
+              <div><strong>(b) Max obstacle height for $6\text{ dB}$ loss ($v = 0 \implies \alpha = 0$):</strong><br/>
+                By similar triangles: $\frac{h_1}{2000} = \frac{25}{12000} \implies h_1 = 4.16\text{ m}$<br/>
+                Total height from ground $= 25 + 4.16 = \mathbf{29.16\text{ m}}$.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 2: Knife-Edge Diffraction -->
+        <div class="rounded-2xl p-5 bg-stone-50 dark:bg-slate-900/90 border border-amber-500/40 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-amber-700 dark:text-amber-300">🧮 Interactive Calculator: Fresnel Zone &amp; Knife-Edge Diffraction Loss</h4>
+            <span class="text-[11px] font-mono text-slate-500">Uses exact Lee piecewise equations</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Obstacle $h$ (m, signed)</label>
+              <input id="ke_h" type="number" value="25" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$d_1$ (m)</label>
+              <input id="ke_d1" type="number" value="1000" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$d_2$ (m)</label>
+              <input id="ke_d2" type="number" value="1000" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$f_c$ (MHz)</label>
+              <input id="ke_fc" type="number" value="900" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div id="ke_out" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 6: LECTURE 10                                                -->
+      <!-- =================================================================== -->
+      <article id="mod-6" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lecture 10 • Slides 35–39</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">6. Scattering, Rayleigh Roughness Criterion, RCS &amp; Small-Scale Intro</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-6" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>When is a wall "Smooth" vs. "Rough"?</strong> To a tiny ant, a gravel driveway is a mountain range. To a giant elephant, it feels completely flat! Radio waves work the same way: if the bumps ($h$) on a wall are smaller than the critical height $h_c = \lambda / (8\sin\theta_i)$, the wall acts like a clean mirror. If the bumps are taller than $h_c$, the wall scatters energy randomly, weakening the reflected ray by $\rho_s$.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Radar Cross Section (RCS):</strong> Think of a lamppost or billboard as a tiny "re-transmitter" that catches incoming radio energy and sprays it back out. Its RCS (measured in $\text{m}^2$) tells us how big of a radio mirror it acts like.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Chapter 5 Kickoff — Small-Scale Fading:</strong> Now we zoom in! Even if you stand still, moving cars and swaying trees create shifting echoes that make your signal fluctuate wildly over fractions of a second.
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Roughness, RCS &amp; Chapter 5 Factors</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Rayleigh Roughness Criterion:</strong></p>
+              $$h_c = \frac{\lambda}{8 \sin\theta_i} \quad \begin{cases} h &lt; h_c \implies \text{Smooth surface} \\ h &gt; h_c \implies \text{Rough surface} \end{cases}$$
+              <p><strong>Rough Surface Reflection &amp; Ament's Scattering Loss Factor ($\rho_s$):</strong></p>
+              $$\Gamma_{\text{rough}} = \rho_s \Gamma_{\text{reflection}}, \qquad \rho_s = \exp\!\left[-8\left(\frac{\pi \sigma_h \sin\theta_i}{\lambda}\right)^2\right]$$
+              <p class="text-xs text-rose-600 dark:text-rose-400 font-semibold">Note (Slide 36): Boithias's modified formula with Bessel function $I_0$ is explicitly marked "ignore" in the slides!</p>
+              <p><strong>Radar Cross Section (RCS) Bistatic Scattering Model:</strong></p>
+              $$P_R = \frac{P_T G_T \lambda^2 \cdot \text{RCS}}{(4\pi)^3 d_T^2 d_R^2}$$
+              $$P_R(\text{dBm}) = P_T(\text{dBm}) + G_T(\text{dB}) + 20\log_{10}(\lambda) + \text{RCS}(\text{dB m}^2) - 30\log_{10}(4\pi) - 20\log_{10}(d_T) - 20\log_{10}(d_R)$$
+              <div class="p-2.5 rounded-xl bg-stone-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <div><strong>3 Effects of Small-Scale Multipath (Slide 38):</strong> (1) Rapid signal strength changes over small distance/time, (2) Random frequency modulation due to varying Doppler shifts, (3) Time dispersion (echoes).</div>
+                <div><strong>4 Influencing Factors (Slide 39):</strong> Multipath propagation, Speed of the mobile, Speed of surrounding objects, Transmission bandwidth of the signal.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 7: LECTURES 11–12 + INTERACTIVE DOPPLER CALCULATOR           -->
+      <!-- =================================================================== -->
+      <article id="mod-7" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lectures 11–12 • Slides 40–47</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">7. Doppler Shift &amp; Multipath Impulse Response</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-7" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Doppler Shift (The Ambulance Siren Effect):</strong> When an ambulance races <em>toward</em> you ($\theta = 0^\circ$), it squishes the sound waves closer together, making the pitch higher ($+f_d$). Once it passes and drives <em>away</em> ($\theta = 180^\circ$), the waves stretch out, lowering the pitch ($-f_d$). If you drive purely sideways in a circle around the tower ($\theta = 90^\circ$), the distance doesn't change, so $f_d = 0$!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Multipath Impulse Response $h(t,\tau)$:</strong> Clapping your hands once in a canyon produces multiple echoes arriving at different delays $\tau_i$ with different loudness $a_i$. Because your car is moving, those echoes constantly shift in delay and phase over time $t$—and the faster you drive, the faster $h(t,\tau)$ changes!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Doppler Derivation &amp; Channel Impulse Response</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Doppler Shift Formula:</strong></p>
+              $$\Delta l = d\cos\theta = v\Delta t \cos\theta, \qquad \Delta\phi = \frac{2\pi \Delta l}{\lambda} = \frac{2\pi v \Delta t}{\lambda}\cos\theta$$
+              $$f_d = \frac{1}{2\pi}\frac{\Delta\phi}{\Delta t} = \frac{v}{\lambda}\cos\theta = f_m \cos\theta, \qquad f_{\text{rec}} = f_c + f_d$$
+              <ul class="text-xs space-y-0.5 text-slate-600 dark:text-slate-300">
+                <li>• Moving directly <strong>toward</strong> Tx ($\theta = 0^\circ$): $f_d = +v/\lambda$ (max positive shift).</li>
+                <li>• Moving directly <strong>away</strong> from Tx ($\theta = 180^\circ$): $f_d = -v/\lambda$ (max negative shift).</li>
+                <li>• Moving <strong>perpendicular</strong> ($\theta = 90^\circ$): $f_d = 0\text{ Hz}$.</li>
+              </ul>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-xs font-mono">
+                <strong>Worked Example (Slide 43):</strong> $f_c = 1850\text{ MHz}$ ($\lambda = 0.162\text{ m}$), $v = 60\text{ mph} = 26.82\text{ m/s}$:<br/>
+                • Toward: $f_{\text{rec}} = 1850\text{ MHz} + 165.56\text{ Hz} = 1850.000166\text{ MHz}$<br/>
+                • Away: $f_{\text{rec}} = 1850\text{ MHz} - 165.56\text{ Hz} = 1849.999834\text{ MHz}$<br/>
+                • Perpendicular: $f_{\text{rec}} = 1850\text{ MHz}$ ($f_d = 0$)
+              </div>
+              <p><strong>Time-Varying Multipath Impulse Response:</strong></p>
+              $$h(t, \tau) = \sum_{i=0}^{N-1} a_i(t, \tau) \exp\!\Big(j\big(2\pi f_c \tau_i(t) + \phi_i(t, \tau)\big)\Big)\,\delta(\tau - \tau_i(t))$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 3: Doppler Shift -->
+        <div class="rounded-2xl p-5 bg-stone-50 dark:bg-slate-900/90 border border-amber-500/40 shadow-sm space-y-3">
+          <h4 class="font-bold text-sm text-amber-700 dark:text-amber-300">🧮 Interactive Calculator: Doppler Shift &amp; Coherence Time</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Carrier $f_c$ (MHz)</label>
+              <input id="dop_fc" type="number" value="1850" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Mobile Speed $v$ (km/h)</label>
+              <input id="dop_v" type="number" value="96.56" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Arrival Angle $\theta$ (degrees)</label>
+              <input id="dop_theta" type="number" value="0" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div id="dop_out" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 8: LECTURES 13–15 + INTERACTIVE DELAY SPREAD CALCULATOR      -->
+      <!-- =================================================================== -->
+      <article id="mod-8" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lectures 13–15 • Slides 48–57</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">8. Time Dispersion ($\sigma_\tau$), Coherence Bandwidth ($B_c$) &amp; Coherence Time ($T_c$)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-8" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>RMS Delay Spread ($\sigma_\tau$) &amp; Coherence Bandwidth ($B_c$):</strong> Imagine speaking fast inside a cathedral with a huge echo ($\sigma_\tau$ is large). Your words smear into each other! To prevent smearing without an equalizer, your signal's bandwidth $B_s$ must stay smaller than the channel's "safe flat window," called <strong>Coherence Bandwidth ($B_c$)</strong>. Bigger echoes ($\sigma_\tau \uparrow$) = narrower safe bandwidth ($B_c \downarrow$).
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Doppler Spread ($f_m$) &amp; Coherence Time ($T_c$):</strong> Imagine trying to take a sharp photo of a race car. If the car moves super fast (high $f_m$), the scene changes in milliseconds—so your camera shutter ($T_s$) must be faster than the <strong>Coherence Time ($T_c$)</strong>, which is the window during which the channel stays "frozen."
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Dispersion &amp; Coherence Equations</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Time Dispersion Parameters (Note: convert dB powers to linear $P(\tau_k) = 10^{\text{dB}/10}$ first!):</strong></p>
+              $$\bar{\tau} = \frac{\sum_k P(\tau_k)\tau_k}{\sum_k P(\tau_k)}, \qquad \overline{\tau^2} = \frac{\sum_k P(\tau_k)\tau_k^2}{\sum_k P(\tau_k)}, \qquad \sigma_\tau = \sqrt{\overline{\tau^2} - (\bar{\tau})^2}$$
+              <p><strong>Coherence Bandwidth ($B_c$):</strong></p>
+              $$B_c \approx \frac{1}{50\,\sigma_\tau}\;\;(90\%\text{ corr.}), \qquad B_c \approx \frac{1}{5\,\sigma_\tau}\;\;(50\%\text{ corr.})$$
+              <p><strong>Coherence Time ($T_c$, where $f_m = v/\lambda$):</strong></p>
+              $$T_c \approx \frac{1}{f_m}, \qquad T_c \approx \frac{9}{16\pi f_m}\;\;(50\%\text{ corr.}), \qquad T_c \approx \sqrt{\frac{9}{16\pi f_m^2}} = \frac{0.423}{f_m}\;\;(\text{modern rule})$$
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-xs font-mono space-y-1">
+                <div class="font-sans font-bold text-emerald-700 dark:text-emerald-300">Worked Example (Slides 51–53):</div>
+                <div>Echoes at $\tau = [0, 1, 2, 5]\,\mu\text{s}$ with powers $[-20, -10, -10, 0]\text{ dB} \implies P = [0.01, 0.1, 0.1, 1]$ ($\sum P = 1.21$).</div>
+                <div>• $\bar{\tau} = \frac{0(0.01)+1(0.1)+2(0.1)+5(1)}{1.21} = \mathbf{4.38\,\mu\text{s}}$</div>
+                <div>• $\overline{\tau^2} = \frac{0+0.1+0.4+25}{1.21} = \mathbf{21.07\,\mu\text{s}^2}$</div>
+                <div>• $\sigma_\tau = \sqrt{21.07 - 4.38^2} = \mathbf{1.37\,\mu\text{s}}$</div>
+                <div>• $B_c(50\%) = \frac{1}{5(1.37\times 10^{-6})} = \mathbf{146\text{ kHz}}$; Max excess delay ($10\text{ dB}$) $= \mathbf{5\,\mu\text{s}}$.</div>
+                <div>• <strong>Equalizer Verdict:</strong> AMPS ($30\text{ kHz} &lt; 146\text{ kHz}$) needs <strong>NO</strong> equalizer; GSM ($200\text{ kHz} &gt; 146\text{ kHz}$) <strong>REQUIRES</strong> an equalizer!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 4: Power Delay Profile -->
+        <div class="rounded-2xl p-5 bg-stone-50 dark:bg-slate-900/90 border border-amber-500/40 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-amber-700 dark:text-amber-300">🧮 Interactive Calculator: Multipath RMS Delay Spread &amp; Coherence Bandwidth</h4>
+            <span class="text-[11px] font-mono text-slate-500">Comma-separated delays (μs) and powers (dB)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Delays $\tau_k$ ($\mu\text{s}$)</label>
+              <input id="pdp_taus" type="text" value="0, 1, 2, 5" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Relative Powers $P(\tau_k)$ (dB)</label>
+              <input id="pdp_dbs" type="text" value="-20, -10, -10, 0" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div id="pdp_out" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs font-mono"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 9: LECTURES 16–17                                            -->
+      <!-- =================================================================== -->
+      <article id="mod-9" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lectures 16–17 • Slides 58–71</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">9. Four Types of Fading &amp; Rayleigh / Ricean Distributions</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-9" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>The 4 Fading Flavors:</strong>
+              <br>• <strong>Flat vs. Frequency-Selective:</strong> Is your signal narrow enough to fit inside one flat frequency shelf ($B_s \ll B_c$, <em>Flat</em>), or is it so wide that half gets boosted and half gets crushed ($B_s &gt; B_c$, <em>Frequency-Selective</em>, causing Inter-Symbol Interference)?
+              <br>• <strong>Slow vs. Fast:</strong> Does the channel stay steady while you send one symbol ($T_s \ll T_c$, <em>Slow</em>), or does the channel twist mid-symbol ($T_s &gt; T_c$, <em>Fast</em>)?
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Rayleigh vs. Ricean (No LOS vs. Clear LOS):</strong> By the Central Limit Theorem, adding hundreds of random city echoes creates two bell-curve (Gaussian) components ($h_r$ and $h_{im}$). If there is <strong>NO direct line-of-sight</strong>, the signal envelope follows a <strong>Rayleigh</strong> curve. If there <strong>IS a strong dominant line-of-sight</strong> ray of strength $A$, the curve shifts right into a <strong>Ricean</strong> distribution—where the $K$-factor measures how much stronger the direct ray is than the scattered echoes!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Fading Classification &amp; Probability Distributions</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse border border-stone-300 dark:border-slate-700">
+                <thead class="bg-stone-100 dark:bg-slate-800">
+                  <tr>
+                    <th class="p-2 border border-stone-300 dark:border-slate-700 text-left">Mechanism</th>
+                    <th class="p-2 border border-stone-300 dark:border-slate-700 text-left">Type 1 Conditions</th>
+                    <th class="p-2 border border-stone-300 dark:border-slate-700 text-left">Type 2 Conditions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2 border border-stone-300 dark:border-slate-700 font-semibold">Multipath Delay Spread</td>
+                    <td class="p-2 border border-stone-300 dark:border-slate-700"><strong>Flat (Narrowband):</strong><br/>$B_s \ll B_c$ and $T_s \gg \sigma_\tau$</td>
+                    <td class="p-2 border border-stone-300 dark:border-slate-700"><strong>Freq-Selective (Wideband):</strong><br/>$B_s &gt; B_c$ and $T_s &lt; \sigma_\tau$ (ISI!)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-stone-300 dark:border-slate-700 font-semibold">Doppler Spread (Time)</td>
+                    <td class="p-2 border border-stone-300 dark:border-slate-700"><strong>Slow Fading:</strong><br/>$T_s \ll T_c$ and $B_s \gg B_D$</td>
+                    <td class="p-2 border border-stone-300 dark:border-slate-700"><strong>Fast Fading:</strong><br/>$T_s &gt; T_c$ and $B_s &lt; B_D$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">4 Combined Channels: <em>Flat Slow</em>, <em>Flat Fast</em>, <em>Freq-Selective Slow</em>, and <em>Freq-Selective Fast</em> (hardest to handle).</p>
+
+            <div class="text-sm space-y-2 pt-1">
+              <p><strong>Rayleigh Distribution (NLOS, $\bar{h} = 0$, $r = \sqrt{h_r^2 + h_{im}^2}$):</strong></p>
+              $$p(r) = \frac{r}{\sigma^2}\exp\!\left(-\frac{r^2}{2\sigma^2}\right) \;\;(r \ge 0), \qquad P(R) = \Pr(r \le R) = 1 - \exp\!\left(-\frac{R^2}{2\sigma^2}\right)$$
+              <p><strong>Ricean Distribution (Dominant LOS amplitude $A$, $\bar{h} \ne 0$):</strong></p>
+              $$p(r) = \frac{r}{\sigma^2}\exp\!\left(-\frac{r^2 + A^2}{2\sigma^2}\right) I_0\!\left(\frac{Ar}{\sigma^2}\right), \qquad K = \frac{A^2}{2\sigma^2}, \quad K(\text{dB}) = 10\log_{10}\!\left(\frac{A^2}{2\sigma^2}\right)$$
+              <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Key Limit: When LOS vanishes ($A \to 0$), $K \to 0$ ($-\infty\text{ dB}$), $I_0(0)=1$, and Ricean reduces to Rayleigh!</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 10: LECTURES 18–23 + INTERACTIVE FDMA/TDMA/GSM CALCULATOR    -->
+      <!-- =================================================================== -->
+      <article id="mod-10" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Lectures 18–23 • Slides 72–94</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">10. Duplexing (FDD/TDD), Multiple Access (FDMA/TDMA) &amp; GSM Frame Efficiency</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 cursor-pointer hover:border-emerald-500 transition">
+            <input type="checkbox" data-module="mod-10" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/50 space-y-3">
+            <div class="text-sky-700 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>FDD vs. TDD (Two-Way Phone Calls):</strong>
+              <br>• <strong>FDD (Frequency Division):</strong> Like a two-lane highway—one dedicated frequency lane for talking (Uplink/Reverse) and a separate frequency lane for listening (Downlink/Forward) at the exact same time. Every call eats <strong>2 simplex channels</strong>.
+              <br>• <strong>TDD (Time Division):</strong> Like a single-lane bridge with a super-fast traffic light—you talk in Time Slot 1, listen in Time Slot 2, so fast you never notice! Uses <strong>1 simplex channel</strong> + 2 time slots.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>FDMA vs. TDMA:</strong>
+              <br>• <strong>FDMA (1G AMPS):</strong> Slicing a cake into thin frequency slices ($30\text{ kHz}$ each)—one person owns their slice for the entire call.
+              <br>• <strong>TDMA (2G GSM):</strong> Cutting wider $200\text{ kHz}$ slices, then having <strong>8 people take turns</strong> in rapid-fire time slots ($0.577\text{ ms}$ each)!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Frame Efficiency ($\eta$):</strong> Out of every 156.25 bits inside a GSM time slot, some bits are "packaging" (guard, sync, training, trailing bits) and the rest are your actual voice/data. Efficiency $\eta$ is simply the percentage of actual payload bits!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="text-amber-600 dark:text-amber-400 font-bold text-sm">📐 Bandwidth, Capacity &amp; GSM Frame Formulas</div>
+            <div class="text-sm space-y-2">
+              <p><strong>Digital BPSK / M-PSK Null-to-Null Bandwidth:</strong></p>
+              $$\text{B.W} = \frac{2}{T_s} = 2 f_s, \qquad T_s = \log_2(M)\,T_b \implies f_s = \frac{f_b}{\log_2(M)}$$
+              <p class="text-xs text-slate-500 dark:text-slate-400">BPSK ($M=2$): $f_s = f_b$; QPSK ($M=4$): $f_s = f_b/2$. Increasing $T_s$ or $T_b$ decreases B.W.</p>
+
+              <p><strong>FDMA &amp; TDMA User Capacity ($B_t$: total BW, $B_g$: guard BW, $B_b$: channel BW, $N$: slots/frame):</strong></p>
+              $$N_{\text{simplex}} = \frac{B_t - B_g}{B_b}$$
+              $$\text{FDMA/FDD users} = \frac{B_t - B_g}{2 B_b}, \qquad \text{FDMA/TDD users} = \frac{B_t - B_g}{B_b}$$
+              $$\text{TDMA/FDD users} = \left(\frac{B_t - B_g}{2 B_b}\right) N, \qquad \text{TDMA/TDD users} = \left(\frac{B_t - B_g}{B_b}\right) \frac{N}{2}$$
+
+              <p><strong>TDMA Frame Efficiency ($\eta$):</strong></p>
+              $$N_{\text{oh}} = \text{sum of all non-info bits}, \qquad N_{\text{tot}} = N_{\text{oh}} + N_{\text{info}}, \qquad \eta = \left(\frac{N_{\text{tot}} - N_{\text{oh}}}{N_{\text{tot}}}\right)\times 100\%$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Examples for FDMA, TDMA, GSM Timing & GSM Efficiency + Slide 92 Typo Alert -->
+        <div class="rounded-2xl p-5 bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-4">
+          <div class="font-bold text-sm text-emerald-700 dark:text-emerald-300">✅ Worked Capacity &amp; GSM Examples (Slides 80–94)</div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs font-mono">
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200/60 dark:border-slate-800 space-y-1.5">
+              <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">1. FDMA &amp; GSM Capacity Examples (Slides 80–85)</div>
+              <div><strong>AMPS FDMA ($B_t = 25\text{ MHz}$, $B_g = 20\text{ kHz}$, $B_b = 30\text{ kHz}$):</strong><br/>
+                • Simplex channels $= \frac{25\times 10^6 - 20\times 10^3}{30\times 10^3} = \mathbf{832\text{ channels}}$<br/>
+                • FDD users $= 832 / 2 = \mathbf{416\text{ calls}}$; TDD users $= \mathbf{832\text{ calls}}$ ($2\times$ FDD!).
+              </div>
+              <div><strong>GSM TDMA ($25\text{ MHz}$ Fwd $+ 25\text{ MHz}$ Rev $= 50\text{ MHz}$, $B_b = 200\text{ kHz}$, $N = 8$, $B_g = 0$):</strong><br/>
+                • Simplex $= \frac{50\text{ MHz}}{200\text{ kHz}} = \mathbf{250}$; Duplex $= \mathbf{125}$<br/>
+                • Simultaneous users $= 125 \times 8 = \mathbf{1000\text{ users}}$ (same for both FDD and TDD!).
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-200/60 dark:border-slate-800 space-y-1.5">
+              <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">2. GSM Frame Timing &amp; Efficiency (Slides 89–92)</div>
+              <div><strong>Timing ($N=8$, $156.25\text{ bits/slot}$, $f_b = 270.833\text{ kbps}$):</strong><br/>
+                • $T_b = 1 / 270833 = \mathbf{3.692\,\mu\text{s}}$<br/>
+                • $T_{\text{slot}} = 156.25 \times 3.692\,\mu\text{s} = \mathbf{0.577\text{ ms}}$<br/>
+                • $T_{\text{frame}} = 8 \times 0.577\text{ ms} = \mathbf{4.615\text{ ms}}$ (wait time between user bursts!)
+              </div>
+              <div><strong>Efficiency ($6$ trail $+ 8.25$ guard $+ 26$ training $+ 2\times 58$ data $= 156.25\text{ bits/slot}$):</strong><br/>
+                • Over 8 slots: $N_{\text{tot}} = 8 \times 156.25 = \mathbf{1250\text{ bits}}$<br/>
+                • $N_{\text{oh}} = 8 \times (6 + 8.25 + 26) = 8 \times 40.25 = \mathbf{322\text{ bits}}$<br/>
+                • $\eta = \frac{1250 - 322}{1250} \times 100\% = \mathbf{74.24\%}$
+              </div>
+              <div class="mt-1.5 p-2 rounded-lg bg-rose-500/15 border border-rose-500/30 font-sans text-rose-700 dark:text-rose-300">
+                <strong>⚠️ Slide 92 Typo Alert:</strong> Line 1 of Slide 92 prints "$N_{\text{oh}} = 332\text{ bits}$" as a typo, then immediately uses the true value <strong>322</strong> in $(1250-322)/1250 = 74.24\%$. Trust <strong>322 bits</strong>!
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Table of Cellular Systems + FDMA Pros/Cons (Slides 93-94) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-1">
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800">
+              <div class="font-bold text-sm mb-2">Cellular Standards Summary (Slide 93)</div>
+              <table class="w-full border-collapse border border-stone-300 dark:border-slate-700">
+                <thead class="bg-stone-100 dark:bg-slate-800">
+                  <tr>
+                    <th class="p-1.5 border border-stone-300 dark:border-slate-700 text-left">System</th>
+                    <th class="p-1.5 border border-stone-300 dark:border-slate-700 text-left">Multiple Access / Duplex</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="p-1.5 border border-stone-300 dark:border-slate-700 font-semibold">AMPS (1G)</td><td class="p-1.5 border border-stone-300 dark:border-slate-700">FDMA / FDD (Analog, 30 kHz)</td></tr>
+                  <tr><td class="p-1.5 border border-stone-300 dark:border-slate-700 font-semibold">GSM, USDC, JDC (2G)</td><td class="p-1.5 border border-stone-300 dark:border-slate-700">TDMA / FDD (Digital, GSM 200 kHz, 8 slots)</td></tr>
+                  <tr><td class="p-1.5 border border-stone-300 dark:border-slate-700 font-semibold">CT2, DECT (Cordless)</td><td class="p-1.5 border border-stone-300 dark:border-slate-700">FDMA / TDD</td></tr>
+                  <tr><td class="p-1.5 border border-stone-300 dark:border-slate-700 font-semibold">IS-95 (cdmaOne)</td><td class="p-1.5 border border-stone-300 dark:border-slate-700">CDMA / FDD</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800 space-y-1.5">
+              <div class="font-bold text-sm">FDMA Advantages &amp; Disadvantages (Slide 94)</div>
+              <div class="text-emerald-700 dark:text-emerald-300"><strong>✓ Advantages:</strong> Simple hardware/algorithm; no network timing synchronization needed; low bit-rate overhead (no sync/training preamble needed); channels stay open continuously during call.</div>
+              <div class="text-rose-700 dark:text-rose-300"><strong>✕ Disadvantages:</strong> Unused channels sit idle (wasted capacity); narrow bandwidth limits maximum data rate; requires expensive high-precision RF duplexer filters at base stations to avoid adjacent-channel interference.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 5: FDMA / TDMA / Frame Efficiency -->
+        <div class="rounded-2xl p-5 bg-stone-50 dark:bg-slate-900/90 border border-amber-500/40 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-amber-700 dark:text-amber-300">🧮 Interactive Calculator: FDMA/TDMA Capacity &amp; Frame Efficiency</h4>
+            <span class="text-[11px] font-mono text-slate-500">Default preset = GSM 50 MHz system</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Total $B_t$ (kHz)</label>
+              <input id="ma_bt" type="number" value="50000" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Guard $B_g$ (kHz)</label>
+              <input id="ma_bg" type="number" value="0" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Channel $B_b$ (kHz)</label>
+              <input id="ma_bb" type="number" value="200" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Slots/Frame $N$</label>
+              <input id="ma_n" type="number" value="8" step="1" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Payload bits/slot</label>
+              <input id="ma_info" type="number" value="116" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Overhead bits/slot</label>
+              <input id="ma_oh" type="number" value="40.25" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div id="ma_out" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- RAPID EXAM CHEAT SHEET & SLIDE TRAPS                                -->
+      <!-- =================================================================== -->
+      <section id="cheat-sheet" class="scroll-mt-24 rounded-2xl p-6 bg-gradient-to-br from-amber-500/10 via-stone-50 to-emerald-500/10 dark:from-amber-950/30 dark:via-slate-900 dark:to-emerald-950/20 border border-amber-500/40 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg sm:text-xl font-extrabold text-amber-700 dark:text-amber-300">⚡ Last-Minute Saturday Exam Sanity Checklist</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-800 dark:text-amber-200">5 High-Yield Reminders</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800">
+            <strong class="text-amber-600 dark:text-amber-400">1. Unit Traps:</strong> Always convert MHz $\to$ Hz ($\times 10^6$), km $\to$ m ($\times 10^3$), $\mu\text{s} \to \text{s}$ ($\times 10^{-6}$), and dB gain/power to linear ($10^{\text{dB}/10}$) before plugging into Friis, Two-Ray, or $\sigma_\tau$ sums!
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800">
+            <strong class="text-amber-600 dark:text-amber-400">2. Angle Units in Diffraction:</strong> In $v = \alpha\sqrt{2 d_1 d_2 / (\lambda(d_1+d_2))}$, $\alpha$ MUST be in <strong>radians</strong> ($\text{rad} = \text{deg} \times \pi/180$), or use the height formula $v = h\sqrt{2(d_1+d_2)/(\lambda d_1 d_2)}$ directly!
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800">
+            <strong class="text-amber-600 dark:text-amber-400">3. Equalizer Decision Rule:</strong> Compare signal bandwidth $B_s$ against $50\%$ Coherence Bandwidth $B_c = 1/(5\sigma_\tau)$. If $B_s &gt; B_c$ (e.g. GSM $200\text{ kHz} &gt; 146\text{ kHz}$), channel is <strong>frequency-selective</strong> $\implies$ <strong>Equalizer required</strong>.
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800">
+            <strong class="text-amber-600 dark:text-amber-400">4. Two Slide Typos to Remember:</strong>
+            <br>• <em>Slide 30 (Ex 3.7c):</em> $h = -25\text{ m}$ is below LOS $\implies$ blocks <strong>0</strong> zones (book wrongly says 3).
+            <br>• <em>Slide 92 (GSM Efficiency):</em> $N_{\text{oh}} = \mathbf{322}\text{ bits}$ (line 1 typo says 332), giving $\eta = 74.24\%$.
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pb-8">
+        Complete Midterm Study Guide • Mobile Communications (Dr. Fayeq) • Good luck on Saturday!
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('mc_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('mc_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. View Mode Switcher (Side-by-Side / ELI5 / Math)
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          document.body.classList.remove('mode-eli5', 'mode-math');
+          if (mode === 'eli5') document.body.classList.add('mode-eli5');
+          if (mode === 'math') document.body.classList.add('mode-math');
+
+          modeBtns.forEach(b => {
+            b.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        });
+      });
+
+      // 3. Mobile Sidebar Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
+      });
+      backdrop.addEventListener('click', closeSidebar);
+      document.querySelectorAll('#tocList a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeSidebar();
+        });
+      });
+
+      // 4. Mastery Checkboxes & Progress Sync
+      const allChecks = document.querySelectorAll('.module-check');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const resetProgress = document.getElementById('resetProgress');
+      const totalModules = 10;
+
+      let mastered = JSON.parse(localStorage.getItem('mc_mastered') || '{}');
+
+      function syncCheckboxes() {
+        allChecks.forEach(cb => {
+          cb.checked = !!mastered[cb.dataset.module];
+        });
+        const count = Object.values(mastered).filter(Boolean).length;
+        const pct = Math.round((count / totalModules) * 100);
+        progressText.textContent = `${count} / ${totalModules} Modules (${pct}%)`;
+        progressBar.style.width = `${pct}%`;
+      }
+
+      allChecks.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          mastered[e.target.dataset.module] = e.target.checked;
+          localStorage.setItem('mc_mastered', JSON.stringify(mastered));
+          syncCheckboxes();
+        });
+      });
+
+      resetProgress.addEventListener('click', () => {
+        mastered = {};
+        localStorage.removeItem('mc_mastered');
+        syncCheckboxes();
+      });
+      syncCheckboxes();
+
+      // 5. Instant Search Filter
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('clearSearch');
+      const modules = document.querySelectorAll('.study-module');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle('hidden', q.length === 0);
+        let visibleCount = 0;
+
+        modules.forEach(mod => {
+          const match = mod.textContent.toLowerCase().includes(q);
+          mod.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      });
+
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+
+      // 6. Calculator 1: Free-Space vs Two-Ray
+      function updatePropCalc() {
+        const pt = parseFloat(document.getElementById('calc_pt').value) || 0;
+        const fc = parseFloat(document.getElementById('calc_fc').value) || 1;
+        const d = parseFloat(document.getElementById('calc_d').value) || 1;
+        const gt = parseFloat(document.getElementById('calc_gt').value) || 1;
+        const gr = parseFloat(document.getElementById('calc_gr').value) || 1;
+        const ht = parseFloat(document.getElementById('calc_ht').value) || 1;
+        const hr = parseFloat(document.getElementById('calc_hr').value) || 1;
+
+        const lambda = 3e8 / (fc * 1e6);
+        const pr_fs = (pt * gt * gr * lambda * lambda) / (Math.pow(4 * Math.PI, 2) * d * d);
+        const pr_fs_dbm = pr_fs > 0 ? 10 * Math.log10(pr_fs * 1000) : -Infinity;
+
+        const pr_2r = (pt * gt * gr * ht * ht * hr * hr) / Math.pow(d, 4);
+        const pr_2r_dbm = pr_2r > 0 ? 10 * Math.log10(pr_2r * 1000) : -Infinity;
+
+        document.getElementById('calc_prop_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Wavelength $\\lambda$</div>
+            <div class="font-bold text-sm text-sky-600 dark:text-sky-300">${lambda.toFixed(4)} m (${(lambda*100).toFixed(2)} cm)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Free-Space $P_r(d)$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${pr_fs.toExponential(2)} W (${pr_fs_dbm.toFixed(2)} dBm)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Two-Ray $P_r(d)$</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${pr_2r.toExponential(2)} W (${pr_2r_dbm.toFixed(2)} dBm)</div>
+          </div>
+        `;
+      }
+      ['calc_pt','calc_fc','calc_d','calc_gt','calc_gr','calc_ht','calc_hr'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updatePropCalc);
+      });
+      updatePropCalc();
+
+      // 7. Calculator 2: Knife-Edge Diffraction
+      function updateKnifeEdge() {
+        const h = parseFloat(document.getElementById('ke_h').value) || 0;
+        const d1 = parseFloat(document.getElementById('ke_d1').value) || 1;
+        const d2 = parseFloat(document.getElementById('ke_d2').value) || 1;
+        const fc = parseFloat(document.getElementById('ke_fc').value) || 1;
+
+        const lambda = 3e8 / (fc * 1e6);
+        const v = h * Math.sqrt((2 * (d1 + d2)) / (lambda * d1 * d2));
+        let gDiff = 0;
+        if (v <= -1) gDiff = 0;
+        else if (v <= 0) gDiff = 20 * Math.log10(0.5 - 0.62 * v);
+        else if (v <= 1) gDiff = 20 * Math.log10(0.5 * Math.exp(-0.95 * v));
+        else if (v <= 2.4) gDiff = 20 * Math.log10(0.4 - Math.sqrt(0.1184 - Math.pow(0.38 - 0.1 * v, 2)));
+        else gDiff = 20 * Math.log10(0.225 / v);
+
+        const loss = -gDiff;
+        const r1 = Math.sqrt((lambda * d1 * d2) / (d1 + d2));
+        const nZones = h > 0 ? ((h * h * (d1 + d2)) / (lambda * d1 * d2)).toFixed(2) : '0 (Below LOS)';
+
+        document.getElementById('ke_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Parameter $v$</div>
+            <div class="font-bold text-sm text-sky-600 dark:text-sky-300">${v.toFixed(3)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Diffraction Loss</div>
+            <div class="font-bold text-sm text-rose-600 dark:text-rose-300">${loss.toFixed(2)} dB</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">1st Fresnel $r_1$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${r1.toFixed(2)} m</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Blocked Zones $n$</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${nZones}</div>
+          </div>
+        `;
+      }
+      ['ke_h','ke_d1','ke_d2','ke_fc'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateKnifeEdge);
+      });
+      updateKnifeEdge();
+
+      // 8. Calculator 3: Doppler Shift
+      function updateDoppler() {
+        const fc = parseFloat(document.getElementById('dop_fc').value) || 1;
+        const vKmh = parseFloat(document.getElementById('dop_v').value) || 0;
+        const theta = parseFloat(document.getElementById('dop_theta').value) || 0;
+
+        const v = vKmh / 3.6;
+        const lambda = 3e8 / (fc * 1e6);
+        const fm = v / lambda;
+        const fd = fm * Math.cos(theta * Math.PI / 180);
+        const tc = fm > 0 ? 0.423 / fm : Infinity;
+
+        document.getElementById('dop_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Speed $v$</div>
+            <div class="font-bold text-sm">${v.toFixed(2)} m/s</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Max Doppler $f_m$</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${fm.toFixed(2)} Hz</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Shift $f_d(\\theta)$</div>
+            <div class="font-bold text-sm text-sky-600 dark:text-sky-300">${fd >= 0 ? '+' : ''}${fd.toFixed(2)} Hz</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Coherence $T_c$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${isFinite(tc) ? (tc * 1000).toFixed(2) + ' ms' : '∞'}</div>
+          </div>
+        `;
+      }
+      ['dop_fc','dop_v','dop_theta'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateDoppler);
+      });
+      updateDoppler();
+
+      // 9. Calculator 4: Power Delay Profile
+      function updatePDP() {
+        const taus = document.getElementById('pdp_taus').value.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+        const dbs = document.getElementById('pdp_dbs').value.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+        const len = Math.min(taus.length, dbs.length);
+        if (len === 0) return;
+
+        let sumP = 0, sumPT = 0, sumPT2 = 0;
+        for (let i = 0; i < len; i++) {
+          const p = Math.pow(10, dbs[i] / 10);
+          sumP += p;
+          sumPT += p * taus[i];
+          sumPT2 += p * taus[i] * taus[i];
+        }
+        const meanTau = sumPT / sumP;
+        const meanTau2 = sumPT2 / sumP;
+        const sigmaTau = Math.sqrt(Math.max(0, meanTau2 - meanTau * meanTau));
+        const bc50 = sigmaTau > 0 ? (1 / (5 * sigmaTau * 1e-6)) / 1000 : Infinity;
+        const bc90 = sigmaTau > 0 ? (1 / (50 * sigmaTau * 1e-6)) / 1000 : Infinity;
+
+        document.getElementById('pdp_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Mean $\\bar{\\tau}$</div>
+            <div class="font-bold text-sm">${meanTau.toFixed(2)} μs</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Mean Sq $\\overline{\\tau^2}$</div>
+            <div class="font-bold text-sm">${meanTau2.toFixed(2)} μs²</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">RMS $\\sigma_\\tau$</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${sigmaTau.toFixed(2)} μs</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">$B_c$ (50% corr)</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${isFinite(bc50) ? bc50.toFixed(1) + ' kHz' : '∞'}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">$B_c$ (90% corr)</div>
+            <div class="font-bold text-sm text-sky-600 dark:text-sky-300">${isFinite(bc90) ? bc90.toFixed(1) + ' kHz' : '∞'}</div>
+          </div>
+        `;
+      }
+      ['pdp_taus','pdp_dbs'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updatePDP);
+      });
+      updatePDP();
+
+      // 10. Calculator 5: Multiple Access & Frame Efficiency
+      function updateMA() {
+        const bt = parseFloat(document.getElementById('ma_bt').value) || 0;
+        const bg = parseFloat(document.getElementById('ma_bg').value) || 0;
+        const bb = parseFloat(document.getElementById('ma_bb').value) || 1;
+        const n = parseFloat(document.getElementById('ma_n').value) || 1;
+        const info = parseFloat(document.getElementById('ma_info').value) || 0;
+        const oh = parseFloat(document.getElementById('ma_oh').value) || 0;
+
+        const nSimplex = Math.floor((bt - bg) / bb);
+        const fdmaFdd = Math.floor(nSimplex / 2);
+        const tdmaFdd = fdmaFdd * n;
+        const tdmaTdd = Math.floor(nSimplex * (n / 2));
+        const totBits = info + oh;
+        const eta = totBits > 0 ? ((totBits - oh) / totBits) * 100 : 0;
+
+        document.getElementById('ma_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Simplex Channels</div>
+            <div class="font-bold text-sm">${nSimplex} ch</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">FDMA FDD / TDD</div>
+            <div class="font-bold text-sm text-sky-600 dark:text-sky-300">${fdmaFdd} / ${nSimplex} users</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">TDMA FDD / TDD</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${tdmaFdd} / ${tdmaTdd} users</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+            <div class="text-slate-400">Frame Efficiency $\\eta$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${eta.toFixed(2)}%</div>
+          </div>
+        `;
+      }
+      ['ma_bt','ma_bg','ma_bb','ma_n','ma_info','ma_oh'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateMA);
+      });
+      updateMA();
+    });
+  </script>
+</body>
+</html>
