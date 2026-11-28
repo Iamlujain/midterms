@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molecular Biology Study Guide — Chapter 5 (Sections 5.1–5.6)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            plum: {
+              850: '#27193d',
+              925: '#1c1130',
+              950: '#150c26',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(192, 132, 252, 0.65); }
+
+    /* View Mode Toggles */
+    body.mode-eli5 .mechanism-block { display: none !important; }
+    body.mode-eli5 .dual-grid { grid-template-columns: 1fr !important; }
+    body.mode-mech .eli5-block { display: none !important; }
+    body.mode-mech .dual-grid { grid-template-columns: 1fr !important; }
+
+    /* Royal Purple Theme Utilities */
+    .grad-hero {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 35%, #c084fc 72%, #e879f9 100%);
+    }
+    .grad-accent-text {
+      background: linear-gradient(90deg, #c084fc, #e879f9, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-bar {
+      background: linear-gradient(90deg, #a855f7, #d946ef, #f472b6);
+    }
+    .grad-soft-card {
+      background: linear-gradient(135deg, rgba(243, 232, 255, 0.92) 0%, rgba(250, 232, 255, 0.85) 50%, rgba(237, 233, 254, 0.92) 100%);
+    }
+    .dark .grad-soft-card {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.34) 0%, rgba(112, 26, 117, 0.28) 50%, rgba(76, 29, 149, 0.36) 100%);
+    }
+
+    /* Dopamine Celebration Animations */
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14) rotate(-2deg); }
+      70% { transform: scale(0.96) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pill-celebrate {
+      animation: pillPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: #c084fc !important;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
+    }
+    @keyframes floatToast {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+      85% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+    }
+    .dopamine-toast {
+      animation: floatToast 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-purple-50/50 text-slate-900 dark:bg-plum-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-purple-500/30 selection:text-purple-200">
+
+  <!-- Full-screen Dopamine Confetti & Fireworks Canvas -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-plum-925/90 border-b border-purple-200/80 dark:border-purple-900/70">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" aria-label="Toggle Table of Contents" class="lg:hidden p-2 rounded-xl bg-purple-100/80 dark:bg-plum-850 hover:bg-purple-200 dark:hover:bg-purple-900/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">MOLECULAR BIOLOGY • 0240386</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Chapter 5 • Sections 5.1–5.6</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Fundamental Molecular Genetic Mechanisms</h1>
+        </div>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
+        <svg class="w-4 h-4 text-purple-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Filter Okazaki, BER, NER, NHEJ, splicing, wobble, eIF4E..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800/70 focus:outline-none focus:ring-2 focus:ring-purple-500/50 placeholder:text-slate-400" />
+        <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
+      </div>
+
+      <!-- Right: Study Mode Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="inline-flex rounded-xl p-1 bg-purple-100/70 dark:bg-plum-850 border border-purple-200/80 dark:border-purple-800/70 text-xs font-semibold" role="group" aria-label="Study View Mode">
+          <button data-mode="both" class="mode-btn px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white shadow-sm transition">Side-by-Side</button>
+          <button data-mode="eli5" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">ELI5 Only</button>
+          <button data-mode="mech" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Pathways &amp; Enzymes</button>
+        </div>
+
+        <button id="themeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-xl bg-purple-100/70 dark:bg-plum-850 hover:bg-purple-200 dark:hover:bg-purple-900/60 border border-purple-200/80 dark:border-purple-800/70 transition">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-purple-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Collapsible / Sticky Sidebar Table of Contents -->
+    <aside id="sidebar" class="fixed lg:sticky top-[61px] left-0 z-30 h-[calc(100vh-61px)] w-80 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white/95 dark:bg-plum-925/95 backdrop-blur-md border-r border-purple-200/80 dark:border-purple-900/70 flex flex-col">
+      <!-- Progress Header -->
+      <div class="p-4 border-b border-purple-200/80 dark:border-purple-900/70">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Chapter 5 Mastery</span>
+          <span id="progressText" class="font-mono text-purple-600 dark:text-purple-300">0 / 7 Modules (0%)</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-purple-100 dark:bg-plum-850 overflow-hidden">
+          <div id="progressBar" class="h-full grad-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Check off sections as you master them</span>
+          <button id="resetProgress" class="hover:underline text-fuchsia-600 dark:text-fuchsia-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm">
+        <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">DNA Architecture &amp; Copying</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-1" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-1" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.1 Double-Helical DNA &amp; Topology</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">B-DNA, Tm, Supercoiling, Topo I/II</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-2" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-2" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.2 DNA Replication &amp; Proofreading</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">5'→3' Pol, Exo, Leading vs. Lagging</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">DNA Damage &amp; Repair Pathways</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-3" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-3" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.3A Single-Strand Excision Repair</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Deamination, BER, MMR, NER (XP)</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-4" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-4" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.3B DSB Repair &amp; Recombination</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">NHEJ vs. Homologous Recombination</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">RNA Synthesis, Decoding &amp; Translation</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-5" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-5" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.4 Transcription &amp; mRNA Processing</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">RNA Pol, 5' Cap, Poly(A), Alt. Splicing</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-6" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-6" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.5 Genetic Code, tRNA &amp; Wobble</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">64 Codons, ORF, Mutations, Inosine</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="mod-7" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#mod-7" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5.6 Stepwise Protein Synthesis</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">80S Ribosome, eIFs, E-P-A Sites, RFs</div>
+          </a>
+        </div>
+
+        <div class="pt-3">
+          <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-500/20 via-fuchsia-500/20 to-violet-500/20 hover:from-purple-500/30 hover:to-fuchsia-500/30 text-purple-800 dark:text-purple-200 border border-purple-500/40 font-semibold text-xs transition">
+            <span>🧬 Master Enzyme &amp; Exam Trap Sheet</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Study Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 space-y-10 max-w-5xl mx-auto">
+
+      <!-- Hero Banner -->
+      <section class="rounded-3xl grad-hero text-white p-6 sm:p-8 border border-purple-400/30 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-bold">
+                <span>🧬 Philadelphia University • Biotechnology Dept. (0240386)</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-200/25 backdrop-blur-sm border border-white/35 text-white text-xs font-extrabold shadow-sm">
+                <span>💜 Go YOU! Good luck! ✨</span>
+              </div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Molecular Biology: Central Dogma &amp; DNA Repair</h2>
+            <p class="text-sm text-purple-100/90 leading-relaxed">
+              Complete breakdown of <strong>Chapter 5 (Sections 5.1 through 5.6)</strong> tailored for Genetics &amp; Bioengineering—combining <span class="text-fuchsia-200 font-bold">ELI5 Analogies</span>, <span class="text-violet-200 font-bold">Step-by-Step Enzyme Pathways</span>, interactive sequence &amp; mutation decoders, and clinical disease links.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0 w-full sm:w-auto">
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">Polymerase Direction</div>
+              <div class="font-mono font-bold text-fuchsia-200 text-sm">Builds 5' → 3'</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">Genetic Code</div>
+              <div class="font-mono font-bold text-violet-200 text-sm">61 aa + 3 Stop</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">Ribosome Size</div>
+              <div class="font-mono font-bold text-pink-200 text-sm">70S Bac / 80S Euk</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">Initiator tRNA</div>
+              <div class="font-mono font-bold text-amber-200 text-sm">tRNAᵢᴹᵉᵗ → P Site</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- No Search Results Message -->
+      <div id="noResults" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800">
+        <p class="text-lg font-bold">No matching molecular biology concepts found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for "Okazaki", "BER", "MMR", "NER", "NHEJ", "splicing", "wobble", or "eIF4E".</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 1: SECTION 5.1 (DOUBLE-HELICAL DNA & TOPOLOGY)               -->
+      <!-- =================================================================== -->
+      <article id="mod-1" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Section 5.1 • Slides 1–22</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.1 The Double-Helical Structure of DNA &amp; Supercoiling</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-1" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- ELI5 -->
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Why DNA Is the Vault &amp; RNA Is the Sticky Note:</strong> RNA has an extra reactive oxygen-hydrogen group (<strong>2'-OH</strong>) on its ribose sugar that acts like a built-in self-destruct trigger, snapping RNA chains apart at neutral pH. DNA lacks that oxygen (<strong>2'-H</strong> in deoxyribose), making DNA rock-solid for permanent genetic storage!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Zipper Strength &amp; Melting (<em>T</em><sub>m</sub>):</strong> G–C pairs are held together by <strong>3 hydrogen bonds</strong> (heavy-duty zipper), while A–T pairs only have <strong>2 hydrogen bonds</strong>. Higher G–C content means you need higher heat (<em>T</em><sub>m</sub>) to melt the duplex apart. Adding salt ions (+) shields the negatively charged phosphate backbones so they stop repelling each other, which also raises <em>T</em><sub>m</sub>.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Twist vs. Writhe (Phone Cord Analogy):</strong> Overwinding or underwinding a twisted cord builds up <em>torsional stress</em>. <strong>Twist</strong> is how many times the two strands wrap around the central axis; <strong>Writhe</strong> is when the whole double helix folds and crosses over itself in 3D space (supercoiling). <strong>Topoisomerase I</strong> snips 1 strand to let it swivel; <strong>Topoisomerase II</strong> snips both strands!
+            </p>
+          </div>
+
+          <!-- Mechanism & Facts -->
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Structural Specs &amp; DNA vs. RNA Comparison</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. B-Form DNA Geometry:</strong>
+                <br>• Antiparallel strands connected by <strong>3'–5' phosphodiester bonds</strong>; sequences are always written <strong>5' → 3'</strong>.
+                <br>• Base stacking spacing = <strong>0.34 nm</strong>; complete helical turn = <strong>3.4–3.6 nm</strong> (<strong>10–10.5 bp/turn</strong>).
+                <br>• Exterior features a <strong>Major Groove</strong> and <strong>Minor Groove</strong> where DNA-binding proteins read base sequences without unwinding the helix.
+              </p>
+              <p><strong>2. Factors Controlling Melting Temperature (<em>T</em><sub>m</sub> = 50% ssDNA):</strong>
+                <br>• <strong>↑ GC Content → ↑ <em>T</em><sub>m</sub></strong> (3 H-bonds in G≡C vs. 2 H-bonds in A=T).
+                <br>• <strong>↓ Ion Concentration → ↓ <em>T</em><sub>m</sub></strong> (less cation shielding of negative phosphate repulsion).
+                <br>• <strong>Extreme Low pH (acid) or High pH (alkaline) → Denatures DNA at low temp</strong> (protonation gives + charges; deprotonation gives − charges; like charges repel).
+              </p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-purple-200 dark:border-purple-800">
+                  <thead class="bg-purple-50 dark:bg-plum-925">
+                    <tr>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">Feature</th>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">DNA</th>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">RNA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">Sugar &amp; Bases</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">2-Deoxyribose (2'-H); A, T, C, G</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Ribose (2'-OH); A, U, C, G</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">Structure &amp; Stability</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Double-stranded, longer, <strong>more stable</strong></td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Single-stranded, shorter, <strong>less stable</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">Propagation &amp; Site</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Self-replicating; Nucleus &amp; Mitochondria</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Not self-replicating; Nucleus, Cytoplasm, Ribosome</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 2: SECTION 5.2 (DNA REPLICATION & PROOFREADING)              -->
+      <!-- =================================================================== -->
+      <article id="mod-2" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Section 5.2 • Slides 1–21</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.2 DNA Replication, Fork Machinery &amp; Proofreading</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-2" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>The One-Way Street Rule:</strong> DNA polymerase can ONLY attach new bricks onto an existing <strong>free 3'-OH group</strong> (growing strictly <strong>5' → 3'</strong>). Because it cannot start from scratch on bare single-stranded DNA, <strong>Primase</strong> first lays down a short RNA starter strip (primer) with a free 3'-OH!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Leading vs. Lagging Strand (Two-Lane Highway):</strong> Since the two parental strands run in opposite directions (antiparallel), as the replication fork unzips forward, one new strand (<strong>Leading</strong>) cruises smoothly toward the fork using just one primer. The opposite strand (<strong>Lagging</strong>) has to be built backward away from the fork in short stitched chunks called <strong>Okazaki fragments</strong>, each needing its own RNA primer!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Hand-Shaped Proofreading:</strong> DNA polymerase looks like a half-opened right hand (Fingers, Palm, Thumb). If it grabs the wrong base, the geometry doesn't fit—the enzyme pauses and swings the 3' end down into its <strong>3' → 5' Exonuclease ("backspace") pocket</strong> to snip off the mistake before continuing!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Replication Requirements &amp; Fork Proteins</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Three Mandatory Requirements for All DNA Polymerases:</strong>
+                <br>• Single-stranded DNA <strong>template</strong> (read 3' → 5').
+                <br>• Base-paired <strong>primer</strong> with a free <strong>3'-OH</strong> group.
+                <br>• Pool of <strong>dNTPs</strong> (energy comes from cleaving off <strong>diphosphate / pyrophosphate, PP<sub>i</sub></strong> when forming the phosphodiester bond).
+              </p>
+              <p><strong>2. Replication Fork Enzyme Roles (Bidirectional from AT-Rich Origins):</strong>
+                <br>• <strong>Helicase:</strong> Melts/unwinds parental dsDNA at AT-rich origins (2 forks move in opposite directions).
+                <br>• <strong>Single-Strand Binding Proteins (SSBs):</strong> Coat and stabilize unwound ssDNA so strands don't re-anneal.
+                <br>• <strong>Topoisomerase:</strong> Breaks, swivels, and rejoins DNA ahead of the fork to relieve supercoiling strain.
+                <br>• <strong>Primase:</strong> Specialized RNA polymerase that synthesizes short RNA primers.
+                <br>• <strong>DNA Pol III:</strong> Extends primers in <strong>5' → 3'</strong> direction (continuous on leading; Okazaki fragments on lagging).
+                <br>• <strong>DNA Pol I &amp; DNA Ligase:</strong> DNA Pol I removes RNA primers and replaces them with DNA; <strong>DNA Ligase</strong> seals the nicks between Okazaki fragments.
+              </p>
+              <p><strong>3. High-Fidelity Proofreading:</strong> <strong>3' → 5' exonuclease activity</strong> excises mispaired bases from the growing 3' end.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 3: SECTION 5.3A (SINGLE-STRAND EXCISION REPAIR)              -->
+      <!-- =================================================================== -->
+      <article id="mod-3" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Section 5.3 (Part 1) • Slides 1–18</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.3A Point Mutations &amp; Single-Strand Excision Repair (BER, MMR, NER)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-3" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>The 5-Methylcytosine Trap (C → T):</strong> Normally, if Cytosine (C) loses an amino group (deamination), it becomes Uracil (U)—which clearly doesn't belong in DNA, so it's easily spotted. However, methylated Cytosine (<strong>5-methylcytosine</strong>) deaminates directly into <strong>Thymine (T)</strong>, creating a sneaky <strong>T–G mismatch</strong> using a normal DNA letter! If DNA replicates before fixing it, one daughter gets a permanent <strong>T–A mutant pair</strong>.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Three Repair Crews — Spot-Fix vs. Copy-Editor vs. Bulldozer:</strong>
+              <br>• <strong>BER (Base Excision Repair):</strong> A precision tweezer that plucks out ONE damaged/deaminated base <em>before</em> replication (fixes endogenous damage like T–G).
+              <br>• <strong>MMR (Mismatch Repair):</strong> A post-replication spellchecker that scans newly copied daughter strands for typos and small loops.
+              <br>• <strong>NER (Nucleotide Excision Repair):</strong> A heavy-duty road crew that scans for bulky bumps/kinks (like UV-induced <strong>thymine-thymine dimers</strong>) and cuts out an entire patch of nucleotides!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Step-by-Step Excision Pathways &amp; Clinical Links</div>
+            <div class="text-sm space-y-2.5 leading-relaxed">
+              <div class="p-3 rounded-xl bg-purple-50/70 dark:bg-plum-925 border border-purple-200/70 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-purple-700 dark:text-purple-300">1. Base Excision Repair (BER) — Endogenous Damage (Must occur BEFORE replication!)</div>
+                <div>• <strong>Step 1:</strong> <strong>DNA glycosylase</strong> flips out the wrong base (e.g., T in a T–G mismatch) and cleaves the base-sugar bond → leaves an <strong>abasic (AP) site</strong>.</div>
+                <div>• <strong>Step 2:</strong> <strong>APE1 endonuclease</strong> nicks the DNA backbone next to the abasic site.</div>
+                <div>• <strong>Step 3:</strong> <strong>AP lyase</strong> (part of <strong>DNA Pol β</strong>) removes the sugar-phosphate remnant.</div>
+                <div>• <strong>Step 4:</strong> <strong>DNA Pol β</strong> inserts the correct C, and <strong>DNA ligase</strong> seals the nick.</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-fuchsia-50/70 dark:bg-plum-925 border border-fuchsia-200/70 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-fuchsia-700 dark:text-fuchsia-300">2. Mismatch Excision Repair (MMR) — Occurs AFTER DNA Replication</div>
+                <div>• <strong>Step 1:</strong> <strong>MSH2–MSH6</strong> dimer recognizes the mispair and distinguishes the newly synthesized daughter strand (via its 3' end), recruiting <strong>MLH1</strong> and <strong>PMS2</strong> endonucleases to cut the daughter strand.</div>
+                <div>• <strong>Step 2:</strong> <strong>DNA helicase</strong> unwinds and <strong>DNA exonuclease</strong> removes several nucleotides from the cut daughter strand.</div>
+                <div>• <strong>Step 3:</strong> <strong>DNA polymerase</strong> fills the gap and <strong>DNA ligase</strong> seals it.</div>
+                <div>• <strong>Clinical Link:</strong> Inherited loss-of-function in <strong>MLH1</strong> or <strong>MSH2</strong> causes <strong>Hereditary Colorectal Cancer</strong>.</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-violet-50/70 dark:bg-plum-925 border border-violet-200/70 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-violet-700 dark:text-violet-300">3. Nucleotide Excision Repair (NER) — Bulky Exogenous Adducts &amp; UV T–T Dimers</div>
+                <div>• <strong>Step 1:</strong> <strong>XP-C + 23B</strong> complex detects helical distortion/kink (such as UV-induced thymine–thymine dimers).</div>
+                <div>• <strong>Step 2:</strong> Recruits <strong>TFIIH</strong> (helicase subunits unwind DNA), plus <strong>XP-G</strong> and <strong>RPA</strong> to stabilize a single-stranded bubble.</div>
+                <div>• <strong>Step 3:</strong> <strong>XP-F</strong> and <strong>XP-G endonucleases</strong> cut the damaged strand on both sides of the lesion.</div>
+                <div>• <strong>Step 4:</strong> <strong>DNA polymerase</strong> fills the gap and <strong>DNA ligase</strong> seals it.</div>
+                <div>• <strong>Clinical Link:</strong> Mutations in <strong>XP-A through XP-G</strong> cause <strong>Xeroderma Pigmentosum (XP)</strong> (extreme UV sensitivity &amp; skin/eye cancer).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 4: SECTION 5.3B (DOUBLE-STRAND BREAK REPAIR & RECOMBINATION) -->
+      <!-- =================================================================== -->
+      <article id="mod-4" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Section 5.3 (Part 2) • Slides 19–31</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.3B Double-Strand Break (DSB) Repair: NHEJ vs. Homologous Recombination</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-4" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Emergency Duct Tape (NHEJ) vs. Backup Hard Drive (Homologous Recombination):</strong> Ionizing radiation (X-rays, &gamma;-rays) can snap both DNA strands at once.
+              <br>• <strong>NHEJ (Nonhomologous End Joining)</strong> grabs the two broken ends with <strong>Ku70/80 + DNA-PK</strong> clamps and glues them straight back together without checking a backup template. It's fast and prevents losing half a chromosome, <em>but it's error-prone</em>—often chewing away a few base pairs (deletions) or accidentally gluing two different chromosomes together (creating oncogenic fusion proteins or promoter swaps)!
+              <br>• <strong>Homologous Recombination (HR)</strong> is error-free: it uses the undamaged sister chromatid or homologous chromosome as an exact blueprint via <strong>RecA / Rad51</strong> strand invasion and <strong>Holliday junctions</strong>.
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 NHEJ vs. HR &amp; Collapsed Replication Fork Repair</div>
+            <div class="text-sm space-y-2.5 leading-relaxed">
+              <p><strong>1. Nonhomologous End Joining (NHEJ) — Template-Free, Error-Prone:</strong>
+                <br>• <strong>Step 1:</strong> Two <strong>Ku80/Ku70 heterodimers + DNA-PK</strong> bind each broken DNA end to protect from degradation and tether them together.
+                <br>• <strong>Step 2–3:</strong> Processing proteins trim ends and <strong>DNA ligase</strong> joins them—typically losing several bp at the junction (inactivating genes or causing translocations/hybrid fusion proteins).
+              </p>
+              <p><strong>2. Homologous Recombination (DSB &amp; Collapsed Replication Fork Repair):</strong>
+                <br>• <strong>Step 1 (Resection):</strong> <strong>5'-exonucleases</strong> digest the 5' ends at the break, leaving single-stranded <strong>3' overhangs</strong>.
+                <br>• <strong>Step 2 (Strand Invasion):</strong> <strong>RecA</strong> (prokaryotes) or <strong>Rad51</strong> (eukaryotes) coats the 3' ssDNA and catalyzes invasion into the homologous duplex.
+                <br>• <strong>Step 3–4 (Extension &amp; Branch Migration):</strong> <strong>DNA polymerase</strong> extends the invading 3' end using the intact homolog as template; strands cross over to form <strong>Holliday structures</strong>.
+                <br>• <strong>Step 5–6 (Resolution):</strong> Crossover strands are cleaved and ligated to restore intact chromosomes (and generate genetic diversity during meiosis).
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 5: SECTION 5.4 (TRANSCRIPTION & PRE-mRNA PROCESSING)         -->
+      <!-- =================================================================== -->
+      <article id="mod-5" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Section 5.4 • Slides 1–19</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.4 Transcription, RNA Polymerase &amp; Eukaryotic mRNA Processing</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-5" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Template vs. Nontemplate (Coding) Strand:</strong> RNA polymerase walks along the <strong>3' → 5' template strand</strong> and builds a new RNA strand <strong>5' → 3'</strong> (using U instead of T). That means the newly made RNA has the <em>exact same sequence</em> as the opposite <strong>5' → 3' nontemplate strand</strong>—just swap every T for a U!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Dressing Pre-mRNA for the Cytoplasm Journey:</strong> In eukaryotes, transcription happens inside the nucleus, while ribosomes wait outside in the cytoplasm. Before leaving the nucleus, raw pre-mRNA gets three upgrades:
+              <br>1. A backwards-attached <strong>5' 7-methylguanylate cap</strong> (helmet + nuclear export passport + ribosome docking tag).
+              <br>2. A <strong>3' Poly(A) tail</strong> (100–250 Adenines acting as a fuse against degradation).
+              <br>3. <strong>Splicing</strong>: snipping out non-coding <strong>introns</strong> and gluing together coding <strong>exons</strong>. Mixing and matching exons (<strong>Alternative Splicing</strong>, like Fibronectin in fibroblasts vs. hepatocytes) lets one gene build multiple distinct proteins!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Bacterial RNA Pol Subunits &amp; Eukaryotic Processing</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Transcription Stages:</strong>
+                <br>• <strong>Initiation:</strong> RNA Pol + initiation factors bind the <strong>promoter</strong>, melt dsDNA, polymerize initial rNTPs, then dissociate from promoter &amp; initiation factors.
+                <br>• <strong>Elongation:</strong> RNA Pol moves <strong>3' → 5'</strong> along template DNA, adding rNTPs to the <strong>3' end</strong> of RNA (no primer needed!).
+                <br>• <strong>Termination:</strong> At stop site, releases completed RNA and dissociates from DNA.
+              </p>
+              <p><strong>2. Bacterial RNA Polymerase Core Subunits (Slide 11):</strong>
+                <br>• <strong>&beta;&prime; subunit (largest):</strong> Part of catalytic active center for RNA synthesis.
+                <br>• <strong>&beta; subunit (2nd largest):</strong> Remaining portion of catalytic active center.
+                <br>• <strong>&alpha; subunit (2 copies, 3rd largest):</strong> Communicates with transcription factors and promoter.
+                <br>• <strong>&omega; subunit (smallest):</strong> Facilitates assembly of the RNA Pol enzyme complex.
+              </p>
+              <p><strong>3. Eukaryotic Pre-mRNA Processing (Slides 12–19):</strong>
+                <br>• <strong>5' Cap:</strong> <strong>7-methylguanylate</strong> linked via an unusual <strong>5'–5' triphosphate linkage</strong> (protects from exonucleases, aids nuclear export &amp; translation initiation).
+                <br>• <strong>3' Poly(A) Tail:</strong> Endonuclease cleavage followed by addition of <strong>100–250 A's</strong> (stabilizes mRNA &amp; aids translation).
+                <br>• <strong>RNA Splicing &amp; UTRs:</strong> Introns removed, exons joined; mature mRNA keeps regulatory <strong>5' UTR</strong> and <strong>3' UTR</strong> sequences. <strong>Alternative splicing</strong> (e.g., <em>Fibronectin</em> gene including/excluding EIIIB and EIIIA exons in fibroblasts vs. hepatocytes) increases proteome diversity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 6: SECTION 5.5 (GENETIC CODE, tRNA & WOBBLE PAIRING)         -->
+      <!-- =================================================================== -->
+      <article id="mod-6" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Section 5.5 • Slides 1–22</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.5 The Genetic Code, tRNA Cloverleaf/L-Shape &amp; Wobble Base Pairing</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-6" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Degenerate Code &amp; Reading Frames:</strong> With 4 RNA letters taken 3 at a time (4<sup>3</sup> = 64), there are <strong>61 amino acid codons</strong> and <strong>3 stop codons (UAA, UAG, UGA)</strong>. Because 61 codons code for only 20 amino acids, multiple <em>synonymous</em> codons share the same amino acid (called <strong>degeneracy</strong>). Every mRNA can be read in 3 possible starting shifts (reading frames)—the right one is the longest <strong>Open Reading Frame (ORF)</strong> uninterrupted by stop codons!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>tRNA's 2D vs. 3D Shape:</strong> Flattened on paper, tRNA looks like a <strong>2D cloverleaf</strong> (D loop, Anticodon loop, Variable loop, TΨCG loop, and <strong>3'-CCA acceptor stem</strong> where the amino acid attaches). Folded in 3D inside the cell, it twists into an <strong>inverted 'L' shape</strong>!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Wobble Pairing (Why Cells Need Fewer Than 61 tRNAs):</strong> Remember strands pair antiparallel! So the <strong>3rd (last) base of the mRNA codon</strong> pairs with the <strong>1st (5') base of the tRNA anticodon</strong>. That position has relaxed geometry ("wobble"), especially when tRNA carries <strong>Inosine (I)</strong> (deaminated adenine), which can pair with <strong>A, C, or U</strong>!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Codon Rules, Point Mutations &amp; Wobble Table</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Key Genetic Code Numbers (Slides 8–10):</strong>
+                <br>• <strong>64 total codons</strong> = <strong>61 sense codons</strong> + <strong>3 stop codons (UAA, UAG, UGA)</strong>.
+                <br>• Only <strong>1 codon</strong> each: <strong>Methionine (AUG — start)</strong> and <strong>Tryptophan (UGG)</strong>.
+                <br>• <strong>6 codons</strong> each: <strong>Leucine (Leu)</strong>, <strong>Serine (Ser)</strong>, and <strong>Arginine (Arg)</strong>.
+                <br>• Alternative start codons: <strong>GUG</strong> (occasional in bacteria) and <strong>CUG</strong> (occasional for Met in eukaryotes).
+              </p>
+              <p><strong>2. Base-Substitution Mutation Effects (Slide 15):</strong>
+                <br>• <strong>Silent:</strong> Altered nucleotide still encodes the <em>same</em> amino acid → no effect on protein.
+                <br>• <strong>Missense:</strong> Changes one amino acid to a <em>different</em> amino acid → alters protein function.
+                <br>• <strong>Nonsense:</strong> Changes an amino acid codon into a <em>stop codon</em> → premature termination &amp; truncated nonfunctional protein.
+              </p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-purple-200 dark:border-purple-800">
+                  <thead class="bg-purple-50 dark:bg-plum-925">
+                    <tr>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">1st (5') Base in tRNA Anticodon (Wobble)</th>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">3rd (3') Base Recognized in mRNA Codon</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono">
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-bold text-purple-600 dark:text-purple-300">C</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">G only</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-bold text-purple-600 dark:text-purple-300">A</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">U only</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-bold text-purple-600 dark:text-purple-300">G</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">C or U (e.g., tRNA anticodon 5'-GAA-3' reads both 5'-UUU-3' &amp; 5'-UUC-3' for Phe)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-bold text-purple-600 dark:text-purple-300">U</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">A or G</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-bold text-fuchsia-600 dark:text-fuchsia-300">I (Inosine)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">A, C, or U (deaminated adenine; common in plants &amp; animals)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tool 1: DNA -> mRNA -> Polypeptide & Mutation Decoder -->
+        <div class="rounded-2xl p-5 bg-white/95 dark:bg-plum-850/95 border border-purple-400/50 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-purple-700 dark:text-purple-300">🧬 Interactive Decoder: DNA Template → mRNA → Reading Frames &amp; Amino Acids</h4>
+            <span class="text-[11px] font-mono text-slate-500">Enter 3'→5' DNA template or 5'→3' mRNA</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold mb-1">Sequence Input (e.g. DNA template 3'→5' or mRNA 5'→3')</label>
+              <input id="seq_input" type="text" value="TACGGATTTTTAGCAATT" class="w-full px-3 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono uppercase" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Input Type</label>
+              <select id="seq_type" class="w-full px-2.5 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono">
+                <option value="dna_template" selected>DNA Template (3' → 5')</option>
+                <option value="mrna">Mature mRNA (5' → 3')</option>
+              </select>
+            </div>
+          </div>
+          <div id="seq_out" class="p-3.5 rounded-xl bg-purple-50/60 dark:bg-plum-925 border border-purple-200/80 dark:border-purple-800/60 text-xs font-mono space-y-1.5"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 7: SECTION 5.6 (STEPWISE SYNTHESIS OF PROTEINS)              -->
+      <!-- =================================================================== -->
+      <article id="mod-7" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Section 5.6 • Slides 1–19</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5.6 Stepwise Protein Synthesis: Initiation, Elongation &amp; Termination</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="mod-7" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>The VIP Rule of the P Site:</strong> A ribosome has three parking spaces: <strong>A</strong> (Aminoacyl — Arrival), <strong>P</strong> (Peptidyl — Polypeptide holding), and <strong>E</strong> (Exit). Every normal charged tRNA MUST enter at the <strong>A site</strong>—with ONE VIP exception: the initiator <strong>tRNA<sub>i</sub><sup>Met</sup></strong> gets escorted straight into the <strong>P site</strong> during initiation! (Same aminoacyl-tRNA synthetase charges both tRNA<sub>i</sub><sup>Met</sup> and internal tRNA<sup>Met</sup>.)
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>How the Ribosome Finds the First AUG (Scanning):</strong> The 40S small subunit loads tRNA<sub>i</sub><sup>Met</sup> (forming the <strong>43S preinitiation complex</strong>), latches onto the 5' cap via the <strong>eIF4</strong> complex, and uses <strong>eIF4A helicase</strong> (powered by ATP) to iron out hairpins as it scans 5' → 3' until hitting the first AUG!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The 3-Beat Elongation Dance &amp; Termination:</strong>
+              <br>1. <strong>EF1α·GTP</strong> delivers the next tRNA into the <strong>A site</strong>.
+              <br>2. Large <strong>rRNA</strong> (a ribozyme!) catalyzes the peptide bond, transferring the growing chain onto the A-site tRNA.
+              <br>3. <strong>EF2·GTP</strong> shifts the ribosome one codon forward (<strong>translocation</strong>): empty tRNA moves P → E, peptidyl-tRNA moves A → P, opening A for the next round! When a stop codon hits A, <strong>eRF1</strong> (shaped like a tRNA) + <strong>eRF3·GTP</strong> cleave the finished protein free!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Ribosome Subunits &amp; All 8 Initiation + Elongation/Termination Steps</div>
+            <div class="text-sm space-y-2.5 leading-relaxed">
+              <p><strong>1. Ribosome Composition (Slides 3–6):</strong>
+                <br>• <strong>Bacterial (70S)</strong> vs. <strong>Vertebrate/Eukaryotic (80S = 40S + 60S)</strong> — structural difference lets antibiotics block bacterial ribosomes without harming mammalian cells.
+                <br>• Eukaryotic <strong>40S small subunit:</strong> 1 small rRNA (18S). Eukaryotic <strong>60S large subunit:</strong> large rRNA (28S), <strong>5S rRNA</strong>, and <strong>5.8S rRNA</strong>.
+              </p>
+
+              <div class="p-3 rounded-xl bg-purple-50/70 dark:bg-plum-925 border border-purple-200/70 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-purple-700 dark:text-purple-300">2. Eukaryotic Translation Initiation (Steps 1–8, Slides 10–13):</div>
+                <div>• <strong>Step 1:</strong> <strong>eIF2·GTP</strong> binds initiator <strong>Met-tRNA<sub>i</sub><sup>Met</sup></strong> (ternary complex).</div>
+                <div>• <strong>Step 2:</strong> 40S bound by <strong>eIF1, eIF1A, eIF3</strong> + ternary complex + <strong>eIF5</strong> → forms <strong>43S preinitiation complex</strong>.</div>
+                <div>• <strong>Step 3–4 (mRNA Activation &amp; Attachment):</strong> <strong>eIF4E</strong> binds the <strong>5' cap</strong>, <strong>eIF4G</strong> bridges to <strong>PABPC</strong> on the 3' poly(A) tail, and 43S attaches to the eIF4–mRNA complex.</div>
+                <div>• <strong>Step 5–6 (5'→3' Scanning &amp; 48S Complex):</strong> <strong>eIF4A</strong> (RNA helicase, uses ATP) unwinds 5' secondary structure during scanning; upon AUG recognition, <strong>eIF2·GTP is hydrolyzed to GDP + P<sub>i</sub></strong> → forms <strong>48S initiation complex</strong> with tRNA<sub>i</sub><sup>Met</sup> in the <strong>P site</strong>.</div>
+                <div>• <strong>Step 7–8 (Subunit Joining &amp; 80S Complex):</strong> <strong>60S</strong> joins (releasing eIF1, 2, 3, 4, 5); hydrolysis of <strong>eIF5B·GTP</strong> releases eIF5B and eIF1A → active <strong>80S initiation complex</strong>.</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-fuchsia-50/70 dark:bg-plum-925 border border-fuchsia-200/70 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-fuchsia-700 dark:text-fuchsia-300">3. Elongation &amp; Termination Factors (Slides 14–19):</div>
+                <div>• <strong>Elongation Step 1:</strong> <strong>EF1α·GTP</strong> brings next aminoacyl-tRNA to the <strong>A site</strong>; GTP hydrolysis locks tight binding.</div>
+                <div>• <strong>Elongation Step 2:</strong> <strong>Large rRNA</strong> catalyzes peptide bond formation between P-site peptide and A-site amino acid.</div>
+                <div>• <strong>Elongation Step 3:</strong> <strong>EF2·GTP</strong> hydrolysis drives <strong>translocation</strong> (empty tRNA → <strong>E site</strong>; peptidyl-tRNA → <strong>P site</strong>).</div>
+                <div>• <strong>Termination:</strong> <strong>eRF1</strong> (tRNA-shaped) binds stop codon in the <strong>A site</strong>; <strong>eRF3·GTP</strong> hydrolysis triggers peptidyl-tRNA cleavage and polypeptide release.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MASTER ENZYME & EXAM TRAP SHEET                                     -->
+      <!-- =================================================================== -->
+      <section id="cheat-sheet" class="scroll-mt-24 rounded-3xl p-6 bg-gradient-to-br from-purple-500/10 via-fuchsia-500/10 to-violet-500/10 dark:from-purple-950/50 dark:via-plum-850 dark:to-fuchsia-950/35 border border-purple-400/40 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg sm:text-xl font-extrabold grad-accent-text">🧬 Master Enzyme Directory &amp; High-Yield Exam Traps</h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-purple-400/25 to-fuchsia-400/25 text-purple-800 dark:text-purple-200 border border-purple-400/30">💜 Go Jamila! Quick Exam Review</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-purple-600 dark:text-purple-400">1. BER vs. MMR Timing Trap:</strong> Base Excision Repair (BER) MUST act <strong>before</strong> DNA replication (because T in a T–G mismatch is a normal DNA base and replication fixes it permanently as T–A). Mismatch Repair (MMR) acts <strong>after</strong> replication on the newly synthesized daughter strand.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-fuchsia-600 dark:text-fuchsia-400">2. Antiparallel Codon–Anticodon Numbering:</strong> Codon position <strong>3 (3' end)</strong> pairs with anticodon position <strong>1 (5' wobble end)</strong>. Inosine (I) at anticodon position 1 pairs with <strong>A, C, or U</strong> (NOT G!).
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-violet-600 dark:text-violet-400">3. Initiator vs. Elongator Met-tRNA:</strong> Both tRNA<sub>i</sub><sup>Met</sup> and tRNA<sup>Met</sup> are charged by the <strong>exact same aminoacyl-tRNA synthetase</strong>, yet ONLY tRNA<sub>i</sub><sup>Met</sup> binds directly to the <strong>P site</strong>—all other tRNAs enter via the <strong>A site</strong>.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-pink-600 dark:text-pink-400">4. Energy Currency in Translation:</strong> <strong>ATP</strong> is used to charge tRNAs and power <strong>eIF4A helicase</strong> during mRNA scanning; <strong>GTP</strong> powers <strong>eIF2, eIF5B, EF1α, EF2, and eRF3</strong>!
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pb-8">
+        💜 Good luck Jamila! You’ve got this! • Molecular Biology (0240386) Study Guide • Chapter 5 (Sections 5.1–5.6)
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('molbio_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('molbio_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. View Mode Switcher (Side-by-Side / ELI5 / Pathways)
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          document.body.classList.remove('mode-eli5', 'mode-mech');
+          if (mode === 'eli5') document.body.classList.add('mode-eli5');
+          if (mode === 'mech') document.body.classList.add('mode-mech');
+
+          modeBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-fuchsia-600', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-fuchsia-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        });
+      });
+
+      // 3. Mobile Sidebar Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
+      });
+      backdrop.addEventListener('click', closeSidebar);
+      document.querySelectorAll('#tocList a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeSidebar();
+        });
+      });
+
+      // 4. Mastery Checkboxes, Progress Sync & Purple Dopamine Confetti/Fireworks
+      const allChecks = document.querySelectorAll('.module-check');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const resetProgress = document.getElementById('resetProgress');
+      const totalModules = 7;
+
+      let mastered = JSON.parse(localStorage.getItem('molbio_mastered') || '{}');
+
+      function syncCheckboxes() {
+        allChecks.forEach(cb => {
+          cb.checked = !!mastered[cb.dataset.module];
+        });
+        const count = Object.values(mastered).filter(Boolean).length;
+        const pct = Math.round((count / totalModules) * 100);
+        progressText.textContent = `${count} / ${totalModules} Modules (${pct}%)`;
+        progressBar.style.width = `${pct}%`;
+      }
+
+      const canvas = document.getElementById('celebrationCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const palette = ['#c084fc', '#a855f7', '#e879f9', '#f472b6', '#818cf8', '#ddd6fe', '#f0abfc'];
+      const cheers = [
+        '💜 Go Jamila! Section mastered — you are unstoppable!',
+        '✨ Good luck Jamila! Another pathway locked in!',
+        '🧬 Go Jamila! +100 Molecular Biology Brainpower!',
+        '🌸 Slayed that mechanism, Jamila! Keep going!',
+        '🎆 Good luck Jamila! You are going to crush this exam!',
+        '🔮 Pure bioengineering genius energy — Go Jamila!'
+      ];
+
+      function showCutesyToast(text) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'dopamine-toast px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-400 text-white font-bold text-xs sm:text-sm shadow-xl border border-white/30 whitespace-nowrap';
+        toast.textContent = text;
+        container.innerHTML = '';
+        container.appendChild(toast);
+      }
+
+      function drawHeart(c, x, y, size) {
+        c.beginPath();
+        const topCurveHeight = size * 0.3;
+        c.moveTo(x, y + topCurveHeight);
+        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.3, x, y + size);
+        c.bezierCurveTo(x, y + (size + topCurveHeight) / 1.3, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        c.closePath();
+        c.fill();
+      }
+
+      function drawStar(c, cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        let step = Math.PI / spikes;
+        c.beginPath();
+        c.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        c.closePath();
+        c.fill();
+      }
+
+      function spawnBurst(x, y, count = 42, isFirework = false) {
+        const shapes = ['heart', 'star', 'ribbon', 'dot'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = isFirework ? (3 + Math.random() * 5.5) : (2.5 + Math.random() * 6.5);
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isFirework ? 1.5 : 3.2),
+            gravity: isFirework ? 0.11 : 0.16,
+            drag: 0.965,
+            size: 5 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.01
+          });
+        }
+        if (!animId) animateParticles();
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha > 0) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+
+            if (p.shape === 'heart') {
+              drawHeart(ctx, 0, -p.size / 2, p.size * 1.25);
+            } else if (p.shape === 'star') {
+              drawStar(ctx, 0, 0, 5, p.size * 0.85, p.size * 0.38);
+            } else if (p.shape === 'ribbon') {
+              ctx.fillRect(-p.size * 0.7, -p.size * 0.3, p.size * 1.4, p.size * 0.6);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        });
+
+        particles = particles.filter(p => p.alpha > 0);
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(animateParticles);
+        } else {
+          animId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function triggerDopamineCelebration(checkboxEl, totalMastered) {
+        const rect = checkboxEl.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        spawnBurst(originX, originY, 44, false);
+        setTimeout(() => {
+          const fwX = Math.min(window.innerWidth - 80, Math.max(80, originX + (Math.random() - 0.5) * 220));
+          const fwY = Math.max(90, originY - 110);
+          spawnBurst(fwX, fwY, 34, true);
+        }, 180);
+
+        const pill = checkboxEl.closest('label') || checkboxEl.closest('.toc-item');
+        if (pill) {
+          pill.classList.remove('pill-celebrate');
+          void pill.offsetWidth;
+          pill.classList.add('pill-celebrate');
+        }
+
+        if (totalMastered === totalModules) {
+          showCutesyToast('👑 7/7 ALL SECTIONS MASTERED! GO JAMILA! GOOD LUCK JAMILA — YOU ARE GOING TO ACE THIS EXAM! 🎆💜');
+          setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 55, true), 250);
+          setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 55, true), 450);
+          setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70, true), 650);
+        } else {
+          showCutesyToast(cheers[Math.floor(Math.random() * cheers.length)]);
+        }
+      }
+
+      allChecks.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const isChecked = e.target.checked;
+          mastered[e.target.dataset.module] = isChecked;
+          localStorage.setItem('molbio_mastered', JSON.stringify(mastered));
+          syncCheckboxes();
+          if (isChecked) {
+            const count = Object.values(mastered).filter(Boolean).length;
+            triggerDopamineCelebration(e.target, count);
+          }
+        });
+      });
+
+      resetProgress.addEventListener('click', () => {
+        mastered = {};
+        localStorage.removeItem('molbio_mastered');
+        syncCheckboxes();
+      });
+      syncCheckboxes();
+
+      // 5. Instant Search Filter
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('clearSearch');
+      const modules = document.querySelectorAll('.study-module');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle('hidden', q.length === 0);
+        let visibleCount = 0;
+
+        modules.forEach(mod => {
+          const match = mod.textContent.toLowerCase().includes(q);
+          mod.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      });
+
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+
+      // 6. Interactive Sequence & Codon Decoder
+      const codonTable = {
+        UUU:'Phe', UUC:'Phe', UUA:'Leu', UUG:'Leu',
+        CUU:'Leu', CUC:'Leu', CUA:'Leu', CUG:'Leu',
+        AUU:'Ile', AUC:'Ile', AUA:'Ile', AUG:'Met (Start)',
+        GUU:'Val', GUC:'Val', GUA:'Val', GUG:'Val',
+        UCU:'Ser', UCC:'Ser', UCA:'Ser', UCG:'Ser',
+        CCU:'Pro', CCC:'Pro', CCA:'Pro', CCG:'Pro',
+        ACU:'Thr', ACC:'Thr', ACA:'Thr', ACG:'Thr',
+        GCU:'Ala', GCC:'Ala', GCA:'Ala', GCG:'Ala',
+        UAU:'Tyr', UAC:'Tyr', UAA:'STOP', UAG:'STOP',
+        CAU:'His', CAC:'His', CAA:'Gln', CAG:'Gln',
+        AAU:'Asn', AAC:'Asn', AAA:'Lys', AAG:'Lys',
+        GAU:'Asp', GAC:'Asp', GAA:'Glu', GAG:'Glu',
+        UGU:'Cys', UGC:'Cys', UGA:'STOP', UGG:'Trp',
+        CGU:'Arg', CGC:'Arg', CGA:'Arg', CGG:'Arg',
+        AGU:'Ser', AGC:'Ser', AGA:'Arg', AGG:'Arg',
+        GGU:'Gly', GGC:'Gly', GGA:'Gly', GGG:'Gly'
+      };
+
+      function decodeSequence() {
+        const raw = document.getElementById('seq_input').value.toUpperCase().replace(/[^ATCGU]/g, '');
+        const type = document.getElementById('seq_type').value;
+        const out = document.getElementById('seq_out');
+
+        if (!raw) {
+          out.innerHTML = '<span>Enter a valid nucleotide sequence (A, T, C, G, U).</span>';
+          return;
+        }
+
+        let mrna = '';
+        if (type === 'dna_template') {
+          const map = { A:'U', T:'A', C:'G', G:'C', U:'A' };
+          mrna = raw.split('').map(b => map[b] || '').join('');
+        } else {
+          mrna = raw.replace(/T/g, 'U');
+        }
+
+        function translateFrame(seq, offset) {
+          const aas = [];
+          for (let i = offset; i + 3 <= seq.length; i += 3) {
+            const codon = seq.slice(i, i + 3);
+            aas.push(`${codon} (${codonTable[codon] || '?'})`);
+          }
+          return aas.length ? aas.join(' → ') : 'Too short for a full codon';
+        }
+
+        out.innerHTML = `
+          <div><span class="text-purple-600 dark:text-purple-300 font-bold">5'→3' mRNA:</span> 5'-${mrna}-3'</div>
+          <div><span class="text-fuchsia-600 dark:text-fuchsia-300 font-bold">Frame 1:</span> ${translateFrame(mrna, 0)}</div>
+          <div><span class="text-violet-600 dark:text-violet-300 font-bold">Frame 2:</span> ${translateFrame(mrna, 1)}</div>
+          <div><span class="text-pink-600 dark:text-pink-300 font-bold">Frame 3:</span> ${translateFrame(mrna, 2)}</div>
+        `;
+      }
+
+      document.getElementById('seq_input').addEventListener('input', decodeSequence);
+      document.getElementById('seq_type').addEventListener('change', decodeSequence);
+      decodeSequence();
+    });
+  </script>
+</body>
+</html>
