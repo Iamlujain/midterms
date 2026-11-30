@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molecular Biology Lab Study Guide — Labs 1–4</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            plum: {
+              850: '#27193d',
+              925: '#1c1130',
+              950: '#150c26',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(192, 132, 252, 0.65); }
+
+    /* View Mode Toggles */
+    body.mode-eli5 .mechanism-block { display: none !important; }
+    body.mode-eli5 .dual-grid { grid-template-columns: 1fr !important; }
+    body.mode-mech .eli5-block { display: none !important; }
+    body.mode-mech .dual-grid { grid-template-columns: 1fr !important; }
+
+    /* Royal Purple Theme Utilities */
+    .grad-hero {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 35%, #c084fc 72%, #e879f9 100%);
+    }
+    .grad-accent-text {
+      background: linear-gradient(90deg, #c084fc, #e879f9, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-bar {
+      background: linear-gradient(90deg, #a855f7, #d946ef, #f472b6);
+    }
+    .grad-soft-card {
+      background: linear-gradient(135deg, rgba(243, 232, 255, 0.92) 0%, rgba(250, 232, 255, 0.85) 50%, rgba(237, 233, 254, 0.92) 100%);
+    }
+    .dark .grad-soft-card {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.34) 0%, rgba(112, 26, 117, 0.28) 50%, rgba(76, 29, 149, 0.36) 100%);
+    }
+
+    /* Dopamine Celebration Animations */
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14) rotate(-2deg); }
+      70% { transform: scale(0.96) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pill-celebrate {
+      animation: pillPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: #c084fc !important;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
+    }
+    @keyframes floatToast {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+      85% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+    }
+    .dopamine-toast {
+      animation: floatToast 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-purple-50/50 text-slate-900 dark:bg-plum-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-purple-500/30 selection:text-purple-200">
+
+  <!-- Full-screen Dopamine Confetti & Fireworks Canvas -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-plum-925/90 border-b border-purple-200/80 dark:border-purple-900/70">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" aria-label="Toggle Table of Contents" class="lg:hidden p-2 rounded-xl bg-purple-100/80 dark:bg-plum-850 hover:bg-purple-200 dark:hover:bg-purple-900/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">MOLECULAR BIOLOGY LAB • BT453</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Labs 1–4 Exam Guide</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">gDNA Extraction, Spectrophotometry, Gel &amp; PCR</h1>
+        </div>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
+        <svg class="w-4 h-4 text-purple-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Filter EDTA, SDS, phenol, A260/A280, agarose, Taq, Tm..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800/70 focus:outline-none focus:ring-2 focus:ring-purple-500/50 placeholder:text-slate-400" />
+        <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
+      </div>
+
+      <!-- Right: Study Mode Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="inline-flex rounded-xl p-1 bg-purple-100/70 dark:bg-plum-850 border border-purple-200/80 dark:border-purple-800/70 text-xs font-semibold" role="group" aria-label="Study View Mode">
+          <button data-mode="both" class="mode-btn px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-sm transition">Side-by-Side</button>
+          <button data-mode="eli5" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">ELI5 Only</button>
+          <button data-mode="mech" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Protocols &amp; Reagents</button>
+        </div>
+
+        <button id="themeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-xl bg-purple-100/70 dark:bg-plum-850 hover:bg-purple-200 dark:hover:bg-purple-900/60 border border-purple-200/80 dark:border-purple-800/70 transition">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-purple-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Collapsible / Sticky Sidebar Table of Contents -->
+    <aside id="sidebar" class="fixed lg:sticky top-[61px] left-0 z-30 h-[calc(100vh-61px)] w-80 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white/95 dark:bg-plum-925/95 backdrop-blur-md border-r border-purple-200/80 dark:border-purple-900/70 flex flex-col">
+      <!-- Progress Header -->
+      <div class="p-4 border-b border-purple-200/80 dark:border-purple-900/70">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Lab Exam Mastery</span>
+          <span id="progressText" class="font-mono text-purple-600 dark:text-purple-300">0 / 6 Labs (0%)</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-purple-100 dark:bg-plum-850 overflow-hidden">
+          <div id="progressBar" class="h-full grad-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Check off labs as you master them</span>
+          <button id="resetProgress" class="hover:underline text-fuchsia-600 dark:text-fuchsia-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm">
+        <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Lab 1 &amp; Lab 2 • Extraction &amp; QC</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="lab-1" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#lab-1" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Lab 1: DNA Extraction (Phenol/Chloroform)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">EDTA, RBC/Cell Lysis, SDS, Phases, Wash</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="lab-2a" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#lab-2a" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Lab 2A: Spectrophotometry (Quantity &amp; Purity)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Cuvettes, OD260, A260/A280, A260/A230</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="lab-2b" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#lab-2b" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Lab 2B: Agarose Gel Electrophoresis</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Agarose %, TBE vs TAE, RedSafe, Band QC</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Lab 3 &amp; Lab 4 • PCR &amp; Primer Design</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="lab-3a" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#lab-3a" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Lab 3A: PCR Principle &amp; Thermal Cycling</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Taq, MgCl2, 95°C / 55–65°C / 72°C</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="lab-3b" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#lab-3b" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Lab 3B: Tm &amp; PCR Reaction Prep (C1V1=C2V2)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Annealing Temp, Master Mix, Ready Mix</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-100/60 dark:hover:bg-plum-850 transition">
+          <input type="checkbox" data-module="lab-4" class="module-check mt-1 w-4 h-4 rounded accent-purple-500 cursor-pointer" />
+          <a href="#lab-4" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">Lab 4: Primer Design &amp; Stock Dilution</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">18–25 nt, 40–60% GC, Dimers, nmole × 10</div>
+          </a>
+        </div>
+
+        <div class="pt-3">
+          <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-500/20 via-fuchsia-500/20 to-violet-500/20 hover:from-purple-500/30 hover:to-fuchsia-500/30 text-purple-800 dark:text-purple-200 border border-purple-500/40 font-semibold text-xs transition">
+            <span>🧪 Master Reagent &amp; Exam Trap Sheet</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Study Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 space-y-10 max-w-5xl mx-auto">
+
+      <!-- Hero Banner -->
+      <section class="rounded-3xl grad-hero text-white p-6 sm:p-8 border border-purple-400/30 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-bold">
+                <span>🧪 Molecular Biology Lab • BT453 (Mr. Ahmed Ghuneim)</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-200/25 backdrop-blur-sm border border-white/35 text-white text-xs font-extrabold shadow-sm">
+                <span>💜 Go Jamila! Good luck! ✨</span>
+              </div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Labs 1–4 Exam Prep: From Blood Sample to PCR Band</h2>
+            <p class="text-sm text-purple-100/90 leading-relaxed">
+              Simplified, high-yield guide covering <strong>Phenol/Chloroform gDNA Extraction</strong>, <strong>Spectrophotometry</strong>, <strong>Agarose Gel Electrophoresis</strong>, <strong>PCR Cycling &amp; Mix Calculations</strong>, and <strong>Primer Design</strong>—with <span class="text-fuchsia-200 font-bold">ELI5 Analogies</span>, <span class="text-violet-200 font-bold">Step-by-Step Lab Protocols</span>, and live exam calculators!
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0 w-full sm:w-auto">
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">1.0 OD₂₆₀ (dsDNA)</div>
+              <div class="font-mono font-bold text-fuchsia-200 text-sm">50 µg/mL</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">Pure DNA Ratio</div>
+              <div class="font-mono font-bold text-violet-200 text-sm">A₂₆₀/A₂₈₀: 1.8–2.2</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">Annealing Temp</div>
+              <div class="font-mono font-bold text-pink-200 text-sm">Tₐ = Tₘ − 5 °C</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/25 backdrop-blur-sm border border-white/15">
+              <div class="text-purple-200/80">100 µM Stock H₂O</div>
+              <div class="font-mono font-bold text-amber-200 text-sm">nmole × 10 (µL)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- No Search Results Message -->
+      <div id="noResults" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800">
+        <p class="text-lg font-bold">No matching lab concepts found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for "EDTA", "SDS", "phenol", "A260", "TBE", "RedSafe", "Taq", or "nmole".</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- LAB 1: DNA EXTRACTION FROM BLOOD (PHENOL/CHLOROFORM)                -->
+      <!-- =================================================================== -->
+      <article id="lab-1" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Lab 1 • Slides 1–48</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Lab 1: Genomic DNA Extraction from Blood (Phenol/Chloroform)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="lab-1" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- ELI5 -->
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition — The 5-Stage Kitchen Rescue</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Why Whole Blood Needs Cleanup First:</strong> Human red blood cells (RBCs) have <em>no nucleus</em> (no gDNA) and are packed with hemoglobin that ruins PCR. Only <strong>white blood cells (WBCs / lymphocytes)</strong> hold our genomic DNA! So first we pop the fragile RBCs with a low-salt hypotonic buffer, spin down the intact WBCs into a pellet, and toss the red liquid away.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Oil &amp; Water Separation (Phenol:Chloroform):</strong> DNA has negatively charged phosphates, making it super polar—so DNA loves <strong>water (top aqueous layer)</strong>. Proteins and greasy membrane lipids are nonpolar/hydrophobic, so they get trapped in the dense <strong>bottom organic layer (phenol:chloroform)</strong>!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Salting, Clumping &amp; Rinsing:</strong> Positive sodium ions (<strong>Na⁺</strong> from NaCl &amp; Sodium Acetate) neutralize DNA's negative backbone so strands stop repelling each other and peel away from proteins. Adding <strong>100% Isopropanol</strong> pushes DNA out of water into visible white threads, <strong>70% Ethanol</strong> rinses off leftover salt without dissolving the DNA pellet, and <strong>TE Buffer</strong> rehydrates it for storage!
+            </p>
+          </div>
+
+          <!-- Mechanism & Facts -->
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Every Reagent &amp; Protocol Step (Exam Favorites)</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>5 Core Stages:</strong> 1. Cell Lysis → 2. Removal of Contaminants → 3. DNA Precipitation → 4. DNA Washing → 5. DNA Rehydration.</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-purple-200 dark:border-purple-800">
+                  <thead class="bg-purple-50 dark:bg-plum-925">
+                    <tr>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">Reagent / Step</th>
+                      <th class="p-2 border border-purple-200 dark:border-purple-800 text-left">Exact Exam Role</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">EDTA (in blood tube &amp; buffers)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Chelates (binds) <strong>Mg²⁺ ions</strong>, which are essential cofactors for <strong>DNases</strong> → inactivates DNases &amp; prevents blood clotting.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">RBC Lysis Solution (1 mM EDTA)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800"><strong>Hypotonic solution</strong> that bursts RBCs by osmosis while leaving WBCs intact (centrifuge 2000 × g, 10 min → keep WBC pellet).</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">1 M NaCl &amp; 3 M Sodium Acetate</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800"><strong>Na⁺ ions</strong> neutralize negative DNA phosphates, breaking DNA–protein ionic interactions and helping DNA molecules clump together.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">Cell Lysis Solution (0.5% SDS)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Detergent <strong>SDS</strong> disrupts WBC cell &amp; nuclear lipid membranes, releasing gDNA.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">RNase A (37 °C, 60 min)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Nuclease that catalyzes the degradation of contaminating <strong>RNA</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">Phenol : Chloroform</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800">Denatures &amp; captures proteins and lipids in the <strong>bottom organic phase</strong>; polar DNA stays in the <strong>top aqueous phase</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">100% Isopropanol (invert 25×)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800"><strong>Precipitates DNA</strong> out of aqueous solution into a visible white pellet after centrifugation.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">70% Ethanol + Air Dry</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800"><strong>Washes DNA pellet</strong> to remove residual salts and organic contaminants; air-dried so ethanol doesn't inhibit downstream PCR.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800 font-semibold">TE Buffer (pH 8.0, 37 °C overnight)</td>
+                      <td class="p-2 border border-purple-200 dark:border-purple-800"><strong>Rehydrates &amp; dissolves</strong> DNA pellet; Tris maintains pH 8.0 and EDTA blocks DNases during storage.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- LAB 2A: SPECTROPHOTOMETRY (DNA QUANTITY & PURITY)                   -->
+      <!-- =================================================================== -->
+      <article id="lab-2a" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Lab 2 (Part 1) • Slides 1–17 &amp; Slide 65</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Lab 2A: Spectrophotometry — DNA Concentration &amp; Purity Ratios</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="lab-2a" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition — The 3 Wavelengths Cheat Code</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Why Quartz Cuvettes?</strong> DNA absorbs UV light at <strong>260 nm</strong>. Regular glass (340–2500 nm) and plastic (380–780 nm) block UV light at 260 nm like sunglasses! Only a <strong>Quartz cuvette</strong> lets UV light pass through cleanly.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>What Each Wavelength Measures:</strong>
+              <br>• <strong>260 nm:</strong> Nucleic acids (DNA / RNA) → tells you <em>how much</em> DNA you have (1.0 OD₂₆₀ = 50 µg/mL dsDNA).
+              <br>• <strong>280 nm:</strong> Aromatic amino acids in <strong>Proteins</strong> (plus phenol).
+              <br>• <strong>230 nm:</strong> Chemical contaminants (salts, EDTA, carbohydrates, residual phenol/guanidine).
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Reading Purity Like a Pro:</strong> If protein (A₂₈₀) is high, the denominator gets big and <strong>A₂₆₀/A₂₈₀ drops below 1.8</strong>. If RNA (which has a higher ratio than DNA) sneaks in, <strong>A₂₆₀/A₂₈₀ rises above 2.2</strong>! And if salts/phenol remain, <strong>A₂₆₀/A₂₃₀ drops below 1.7</strong>.
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Exact Formulas, Cuvette Ranges &amp; Lab Report Problem</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Cuvette Wavelength Ranges (Slide 7):</strong>
+                <br>• <strong>Quartz cuvette:</strong> UV range (required for DNA at <strong>260 nm</strong>).
+                <br>• <strong>Glass cuvette:</strong> 340–2500 nm (visible/near-IR only).
+                <br>• <strong>Plastic cuvette:</strong> Disposable, 380–780 nm (visible only).
+              </p>
+              <p><strong>2. Concentration Formula (Slides 8–11):</strong>
+                <br>• $\text{Dilution Factor (DF)} = \frac{V_f}{V_i} = \frac{V_{\text{DNA}} + V_{\text{diluent}}}{V_{\text{DNA}}}$
+                <br>• $\text{dsDNA Conc. } (\mu\text{g/mL}) = A_{260} \times \text{DF} \times 50$
+              </p>
+              <p><strong>3. Purity Ratios &amp; Interpretation (Slides 12–17):</strong>
+                <br>• <strong>$A_{260}/A_{280}$:</strong> <strong>1.8 – 2.2</strong> = Accepted pure DNA | <strong>&lt; 1.8</strong> = Protein contamination | <strong>&gt; 2.2</strong> = RNA / other nucleic acid contamination.
+                <br>• <strong>$A_{260}/A_{230}$:</strong> <strong>&gt; 1.7</strong> = Accepted purity | <strong>&lt; 1.7</strong> = Contaminated with salts, phenol, EDTA, or carbohydrates.
+              </p>
+              <div class="p-3 rounded-xl bg-purple-50/80 dark:bg-plum-925 border border-purple-200/80 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-purple-700 dark:text-purple-300">Solved Slide 65 Report Problem:</div>
+                <div>50 µL DNA + 1950 µL TE buffer ($V_f = 2000\text{ }\mu\text{L}$), $A_{260}=0.03$, $A_{280}=0.06$, $A_{230}=0.08$:</div>
+                <div>• $\text{DF} = 2000 / 50 = 40 \implies \text{Conc.} = 0.03 \times 40 \times 50 = \mathbf{60\text{ }\mu\text{g/mL}}$</div>
+                <div>• $A_{260}/A_{280} = 0.03 / 0.06 = \mathbf{0.50}$ ($&lt; 1.8 \implies$ <strong>protein contaminated</strong>)</div>
+                <div>• $A_{260}/A_{230} = 0.03 / 0.08 = \mathbf{0.375}$ ($&lt; 1.7 \implies$ <strong>salt/phenol/chemical contaminated</strong>)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tool 1: Spectrophotometer DNA Calculator -->
+        <div class="rounded-2xl p-5 bg-white/95 dark:bg-plum-850/95 border border-purple-400/50 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-purple-700 dark:text-purple-300">🧮 Live Exam Calculator: Spectrophotometer DNA Concentration &amp; Purity</h4>
+            <span class="text-[11px] font-mono text-slate-500">Test any exam numbers instantly</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">DNA Vol Vᵢ (µL)</label>
+              <input id="spec_vi" type="number" value="4" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Diluent Vol (µL)</label>
+              <input id="spec_vdil" type="number" value="996" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">A₂₆₀ Reading</label>
+              <input id="spec_260" type="number" value="0.06" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">A₂₈₀ Reading</label>
+              <input id="spec_280" type="number" value="0.03" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">A₂₃₀ Reading</label>
+              <input id="spec_230" type="number" value="0.03" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+          </div>
+          <div id="spec_out" class="p-3.5 rounded-xl bg-purple-50/60 dark:bg-plum-925 border border-purple-200/80 dark:border-purple-800/60 text-xs font-mono space-y-1"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- LAB 2B: AGAROSE GEL ELECTROPHORESIS                                 -->
+      <!-- =================================================================== -->
+      <article id="lab-2b" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Lab 2 (Part 2) • Slides 18–66</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Lab 2B: Agarose Gel Electrophoresis &amp; Band Interpretation</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="lab-2b" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition — The Forest Obstacle Course</div>
+            <p class="text-sm leading-relaxed">
+              <strong>"Run to Red":</strong> DNA's phosphate backbone is negatively charged (−), so when you turn on the power supply, DNA swims away from the black negative electrode (<strong>cathode −</strong>) toward the red positive electrode (<strong>anode +</strong>).
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Mice vs. Elephants in a Forest (Slide 29):</strong> Agarose (extracted from red seaweed) forms a tangled mesh sieve. Small DNA fragments (mice) weave effortlessly through the pores and travel <strong>fast &amp; far down the gel</strong>; giant DNA fragments (elephants) get snagged and stay <strong>slow &amp; near the top wells</strong>! Increasing agarose % packs the trees closer together (smaller pores) to separate tiny PCR bands (2% gel), while low % (0.7–1%) gives wide pores for huge genomic DNA.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Loading Dye vs. DNA Stain (Don't Mix Them Up!):</strong>
+              <br>• <strong>Loading Buffer</strong> (glycerol/sucrose + bromophenol blue/xylene cyanol) makes DNA sink into the well and lets you see with your bare eyes how far the run has progressed—it does <em>not</em> stain DNA!
+              <br>• <strong>RedSafe / Ethidium Bromide</strong> wedges between DNA base pairs (intercalates) and glows bright orange/green under <strong>UV light</strong>!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Buffers, Gel % Table &amp; Reading Gel Results</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Running Buffers (Maintain pH ~8 &amp; Conduct Current):</strong>
+                <br>• <strong>TBE (Tris-Borate-EDTA):</strong> Greater buffering capacity; sharper bands &amp; better resolution.
+                <br>• <strong>TAE (Tris-Acetate-EDTA):</strong> Lower buffering capacity; preferred when DNA will be purified/extracted out of the gel afterward.
+              </p>
+              <p><strong>2. Agarose Gel % vs. Separation Range (Slide 28):</strong>
+                <br>• <strong>0.3%:</strong> 60–5 kb | <strong>0.6%:</strong> 20–1 kb | <strong>0.7%:</strong> 10–0.8 kb | <strong>0.9%:</strong> 7–0.5 kb
+                <br>• <strong>1.2%:</strong> 6–0.4 kb | <strong>1.5%:</strong> 4–0.2 kb | <strong>2.0%:</strong> 3–0.1 kb (used for small PCR products like 177 bp!).
+                <br>• <em>Rule:</em> Cool melted agarose to <strong>60 °C</strong> before adding <strong>6 µL RedSafe per 100 mL</strong>; run at <strong>100 V for 1.5 hr</strong>.
+              </p>
+              <div class="p-3 rounded-xl bg-fuchsia-50/70 dark:bg-plum-925 border border-fuchsia-200/70 dark:border-purple-800/60 text-xs space-y-1">
+                <div class="font-bold text-fuchsia-700 dark:text-fuchsia-300">3. Diagnostic Gel Band Patterns (Slides 60–63):</div>
+                <div>• <strong>Single sharp, bright high-MW band near top:</strong> <strong>Intact gDNA</strong> (good integrity!).</div>
+                <div>• <strong>Long vertical smear down the lane:</strong> <strong>Degraded DNA</strong> (broken into random fragment sizes by DNases or harsh vortexing).</div>
+                <div>• <strong>Smear/cloud near the very bottom (&lt; 250 bp) or glow inside the well:</strong> <strong>Contaminated DNA</strong> (bottom fuzz = degraded RNA; bright glow stuck in well = protein-bound DNA).</div>
+                <div>• <strong>Completely empty lane:</strong> <strong>No DNA</strong> (extraction failed or sample wasn't loaded).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- LAB 3A: PCR PRINCIPLE & THERMAL CYCLING                             -->
+      <!-- =================================================================== -->
+      <article id="lab-3a" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Lab 3 (Part 1) • Slides 1–28</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Lab 3A: Polymerase Chain Reaction (PCR) Components &amp; Cycling Steps</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="lab-3a" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition — The Molecular Photocopier</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Why Taq Polymerase Is the Star:</strong> Invented by <strong>Kary B. Mullis</strong> (1993 Nobel Prize), PCR copies a specific target DNA region millions of times in ~2 hours. Normal human DNA polymerase would cook and die at 95 °C! <strong>Taq polymerase</strong> comes from <em>Thermus aquaticus</em> (a hot-springs bacterium), so it survives boiling temperatures and works fastest at <strong>72 °C</strong>.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The 3-Step Temperature Dance (30–35 Cycles):</strong>
+              <br>1. <strong>95 °C Denaturation (Melt):</strong> Breaks hydrogen bonds to unzip double-stranded DNA into single strands.
+              <br>2. <strong>55–65 °C Annealing (Stick):</strong> Cools just enough for short Forward &amp; Reverse primers to latch onto their matching target borders and offer a <strong>free 3'-OH</strong> starting handle.
+              <br>3. <strong>72 °C Extension (Build):</strong> Taq polymerase grabs dNTP bricks (with <strong>Mg²⁺</strong> as its essential spark plug!) and builds new DNA strands <strong>5' → 3'</strong>.
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 PCR Components &amp; Complete Thermal Cycler Program</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. The 6 Essential PCR Reaction Components:</strong>
+                <br>• <strong>Template DNA:</strong> Sample containing target sequence.
+                <br>• <strong>Taq DNA Polymerase:</strong> Thermostable polymerase from <em>Thermus aquaticus</em>; extends primers <strong>5' → 3'</strong>.
+                <br>• <strong>Forward &amp; Reverse Primers:</strong> Short (~20 nt) ssDNA oligos flanking the target; select the amplified region and provide a free <strong>3'-OH</strong> for synthesis.
+                <br>• <strong>dNTPs (dATP, dTTP, dGTP, dCTP):</strong> Nucleotide building blocks.
+                <br>• <strong>MgCl₂ (Mg²⁺ cofactor):</strong> Enhances Taq polymerase activity (too little = no product; too much = nonspecific bands).
+                <br>• <strong>Reaction Buffer:</strong> Maintains optimal pH and ionic strength.
+              </p>
+              <p><strong>2. Full Thermal Cycler Steps (Slides 24–28 &amp; Lab 4 Slide 52):</strong>
+                <br>• <strong>Initial Denaturation (95 °C, 1×):</strong> Removes supercoiling and relaxes genomic DNA before cycling.
+                <br>• <strong>Cycling (30–35×):</strong> Denaturation (<strong>95 °C</strong>, 30–60 s) → Annealing (<strong>55–65 °C</strong>, 30–60 s) → Extension (<strong>72 °C</strong>, ~1 min/kb).
+                <br>• <strong>Final Extension (72 °C, 5 min, 1×):</strong> Fills in any incomplete/protruding ends of newly synthesized strands.
+                <br>• <strong>Soak / Hold (4 °C, ∞):</strong> Keeps PCR products stable until removed from cycler.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- LAB 3B: ANNEALING TEMP & PCR REACTION PREP CALCULATIONS             -->
+      <!-- =================================================================== -->
+      <article id="lab-3b" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Lab 3 (Part 2) • Slides 29–62</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Lab 3B: Annealing Temperature (Tₘ − 5) &amp; PCR Mix Math (C₁V₁ = C₂V₂)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="lab-3b" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition — Goldilocks Temperature &amp; Master Mixes</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Goldilocks Annealing Temp ($T_a$):</strong>
+              <br>• <strong>Too Low:</strong> Primers get sloppy and stick to wrong spots → <em>non-specific amplification</em> (extra unwanted bands).
+              <br>• <strong>Too High:</strong> Primers stay melted off the template → <em>no binding / no PCR product</em>!
+              <br>• <strong>Just Right:</strong> Count G+C (4 °C each, because 3 H-bonds) and A+T (2 °C each, because 2 H-bonds), subtract 5 °C from each primer's $T_m$, and average the two!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Master Mix vs. Ready Mix (Exam Definition Question!):</strong>
+              <br>• <strong>2X Master Mix:</strong> Contains <em>everything</em> (Taq, buffer, MgCl₂, dNTPs) <strong>EXCEPT Template DNA and Primers</strong>.
+              <br>• <strong>2X Ready Mix:</strong> Master Mix <strong>PLUS dense material (glycerol/sucrose) + tracking dye</strong>—so you can pipette your PCR product straight into the agarose gel without adding loading buffer!
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Step-by-Step Formulas &amp; Slide 38–60 Worked Recipes</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Wallace Rule for Primer $T_m$ &amp; $T_a$ (Slides 31–35):</strong>
+                <br>• $T_m = 4(G + C) + 2(A + T)$
+                <br>• $T_a = T_m - 5\text{ }^\circ\text{C} \implies T_{a,\text{avg}} = \frac{T_{a,\text{Fwd}} + T_{a,\text{Rev}}}{2}$
+              </p>
+              <p><strong>2. Dilution Formula $C_1 V_1 = C_2 V_2$ (25 µL Total Reaction, Slides 38–51):</strong>
+                <br>• <strong>10X Buffer → 1X:</strong> $10 \cdot V_1 = 1 \cdot 25 \implies \mathbf{2.5\text{ }\mu\text{L}}$
+                <br>• <strong>25 mM MgCl₂ → 3 mM:</strong> $25 \cdot V_1 = 3 \cdot 25 \implies \mathbf{3.0\text{ }\mu\text{L}}$
+                <br>• <strong>10 mM dNTPs → 0.2 mM:</strong> $10 \cdot V_1 = 0.2 \cdot 25 \implies \mathbf{0.5\text{ }\mu\text{L}}$
+                <br>• <strong>10 U/µL Taq → 5 U total:</strong> $5\text{ U} / 10\text{ U/}\mu\text{L} = \mathbf{0.5\text{ }\mu\text{L}}$ *(Note: Slide 45 mistakenly multiplied by 25 to get 12.5 µL; in real lab 5 U from 10 U/µL is 0.5 µL, while the slide table writes 12.5 µL—know how your instructor wrote it!)*
+                <br>• <strong>Primers (Fwd &amp; Rev):</strong> Typically <strong>1 µL each</strong> (slide table rounds 1.25 µL to 1 µL), <strong>DNA = 1 µL</strong>, and <strong>Nuclease-free H₂O = $25 - \sum(\text{all other volumes})$</strong>.
+              </p>
+              <p><strong>3. 2X Master Mix / Ready Mix 25 µL Recipe (Slides 53–60 &amp; Lab 4 Slide 49):</strong>
+                <br>• <strong>12.5 µL</strong> 2X Master/Ready Mix + <strong>1 µL</strong> Fwd Primer + <strong>1 µL</strong> Rev Primer + <strong>1 µL</strong> DNA + <strong>9.5 µL</strong> H₂O = <strong>25 µL total</strong>!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tool 2: Primer Tm & Annealing Temperature Calculator -->
+        <div class="rounded-2xl p-5 bg-white/95 dark:bg-plum-850/95 border border-purple-400/50 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-purple-700 dark:text-purple-300">🌡️ Live Exam Calculator: Primer Tₘ, Annealing Temp (Tₘ − 5) &amp; GC% Checker</h4>
+            <span class="text-[11px] font-mono text-slate-500">Pre-loaded with Slide 32 example</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Forward Primer (5' → 3')</label>
+              <input id="fwd_primer" type="text" value="TTAAAATGATAACCATCTCGC" class="w-full px-3 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono uppercase" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Reverse Primer (5' → 3')</label>
+              <input id="rev_primer" type="text" value="AAATTTGATGGACCTTGTCCA" class="w-full px-3 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono uppercase" />
+            </div>
+          </div>
+          <div id="tm_out" class="p-3.5 rounded-xl bg-purple-50/60 dark:bg-plum-925 border border-purple-200/80 dark:border-purple-800/60 text-xs font-mono space-y-1.5"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- LAB 4: PRIMER DESIGN & PRIMER STOCK DILUTION                        -->
+      <!-- =================================================================== -->
+      <article id="lab-4" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/80 dark:border-purple-900/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Lab 4 • Slides 1–54</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Lab 4: Primer Design Rules, Self-Complementarity &amp; Stock Dilution</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-plum-850 border border-purple-200 dark:border-purple-800 cursor-pointer hover:border-purple-500 transition">
+            <input type="checkbox" data-module="lab-4" class="module-check w-4 h-4 rounded accent-purple-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 grad-soft-card border border-purple-200/90 dark:border-purple-800/60 space-y-3">
+            <div class="text-purple-700 dark:text-purple-300 font-bold text-sm">💡 ELI5 Intuition — Designing Primers That Don't Sabotage PCR</div>
+            <p class="text-sm leading-relaxed">
+              <strong>The 3' Anchor Rule:</strong> Taq polymerase builds strictly off the <strong>3' end</strong> of a primer. If the 3' base doesn't match the template (or if the 3' end is too floppy/AT-rich), Taq cannot grip and you get <strong>zero amplification</strong>! Putting <strong>at least 2 G or C bases in the last 5 nucleotides at the 3' end</strong> acts like a 3-H-bond molecular staple ("GC clamp").
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Why Primers Stick to Themselves Instead of DNA:</strong>
+              <br>• <strong>Hairpin:</strong> One primer folds back and base-pairs with <em>itself</em> (&gt; 3 complementary bases inside one primer).
+              <br>• <strong>Homodimer:</strong> Two copies of the <em>same</em> primer (e.g., Fwd + Fwd) stick together.
+              <br>• <strong>Heterodimer:</strong> Forward and Reverse primers stick to <em>each other</em>—stealing primers away from the DNA template and forming tiny "primer-dimer" blobs at the bottom of the gel!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The Lyophilized Powder Shortcut (nmole × 10):</strong> Dry primer pellets arrive measured in <strong>nmoles</strong>. To make a <strong>100 µM</strong> stock solution, just multiply the nmoles on the tube by <strong>10</strong> and add that many <strong>µL of sterile water</strong>! Then dilute <strong>1:10</strong> (10 µL stock + 90 µL dH₂O) to get your <strong>10 µM working primer</strong>.
+            </p>
+          </div>
+
+          <div class="mechanism-block rounded-2xl p-5 bg-white dark:bg-plum-850 border border-purple-200/70 dark:border-purple-900/60 space-y-3">
+            <div class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm">🔬 Primer Design Checklist, Bioinformatics Tools &amp; Dilution Math</div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <p><strong>1. Mandatory Primer Design Criteria (Slides 4–12):</strong>
+                <br>• <strong>Length:</strong> <strong>18 – 25 nucleotides</strong> (too short → low specificity; too long → poor template binding).
+                <br>• <strong>GC Content:</strong> <strong>40% – 60%</strong>.
+                <br>• <strong>3' End Specificity &amp; Clamp:</strong> Exact match at 3' end + <strong>at least 2 G or C bases in the last 5 bases at the 3' end</strong>.
+                <br>• <strong>Avoid Repeats:</strong> No runs of <strong>4 or more identical bases</strong> (e.g., GGGG) or dinucleotide repeats (e.g., ATATATAT).
+                <br>• <strong>Avoid Secondary Structures:</strong> No intra-primer homology &gt; 3 bp (<strong>Hairpin</strong>), no <strong>Homodimers</strong> (same primer), and no <strong>Heterodimers</strong> (Fwd + Rev).
+                <br>• <strong>Annealing Temperature ($T_a$):</strong> <strong>55 °C – 65 °C</strong> (keep Fwd &amp; Rev $T_m$ close).
+              </p>
+              <p><strong>2. Bioinformatics Databases Used in Lab 4 (Slides 14–40):</strong>
+                <br>• <strong>NCBI / dbSNP / Ensembl:</strong> Retrieve target gene sequence &amp; SNP position (e.g., <em>Homo sapiens MC1R</em>, SNP <strong>rs1805008</strong>).
+                <br>• <strong>Primer3:</strong> Designs Forward and Reverse primers around target/SNP.
+                <br>• <strong>UCSC In-Silico PCR:</strong> Verifies primer specificity and predicts exact amplicon size (e.g., <strong>177 bp</strong> band on a <strong>2% agarose gel</strong>).
+              </p>
+              <p><strong>3. Primer Reconstitution &amp; Working Dilution (Slides 41–46):</strong>
+                <br>• Spin lyophilized tube down before opening so powder pellet stays at bottom.
+                <br>• <strong>100 µM Stock Volume ($\mu\text{L}$) = $\text{nmoles} \times 10$</strong> (Example: $58.5\text{ nmole} \times 10 = \mathbf{585\text{ }\mu\text{L}}$ H₂O).
+                <br>• <strong>10 µM Working Dilution (10:100):</strong> Mix <strong>10 µL of 100 µM stock + 90 µL sterile dH₂O</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tool 3: Primer Stock Dilution Calculator -->
+        <div class="rounded-2xl p-5 bg-white/95 dark:bg-plum-850/95 border border-purple-400/50 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-purple-700 dark:text-purple-300">💧 Live Exam Calculator: Lyophilized Primer Reconstitution &amp; Working Dilution</h4>
+            <span class="text-[11px] font-mono text-slate-500">Pre-loaded with Slide 44 example (58.5 nmoles)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Primer Amount on Tube (nmoles)</label>
+              <input id="prim_nmol" type="number" value="58.5" step="any" class="w-full px-3 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Target Stock Conc. (µM)</label>
+              <input id="prim_stock" type="number" value="100" step="any" class="w-full px-3 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Target Working Conc. (µM)</label>
+              <input id="prim_work" type="number" value="10" step="any" class="w-full px-3 py-1.5 rounded-lg bg-purple-50/60 dark:bg-plum-925 border border-purple-200 dark:border-purple-800 font-mono" />
+            </div>
+          </div>
+          <div id="prim_out" class="p-3.5 rounded-xl bg-purple-50/60 dark:bg-plum-925 border border-purple-200/80 dark:border-purple-800/60 text-xs font-mono space-y-1"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MASTER REAGENT & EXAM TRAP SHEET                                    -->
+      <!-- =================================================================== -->
+      <section id="cheat-sheet" class="scroll-mt-24 rounded-3xl p-6 bg-gradient-to-br from-purple-500/10 via-fuchsia-500/10 to-violet-500/10 dark:from-purple-950/50 dark:via-plum-850 dark:to-fuchsia-950/35 border border-purple-400/40 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg sm:text-xl font-extrabold grad-accent-text">🧪 Master Lab Exam Trap Sheet (Labs 1–4)</h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-purple-400/25 to-fuchsia-400/25 text-purple-800 dark:text-purple-200 border border-purple-400/30">💜 Go Jamila! You’ve got this!</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-purple-600 dark:text-purple-400">1. Which Layer Has DNA in Phenol/Chloroform?</strong> Polar DNA stays in the <strong>TOP aqueous phase</strong>; proteins and lipids go to the <strong>BOTTOM organic phase</strong>. Do NOT throw away the aqueous supernatant during phase separation!
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-fuchsia-600 dark:text-fuchsia-400">2. Loading Buffer vs. RedSafe/EtBr:</strong> Loading buffer (glycerol + bromophenol blue) adds density and tracks dye front—it does <strong>NOT</strong> visualize DNA. <strong>RedSafe / Ethidium Bromide</strong> intercalates DNA and fluoresces under <strong>UV light</strong>.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-violet-600 dark:text-violet-400">3. Spectrophotometer Dilution Factor Trap:</strong> Always add DNA volume + diluent volume for $V_f$! Example: 4 µL DNA + 996 µL H₂O = <strong>1000 µL</strong> total ($\text{DF} = 1000/4 = 250$). And always use a <strong>Quartz cuvette</strong> at 260 nm.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-plum-925/90 border border-purple-200/70 dark:border-purple-800/60">
+            <strong class="text-pink-600 dark:text-pink-400">4. Master Mix vs. Ready Mix:</strong> Both omit <strong>DNA and primers</strong>; only <strong>2X Ready Mix</strong> already includes dense material + tracking dye for direct gel loading after PCR.
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pb-8">
+        💜 Good luck Jamila! Go crush your Molecular Biology Lab exam! • BT453 (Labs 1–4 Study Guide)
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('molbio_lab_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('molbio_lab_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. View Mode Switcher (Side-by-Side / ELI5 / Protocols)
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          document.body.classList.remove('mode-eli5', 'mode-mech');
+          if (mode === 'eli5') document.body.classList.add('mode-eli5');
+          if (mode === 'mech') document.body.classList.add('mode-mech');
+
+          modeBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-fuchsia-600', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-fuchsia-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        });
+      });
+
+      // 3. Mobile Sidebar Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
+      });
+      backdrop.addEventListener('click', closeSidebar);
+      document.querySelectorAll('#tocList a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeSidebar();
+        });
+      });
+
+      // 4. Mastery Checkboxes, Progress Sync & Purple Dopamine Confetti/Fireworks
+      const allChecks = document.querySelectorAll('.module-check');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const resetProgress = document.getElementById('resetProgress');
+      const totalModules = 6;
+
+      let mastered = JSON.parse(localStorage.getItem('molbio_lab_mastered') || '{}');
+
+      function syncCheckboxes() {
+        allChecks.forEach(cb => {
+          cb.checked = !!mastered[cb.dataset.module];
+        });
+        const count = Object.values(mastered).filter(Boolean).length;
+        const pct = Math.round((count / totalModules) * 100);
+        progressText.textContent = `${count} / ${totalModules} Labs (${pct}%)`;
+        progressBar.style.width = `${pct}%`;
+      }
+
+      const canvas = document.getElementById('celebrationCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const palette = ['#c084fc', '#a855f7', '#e879f9', '#f472b6', '#818cf8', '#ddd6fe', '#f0abfc'];
+      const cheers = [
+        '💜 Go Jamila! Lab section mastered — you are unstoppable!',
+        '✨ Good luck Jamila! Another protocol locked in!',
+        '🧪 Go Jamila! +100 Molecular Lab Brainpower!',
+        '🌸 Slayed that protocol, Jamila! Keep going!',
+        '🎆 Good luck Jamila! You are going to crush this lab exam!',
+        '🔮 Pure biotechnology genius energy — Go Jamila!'
+      ];
+
+      function showCutesyToast(text) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'dopamine-toast px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-400 text-white font-bold text-xs sm:text-sm shadow-xl border border-white/30 whitespace-nowrap';
+        toast.textContent = text;
+        container.innerHTML = '';
+        container.appendChild(toast);
+      }
+
+      function drawHeart(c, x, y, size) {
+        c.beginPath();
+        const topCurveHeight = size * 0.3;
+        c.moveTo(x, y + topCurveHeight);
+        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.3, x, y + size);
+        c.bezierCurveTo(x, y + (size + topCurveHeight) / 1.3, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        c.closePath();
+        c.fill();
+      }
+
+      function drawStar(c, cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        let step = Math.PI / spikes;
+        c.beginPath();
+        c.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        c.closePath();
+        c.fill();
+      }
+
+      function spawnBurst(x, y, count = 42, isFirework = false) {
+        const shapes = ['heart', 'star', 'ribbon', 'dot'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = isFirework ? (3 + Math.random() * 5.5) : (2.5 + Math.random() * 6.5);
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isFirework ? 1.5 : 3.2),
+            gravity: isFirework ? 0.11 : 0.16,
+            drag: 0.965,
+            size: 5 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.01
+          });
+        }
+        if (!animId) animateParticles();
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha > 0) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+
+            if (p.shape === 'heart') {
+              drawHeart(ctx, 0, -p.size / 2, p.size * 1.25);
+            } else if (p.shape === 'star') {
+              drawStar(ctx, 0, 0, 5, p.size * 0.85, p.size * 0.38);
+            } else if (p.shape === 'ribbon') {
+              ctx.fillRect(-p.size * 0.7, -p.size * 0.3, p.size * 1.4, p.size * 0.6);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        });
+
+        particles = particles.filter(p => p.alpha > 0);
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(animateParticles);
+        } else {
+          animId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function triggerDopamineCelebration(checkboxEl, totalMastered) {
+        const rect = checkboxEl.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        spawnBurst(originX, originY, 44, false);
+        setTimeout(() => {
+          const fwX = Math.min(window.innerWidth - 80, Math.max(80, originX + (Math.random() - 0.5) * 220));
+          const fwY = Math.max(90, originY - 110);
+          spawnBurst(fwX, fwY, 34, true);
+        }, 180);
+
+        const pill = checkboxEl.closest('label') || checkboxEl.closest('.toc-item');
+        if (pill) {
+          pill.classList.remove('pill-celebrate');
+          void pill.offsetWidth;
+          pill.classList.add('pill-celebrate');
+        }
+
+        if (totalMastered === totalModules) {
+          showCutesyToast('👑 6/6 ALL LABS MASTERED! GO JAMILA! GOOD LUCK JAMILA — YOU ARE GOING TO ACE THIS LAB EXAM! 🎆💜');
+          setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 55, true), 250);
+          setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 55, true), 450);
+          setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70, true), 650);
+        } else {
+          showCutesyToast(cheers[Math.floor(Math.random() * cheers.length)]);
+        }
+      }
+
+      allChecks.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const isChecked = e.target.checked;
+          mastered[e.target.dataset.module] = isChecked;
+          localStorage.setItem('molbio_lab_mastered', JSON.stringify(mastered));
+          syncCheckboxes();
+          if (isChecked) {
+            const count = Object.values(mastered).filter(Boolean).length;
+            triggerDopamineCelebration(e.target, count);
+          }
+        });
+      });
+
+      resetProgress.addEventListener('click', () => {
+        mastered = {};
+        localStorage.removeItem('molbio_lab_mastered');
+        syncCheckboxes();
+      });
+      syncCheckboxes();
+
+      // 5. Instant Search Filter
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('clearSearch');
+      const modules = document.querySelectorAll('.study-module');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle('hidden', q.length === 0);
+        let visibleCount = 0;
+
+        modules.forEach(mod => {
+          const match = mod.textContent.toLowerCase().includes(q);
+          mod.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      });
+
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+
+      // 6. Live Spectrophotometer Calculator
+      function calcSpec() {
+        const vi = parseFloat(document.getElementById('spec_vi').value) || 0;
+        const vdil = parseFloat(document.getElementById('spec_vdil').value) || 0;
+        const a260 = parseFloat(document.getElementById('spec_260').value) || 0;
+        const a280 = parseFloat(document.getElementById('spec_280').value) || 0;
+        const a230 = parseFloat(document.getElementById('spec_230').value) || 0;
+        const out = document.getElementById('spec_out');
+
+        if (vi <= 0) {
+          out.innerHTML = '<span>Enter a positive DNA volume Vᵢ (µL).</span>';
+          return;
+        }
+        const vf = vi + vdil;
+        const df = vf / vi;
+        const conc = a260 * df * 50;
+        const r280 = a280 > 0 ? (a260 / a280) : 0;
+        const r230 = a230 > 0 ? (a260 / a230) : 0;
+
+        let status280 = 'Accepted pure DNA (1.8–2.2)';
+        if (r280 < 1.8) status280 = '⚠️ Protein / phenol contamination (< 1.8)';
+        else if (r280 > 2.2) status280 = '⚠️ RNA / other nucleic acid contamination (> 2.2)';
+
+        const status230 = r230 >= 1.7 ? 'Accepted purity (> 1.7)' : '⚠️ Salt / EDTA / phenol contamination (< 1.7)';
+
+        out.innerHTML = `
+          <div><span class="text-purple-600 dark:text-purple-300 font-bold">Dilution Factor (Vf / Vi):</span> ${vf} / ${vi} = <strong>${df.toFixed(2)}×</strong></div>
+          <div><span class="text-fuchsia-600 dark:text-fuchsia-300 font-bold">dsDNA Concentration:</span> ${a260} × ${df.toFixed(2)} × 50 = <strong>${conc.toFixed(2)} µg/mL</strong> (${(conc/1000).toFixed(3)} µg/µL)</div>
+          <div><span class="text-violet-600 dark:text-violet-300 font-bold">A₂₆₀ / A₂₈₀ Ratio:</span> <strong>${r280.toFixed(2)}</strong> → ${status280}</div>
+          <div><span class="text-pink-600 dark:text-pink-300 font-bold">A₂₆₀ / A₂₃₀ Ratio:</span> <strong>${r230.toFixed(2)}</strong> → ${status230}</div>
+        `;
+      }
+      ['spec_vi', 'spec_vdil', 'spec_260', 'spec_280', 'spec_230'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcSpec);
+      });
+      calcSpec();
+
+      // 7. Live Primer Tm & Annealing Temperature Calculator
+      function analyzePrimer(seq) {
+        const clean = seq.toUpperCase().replace(/[^ATCG]/g, '');
+        if (!clean) return null;
+        const g = (clean.match(/G/g) || []).length;
+        const c = (clean.match(/C/g) || []).length;
+        const a = (clean.match(/A/g) || []).length;
+        const t = (clean.match(/T/g) || []).length;
+        const tm = 4 * (g + c) + 2 * (a + t);
+        const ta = tm - 5;
+        const gcPct = ((g + c) / clean.length) * 100;
+        const last5 = clean.slice(-5);
+        const clampCount = (last5.match(/[GC]/g) || []).length;
+        return { len: clean.length, g, c, a, t, tm, ta, gcPct, clampCount };
+      }
+
+      function calcTm() {
+        const fwd = analyzePrimer(document.getElementById('fwd_primer').value);
+        const rev = analyzePrimer(document.getElementById('rev_primer').value);
+        const out = document.getElementById('tm_out');
+
+        if (!fwd || !rev) {
+          out.innerHTML = '<span>Enter valid A, T, C, G sequences for both primers.</span>';
+          return;
+        }
+        const avgTa = (fwd.ta + rev.ta) / 2;
+        out.innerHTML = `
+          <div><span class="text-purple-600 dark:text-purple-300 font-bold">Forward (${fwd.len} nt, ${fwd.gcPct.toFixed(1)}% GC, 3'-5bp GC=${fwd.clampCount}):</span> Tₘ = 4(${fwd.g}+${fwd.c}) + 2(${fwd.a}+${fwd.t}) = <strong>${fwd.tm} °C</strong> → Tₐ = <strong>${fwd.ta} °C</strong></div>
+          <div><span class="text-fuchsia-600 dark:text-fuchsia-300 font-bold">Reverse (${rev.len} nt, ${rev.gcPct.toFixed(1)}% GC, 3'-5bp GC=${rev.clampCount}):</span> Tₘ = 4(${rev.g}+${rev.c}) + 2(${rev.a}+${rev.t}) = <strong>${rev.tm} °C</strong> → Tₐ = <strong>${rev.ta} °C</strong></div>
+          <div><span class="text-violet-600 dark:text-violet-300 font-bold">Average PCR Annealing Temp:</span> (${fwd.ta} + ${rev.ta}) / 2 = <strong>${avgTa.toFixed(2)} °C</strong></div>
+        `;
+      }
+      document.getElementById('fwd_primer').addEventListener('input', calcTm);
+      document.getElementById('rev_primer').addEventListener('input', calcTm);
+      calcTm();
+
+      // 8. Live Primer Reconstitution & Working Dilution Calculator
+      function calcPrimerDilution() {
+        const nmol = parseFloat(document.getElementById('prim_nmol').value) || 0;
+        const stockConc = parseFloat(document.getElementById('prim_stock').value) || 100;
+        const workConc = parseFloat(document.getElementById('prim_work').value) || 10;
+        const out = document.getElementById('prim_out');
+
+        if (nmol <= 0 || stockConc <= 0 || workConc <= 0) {
+          out.innerHTML = '<span>Enter positive values for nmoles and concentrations.</span>';
+          return;
+        }
+        // Volume in uL to achieve stockConc (uM = pmol/uL; 1 nmol = 1000 pmol)
+        const waterVol = (nmol * 1000) / stockConc;
+        const stockNeededFor100 = (workConc * 100) / stockConc;
+        const waterNeededFor100 = 100 - stockNeededFor100;
+
+        out.innerHTML = `
+          <div><span class="text-purple-600 dark:text-purple-300 font-bold">1. Prepare ${stockConc} µM Stock:</span> Add <strong>${waterVol.toFixed(1)} µL</strong> sterile dH₂O to ${nmol} nmoles powder (for 100 µM stock, shortcut is nmole × 10 = ${(nmol*10).toFixed(1)} µL).</div>
+          <div><span class="text-fuchsia-600 dark:text-fuchsia-300 font-bold">2. Prepare 100 µL of ${workConc} µM Working Dilution:</span> Mix <strong>${stockNeededFor100.toFixed(1)} µL</strong> of ${stockConc} µM stock + <strong>${waterNeededFor100.toFixed(1)} µL</strong> sterile dH₂O.</div>
+        `;
+      }
+      ['prim_nmol', 'prim_stock', 'prim_work'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcPrimerDilution);
+      });
+      calcPrimerDilution();
+    });
+  </script>
+</body>
+</html>
