@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronics II Midterm Study Guide — Prof. Majed Omar Dwairi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            abyss: {
+              850: '#0f1f2e',
+              925: '#091420',
+              950: '#050c14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.65rem 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.25rem; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(20, 184, 166, 0.6); }
+
+    /* View Mode Toggles */
+    body.mode-eli5 .math-block { display: none !important; }
+    body.mode-eli5 .dual-grid { grid-template-columns: 1fr !important; }
+    body.mode-math .eli5-block { display: none !important; }
+    body.mode-math .dual-grid { grid-template-columns: 1fr !important; }
+
+    /* Emerald / Teal / Amber Gradient Utilities (Distinct from DSP Guide) */
+    .grad-hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 45%, #0284c7 80%, #d97706 100%);
+    }
+    .grad-bar {
+      background: linear-gradient(90deg, #10b981, #06b6d4, #f59e0b);
+    }
+
+    /* Dopamine Celebration Animations */
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14) rotate(-2deg); }
+      70% { transform: scale(0.96) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pill-celebrate {
+      animation: pillPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: #34d399 !important;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+    }
+    @keyframes floatToast {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.92); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    }
+    .toast-anim {
+      animation: floatToast 2.4s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-emerald-50/40 text-slate-900 dark:bg-abyss-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Full-screen Celebration Canvas & Toast -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-abyss-925/90 border-b border-emerald-200/70 dark:border-teal-900/60">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" aria-label="Toggle Table of Contents" class="lg:hidden p-2 rounded-xl bg-emerald-100/80 dark:bg-abyss-850 hover:bg-emerald-200 dark:hover:bg-teal-900/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-emerald-500/20 to-amber-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">ELECTRONICS II MIDTERM</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Ch. 1–3 + Handouts • Exam-Trimmed Scope</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Electronic Devices &amp; Amplifiers — Prof. Majed Omar Dwairi</h1>
+        </div>
+      </div>
+
+      <!-- Center: Live Search Filter -->
+      <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
+        <svg class="w-4 h-4 text-emerald-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search re model, Common-Base, JFET, E-MOSFET, Bode, Tilt, dB..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-abyss-850 border border-emerald-200 dark:border-teal-800/70 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 placeholder:text-slate-400" />
+        <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
+      </div>
+
+      <!-- Right: Study Mode Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="inline-flex rounded-xl p-1 bg-emerald-100/70 dark:bg-abyss-850 border border-emerald-200/80 dark:border-teal-800/70 text-xs font-semibold" role="group" aria-label="Study View Mode">
+          <button data-mode="both" class="mode-btn px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-sm transition">Side-by-Side</button>
+          <button data-mode="eli5" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">ELI5 Only</button>
+          <button data-mode="math" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Math &amp; Rules</button>
+        </div>
+
+        <button id="themeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-xl bg-emerald-100/70 dark:bg-abyss-850 hover:bg-emerald-200 dark:hover:bg-teal-900/60 border border-emerald-200/80 dark:border-teal-800/70 transition">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-teal-800 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Sticky Collapsible Sidebar TOC -->
+    <aside id="sidebar" class="fixed lg:sticky top-[61px] left-0 z-30 h-[calc(100vh-61px)] w-80 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white/95 dark:bg-abyss-925/95 backdrop-blur-md border-r border-emerald-200/70 dark:border-teal-900/60 flex flex-col">
+      <!-- Progress Header -->
+      <div class="p-4 border-b border-emerald-200/70 dark:border-teal-900/60">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Electronics II Mastery</span>
+          <span id="progressText" class="font-mono text-emerald-600 dark:text-emerald-400">0 / 10 Modules (0%)</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-emerald-100 dark:bg-abyss-850 overflow-hidden">
+          <div id="progressBar" class="h-full grad-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Check off modules as you master them</span>
+          <button id="resetProgress" class="hover:underline text-rose-500 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm">
+        <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Ch. 1 (Boylestad Ch. 5): BJT AC Analysis</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-1" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-1" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">1. BJT AC Modeling &amp; the $r_e$ Model</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 1 • Slides 5–21 ($r_e = 26\text{ mV}/I_E$)</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-2" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-2" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">2. CE Fixed-Bias &amp; Voltage-Divider</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 1 • Slides 22–43 ($Z_i, Z_o, A_v$)</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-3" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-3" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">3. Unbypassed CE, Emitter-Follower &amp; CB</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 1 • Slides 44–68 (Incl. Common-Base!)</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-4" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-4" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">4. Collector Feedback &amp; Two-Port $R_L/R_s$</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 1 • Slides 69–90, 113–125</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Ch. 2 (Boylestad Ch. 8): FET Amplifiers</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-5" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-5" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5. FET Small-Signal Model &amp; $g_m, r_d$</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2 • Slides 127–139</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-6" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-6" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">6. JFET Fixed-Bias, Self-Bias &amp; V-Divider</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2 • Slides 140–159</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-7" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-7" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">7. Source-Follower, CG, D-MOSFET &amp; E-MOSFET</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2 • Slides 160–183</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Ch. 3 (Boylestad Ch. 9) &amp; Handouts</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-8" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-8" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">8. Logs, Decibels, Octaves &amp; Decades</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 3 Slides 185–218 + Handout 1</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-9" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-9" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">9. Low-Frequency Response &amp; Bode Plots</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 3 • Slides 219–267 ($f_{L_S}, f_{L_C}, f_{L_E}$)</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-emerald-100/60 dark:hover:bg-abyss-850 transition">
+          <input type="checkbox" data-module="mod-10" class="module-check mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <a href="#mod-10" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">10. Square-Wave Testing (BW &amp; Tilt)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Handout 2 • Sec. 9.14 ($t_r$ &amp; $P\%$)</div>
+          </a>
+        </div>
+
+        <div class="pt-3">
+          <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-amber-500/20 hover:from-emerald-500/30 hover:to-amber-500/30 text-emerald-700 dark:text-emerald-200 border border-emerald-500/40 font-semibold text-xs transition">
+            <span>⚡ Rapid Formula &amp; Exam Trap Sheet</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Study Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 space-y-10 max-w-5xl mx-auto">
+
+      <!-- Hero / Scope Verification Banner -->
+      <section class="rounded-3xl grad-hero text-white p-6 sm:p-8 border border-emerald-400/30 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-emerald-100 text-xs font-bold">
+              <span>⚡ Electronics II Midterm Blueprint • Al-Balqa Applied University</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">BJT AC, FET Amplifiers &amp; Frequency Response</h2>
+            <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+              Built strictly around Prof. Majed Omar Dwairi's midterm syllabus: <strong>Chapter 1</strong> (BJT AC Analysis), <strong>Chapter 2</strong> (FET Amplifiers), <strong>Chapter 3</strong> (Low-Frequency Response &amp; Bode Plots), plus the <strong>Octave/Decade</strong> and <strong>Square-Wave Testing</strong> handouts. All deleted pages have been stripped out so you don't waste a single minute!
+            </p>
+          </div>
+
+          <div class="bg-black/25 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-xs space-y-2 min-w-[255px]">
+            <div class="font-bold text-amber-200 uppercase tracking-wider">✂️ Confirmed Deleted (Skip!)</div>
+            <ul class="space-y-1 text-emerald-50">
+              <li>• <strong>Ch. 1 Deleted:</strong> RC-Coupled, Cascode, Darlington &amp; Hybrid Model (Slides 91–112)</li>
+              <li>• <strong>Ch. 3 Deleted:</strong> Miller Effect, High-Freq BJT/FET, $f_T$, Multi-Stage &amp; PSpice (Slides 268–280+)</li>
+              <li>• <strong>Added Handouts:</strong> $-6\text{ dB/octave}$ vs. $-20\text{ dB/decade}$ &amp; Sec. 9.14 Square-Wave Testing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- No Search Results Banner -->
+      <div id="noResults" class="hidden rounded-2xl p-8 text-center bg-white dark:bg-abyss-850 border border-emerald-200 dark:border-teal-800">
+        <p class="text-lg font-bold">No matching Electronics II concepts found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching terms like <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-abyss-925">re</code>, <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-abyss-925">Common-Base</code>, <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-abyss-925">gm</code>, <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-abyss-925">E-MOSFET</code>, <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-abyss-925">fLE</code>, or <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-abyss-925">tilt</code>.</p>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 1: BJT AC MODELING & THE r_e MODEL -->
+      <!-- ===================================================================== -->
+      <article id="mod-1" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-emerald-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-emerald-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Module 01 • Ch. 1 Slides 5–21</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">AC Small-Signal Modeling &amp; the BJT $r_e$ Model</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 cursor-pointer hover:border-emerald-400 transition">
+            <input type="checkbox" data-module="mod-1" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-2">💡 ELI5 Intuition: DC vs. AC Superposition</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                Think of DC biasing as <strong>setting the stage</strong> (parking the transistor at its Q-point so it stays in the active region), and AC analysis as the <strong>actual show</strong> (amplifying tiny wiggles from a microphone or antenna). Because DC batteries have zero AC ripple, we short all DC supplies ($V_{CC} \to \text{GND}$) and short all big coupling/bypass capacitors in the midband. Inside the transistor, the base-emitter junction acts like a tiny forward-biased diode resistor $r_e$, and the collector acts like a controlled current pump $\beta I_b$ (or $\alpha I_e$).
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300 mb-2">📐 Formal AC Conversion &amp; $r_e$ Equations</div>
+              <ol class="text-sm space-y-1.5 list-decimal list-inside text-slate-700 dark:text-slate-200">
+                <li><strong>DC Step:</strong> Find $I_E$ (or $I_C \approx I_E$) using DC biasing rules.</li>
+                <li><strong>Dynamic Emitter Resistance:</strong>
+                  $$r_e = \frac{26\text{ mV}}{I_E} \quad (\text{at room temp } T \approx 25^\circ\text{C})$$
+                </li>
+                <li><strong>AC Equivalent Network Rules:</strong> Replace all capacitors ($C_1, C_2, C_E$) with <strong>short circuits</strong>; set all DC voltage sources ($V_{CC}, V_{EE}$) to <strong>ground</strong>.</li>
+                <li><strong>Output Resistance $r_o$:</strong> Given from Early voltage $V_A / I_C$ or datasheet $1/h_{oe}$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Side-by-Side SVG: CE vs CB r_e Models -->
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Visual Circuit Diagrams: Common-Emitter vs. Common-Base $r_e$ Models</div>
+            <svg viewBox="0 0 820 215" class="w-full h-auto max-h-60 mx-auto">
+              <!-- CE Model Box -->
+              <rect x="15" y="10" width="380" height="195" rx="14" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="1.5"/>
+              <text x="205" y="32" text-anchor="middle" fill="#10b981" font-size="13" font-weight="bold">Common-Emitter (CE) r_e Model</text>
+              <!-- Base terminal -->
+              <circle cx="45" cy="80" r="4" fill="#10b981"/>
+              <text x="32" y="75" fill="#94a3b8" font-size="12" font-weight="bold">B</text>
+              <line x1="49" y1="80" x2="115" y2="80" stroke="#94a3b8" stroke-width="2"/>
+              <text x="78" y="72" fill="#34d399" font-size="11">I_b →</text>
+              <!-- Resistor beta*re -->
+              <polyline points="115,80 115,98 107,103 123,111 107,119 123,127 107,135 115,140 115,165" fill="none" stroke="#34d399" stroke-width="2.2"/>
+              <text x="128" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">β r_e</text>
+              <!-- Controlled source beta*Ib -->
+              <line x1="230" y1="80" x2="230" y2="100" stroke="#94a3b8" stroke-width="2"/>
+              <polygon points="230,100 246,120 230,140 214,120" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="230" y1="108" x2="230" y2="132" stroke="#38bdf8" stroke-width="2"/>
+              <polygon points="230,134 226,126 234,126" fill="#38bdf8"/>
+              <text x="252" y="124" fill="#38bdf8" font-size="12" font-weight="bold">β I_b</text>
+              <line x1="230" y1="140" x2="230" y2="165" stroke="#94a3b8" stroke-width="2"/>
+              <!-- ro resistor -->
+              <line x1="230" y1="80" x2="315" y2="80" stroke="#94a3b8" stroke-width="2"/>
+              <polyline points="315,80 315,98 307,103 323,111 307,119 323,127 307,135 315,140 315,165" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <text x="328" y="124" fill="#fbbf24" font-size="12">r_o</text>
+              <!-- Collector terminal -->
+              <line x1="315" y1="80" x2="365" y2="80" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="365" cy="80" r="4" fill="#10b981"/>
+              <text x="374" y="75" fill="#94a3b8" font-size="12" font-weight="bold">C</text>
+              <!-- Emitter rail -->
+              <line x1="45" y1="165" x2="365" y2="165" stroke="#94a3b8" stroke-width="2"/>
+              <text x="205" y="185" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="bold">Emitter (E) — Common</text>
+
+              <!-- CB Model Box -->
+              <rect x="425" y="10" width="380" height="195" rx="14" fill="rgba(6,182,212,0.06)" stroke="#06b6d4" stroke-width="1.5"/>
+              <text x="615" y="32" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold">Common-Base (CB) r_e Model</text>
+              <!-- Emitter terminal -->
+              <circle cx="455" cy="80" r="4" fill="#06b6d4"/>
+              <text x="442" y="75" fill="#94a3b8" font-size="12" font-weight="bold">E</text>
+              <line x1="459" y1="80" x2="525" y2="80" stroke="#94a3b8" stroke-width="2"/>
+              <text x="485" y="72" fill="#22d3ee" font-size="11">I_e →</text>
+              <!-- Resistor re -->
+              <polyline points="525,80 525,98 517,103 533,111 517,119 533,127 517,135 525,140 525,165" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+              <text x="538" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">r_e</text>
+              <!-- Controlled source alpha*Ie (points UP!) -->
+              <line x1="640" y1="80" x2="640" y2="100" stroke="#94a3b8" stroke-width="2"/>
+              <polygon points="640,100 656,120 640,140 624,120" fill="none" stroke="#34d399" stroke-width="2"/>
+              <line x1="640" y1="108" x2="640" y2="132" stroke="#34d399" stroke-width="2"/>
+              <polygon points="640,106 636,114 644,114" fill="#34d399"/>
+              <text x="662" y="124" fill="#34d399" font-size="12" font-weight="bold">α I_e (↑)</text>
+              <line x1="640" y1="140" x2="640" y2="165" stroke="#94a3b8" stroke-width="2"/>
+              <!-- ro resistor -->
+              <line x1="640" y1="80" x2="725" y2="80" stroke="#94a3b8" stroke-width="2"/>
+              <polyline points="725,80 725,98 717,103 733,111 717,119 733,127 717,135 725,140 725,165" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <text x="738" y="124" fill="#fbbf24" font-size="12">r_o (MΩ)</text>
+              <!-- Collector terminal -->
+              <line x1="725" y1="80" x2="775" y2="80" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="775" cy="80" r="4" fill="#06b6d4"/>
+              <text x="784" y="75" fill="#94a3b8" font-size="12" font-weight="bold">C</text>
+              <!-- Base rail -->
+              <line x1="455" y1="165" x2="775" y2="165" stroke="#94a3b8" stroke-width="2"/>
+              <text x="615" y="185" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="bold">Base (B) — Common</text>
+            </svg>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-500/30 text-sm">
+            <span class="font-bold text-rose-600 dark:text-rose-300">⚠️ Slide Trap (Slide 19):</span>
+            In the CE model, input resistance is $\beta r_e$ and the current source $\beta I_b$ points <strong>down</strong> (giving $-180^\circ$ phase inversion). In the CB model, input resistance is just $r_e$ (very small!) and $\alpha I_e$ points <strong>up</strong> (so CB is <strong>non-inverting</strong>, $+A_v$).
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 2: CE FIXED-BIAS & VOLTAGE-DIVIDER -->
+      <!-- ===================================================================== -->
+      <article id="mod-2" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-emerald-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-emerald-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Module 02 • Ch. 1 Slides 22–43</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">CE Fixed-Bias &amp; Voltage-Divider Configurations</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 cursor-pointer hover:border-emerald-400 transition">
+            <input type="checkbox" data-module="mod-2" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-2">💡 ELI5 Intuition: Why $R_1$ and $R_2$ Collapse in AC</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                In DC, $R_1$ goes up to $+V_{CC}$ and $R_2$ goes down to Ground, forming a voltage divider. In AC, $+V_{CC}$ becomes Ground! That means both $R_1$ and $R_2$ have one leg on the Base and the other leg on Ground—they are literally in parallel ($R' = R_1 \parallel R_2$). Meanwhile, if the emitter bypass capacitor $C_E$ is present, it shorts $R_E$ to ground in AC, so the emitter sits directly at AC ground and the formulas become identical to Fixed-Bias (just swap $R_B$ for $R_1 \parallel R_2$)!
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300 mb-2">📐 Exact vs. Approximate Formulas</div>
+              <div class="text-sm space-y-2 text-slate-700 dark:text-slate-200">
+                <p><strong>1. CE Fixed-Bias:</strong></p>
+                $$Z_i = R_B \parallel \beta r_e, \quad Z_o = R_C \parallel r_o \cong R_C \;(r_o \ge 10R_C)$$
+                $$A_v = -\frac{R_C \parallel r_o}{r_e} \cong -\frac{R_C}{r_e}$$
+                <p><strong>2. Voltage-Divider Bias (Bypassed $C_E$):</strong> Let $R' = R_1 \parallel R_2$:</p>
+                $$Z_i = R_1 \parallel R_2 \parallel \beta r_e, \quad Z_o = R_C \parallel r_o \cong R_C, \quad A_v = -\frac{R_C \parallel r_o}{r_e} \cong -\frac{R_C}{r_e}$$
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-amber-500/10 border border-amber-500/30 text-sm space-y-1.5">
+            <div class="font-bold text-amber-700 dark:text-amber-300">📝 Worked Example (Example 5.2, Slides 39–43)</div>
+            <p>Given $V_{CC} = 22\text{ V}$, $R_1 = 56\text{ k}\Omega$, $R_2 = 8.2\text{ k}\Omega$, $R_C = 6.8\text{ k}\Omega$, $R_E = 1.5\text{ k}\Omega$ (bypassed), $\beta = 90$, $r_o = 50\text{ k}\Omega$:</p>
+            <p class="font-mono text-xs sm:text-sm">
+              1. Check $\beta R_E = 135\text{ k}\Omega \ge 10 R_2 = 82\text{ k}\Omega$ ✓ $\implies V_B = \frac{8.2}{56+8.2}(22) = 2.81\text{ V}$, $I_E = \frac{2.81 - 0.7}{1.5\text{ k}\Omega} = 1.41\text{ mA}$.<br/>
+              2. $r_e = \frac{26\text{ mV}}{1.41\text{ mA}} = 18.44\;\Omega \implies \beta r_e = 90(18.44) = 1.66\text{ k}\Omega$.<br/>
+              3. $Z_i = 56\text{ k}\Omega \parallel 8.2\text{ k}\Omega \parallel 1.66\text{ k}\Omega = \mathbf{1.35\text{ k}\Omega}$.<br/>
+              4. Since $r_o = 50\text{ k}\Omega &lt; 10 R_C = 68\text{ k}\Omega$, keep $r_o$: $Z_o = 6.8\text{ k}\Omega \parallel 50\text{ k}\Omega = \mathbf{5.98\text{ k}\Omega}$, and $A_v = -\frac{5.98\text{ k}\Omega}{18.44\;\Omega} = \mathbf{-324.3}$.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 3: UNBYPASSED CE, EMITTER-FOLLOWER & COMMON-BASE -->
+      <!-- ===================================================================== -->
+      <article id="mod-3" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-emerald-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-emerald-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Module 03 • Ch. 1 Slides 44–68</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">CE Unbypassed Emitter, Emitter-Follower (CC) &amp; Common-Base (CB)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 cursor-pointer hover:border-emerald-400 transition">
+            <input type="checkbox" data-module="mod-3" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-2">💡 ELI5 Intuition: Impedance Reflection ($\beta$ Multiplier)</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                Whenever an emitter resistor $R_E$ is <strong>not</strong> shorted by a capacitor, the Base "sees" $R_E$ magnified by $(\beta + 1) \approx \beta$ because emitter current is $\beta$ times bigger than base current! That shoots $Z_i$ way up (great for not loading down weak sensors), while trading off voltage gain.
+                <br/><br/>
+                • <strong>Emitter-Follower (CC):</strong> Output is taken from the Emitter. Gain is $\approx +1$ (buffer!), $Z_i$ is huge, and $Z_o$ is tiny ($\approx r_e$).<br/>
+                • <strong>Common-Base (CB):</strong> Input enters the Emitter, Base is grounded, output leaves the Collector. $Z_i$ is tiny ($\approx r_e$), $Z_o$ is high ($\approx R_C$), and $A_v$ is large and <strong>positive</strong>!
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300 mb-2">📐 Configuration Comparison Equations</div>
+              <div class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-200">
+                <div>
+                  <strong>A. CE Unbypassed $R_E$ (with $r_o \ge 10 R_C$):</strong>
+                  $$Z_b = \beta r_e + (\beta + 1)R_E \cong \beta(r_e + R_E), \quad Z_i = R_B \parallel Z_b$$
+                  $$Z_o \cong R_C, \quad A_v = -\frac{R_C}{r_e + R_E} \cong -\frac{R_C}{R_E} \;(R_E \gg r_e)$$
+                </div>
+                <div>
+                  <strong>B. Emitter-Follower (Common-Collector):</strong>
+                  $$Z_b = \beta r_e + (\beta + 1)R_E \cong \beta(r_e + R_E), \quad Z_i = R_B \parallel Z_b$$
+                  $$Z_o = R_E \parallel r_e \cong r_e, \quad A_v = \frac{R_E}{R_E + r_e} \cong 1 \quad (\text{Non-inverting})$$
+                </div>
+                <div>
+                  <strong>C. Common-Base (CB):</strong>
+                  $$Z_i = R_E \parallel r_e \cong r_e, \quad Z_o = R_C \parallel r_o \cong R_C, \quad A_v \cong +\frac{R_C}{r_e}, \quad A_i \cong -1$$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-500/30 text-sm">
+            <span class="font-bold text-rose-600 dark:text-rose-300">⚠️ Exam Trap on $Z_o$ for Unbypassed CE when $r_o$ is finite (Slide 46):</span>
+            If $r_o$ is NOT $\ge 10(R_C + R_E)$, then $Z_o$ for an unbypassed CE amplifier is <strong>not</strong> simply $R_C \parallel r_o$! Instead:
+            $$Z_o = R_C \parallel \left[ r_o + \frac{\beta(r_o + r_e)}{\beta r_e + R_E} R_E \right] \cong R_C \parallel r_o \left(1 + \frac{\beta R_E}{\beta r_e + R_E}\right)$$
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 4: COLLECTOR FEEDBACK & TWO-PORT R_L / R_s -->
+      <!-- ===================================================================== -->
+      <article id="mod-4" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-emerald-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-emerald-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-emerald-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Module 04 • Ch. 1 Slides 69–90 &amp; 113–125</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Collector-Feedback Bias &amp; Two-Port Effect of $R_L$ and $R_s$</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 cursor-pointer hover:border-emerald-400 transition">
+            <input type="checkbox" data-module="mod-4" class="module-check w-4 h-4 rounded accent-emerald-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-2">💡 ELI5 Intuition: Two Voltage Dividers in Every Real Amplifier</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                When you attach a signal generator with internal resistance $R_s$ at the input, and a speaker/load $R_L$ at the output, your ideal "no-load" gain $A_{v_{\text{NL}}}$ gets shaved down twice by two simple voltage dividers:
+                <br/>1. <strong>Input divider:</strong> Only $\frac{Z_i}{Z_i + R_s}$ of the source voltage $V_s$ actually reaches the amplifier input $V_i$.<br/>
+                2. <strong>Output divider:</strong> Only $\frac{R_L}{R_L + Z_o}$ of the amplified voltage reaches the load $R_L$.<br/>
+                Multiply those two fractions by $A_{v_{\text{NL}}}$, and you have the total system gain $A_{v_s} = V_o / V_s$!
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-300 mb-2">📐 Collector-Feedback &amp; Two-Port System Equations</div>
+              <div class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-200">
+                <div>
+                  <strong>1. Collector-Feedback ($R_F$ between C and B):</strong>
+                  $$Z_i = \beta r_e \parallel \frac{R_F}{|A_v|} \cong \frac{r_e}{\frac{1}{\beta} + \frac{R_C}{R_F}}, \quad Z_o \cong R_C \parallel R_F, \quad A_v \cong -\frac{R_C}{r_e}$$
+                </div>
+                <div>
+                  <strong>2. Two-Port Loaded &amp; Source Gain (Slides 113–125):</strong>
+                  $$A_{v_L} = \frac{V_o}{V_i} = \frac{R_L}{R_L + R_o} A_{v_{\text{NL}}}$$
+                  $$A_{v_s} = \frac{V_o}{V_s} = \left(\frac{R_i}{R_i + R_s}\right)\left(\frac{R_L}{R_L + R_o}\right) A_{v_{\text{NL}}}$$
+                  $$A_{i_L} = \frac{I_o}{I_i} = -A_{v_L} \frac{Z_i}{R_L}$$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-500/30 text-sm">
+            <span class="font-bold text-rose-600 dark:text-rose-300">⚠️ Two-Port Sensitivity Trap (Slide 125):</span>
+            For fixed-bias and voltage-divider CE amplifiers, $R_i$ does <strong>not</strong> depend on $R_L$, and $R_o$ does <strong>not</strong> depend on $R_s$. However, for <strong>Emitter-Follower</strong> and <strong>Collector-Feedback</strong>, $Z_i$ depends on $R_L$ (replace $R_E$ with $R_E \parallel R_L$ inside $Z_i$)! Always compute $Z_i$ with $R_L$ included for Emitter-Followers before applying $\frac{Z_i}{Z_i + R_s}$.
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 5: FET SMALL-SIGNAL MODEL & g_m, r_d -->
+      <!-- ===================================================================== -->
+      <article id="mod-5" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-teal-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-teal-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-teal-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Module 05 • Ch. 2 Slides 127–139</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">FET Small-Signal AC Model: Transconductance $g_m$ &amp; Output Impedance $r_d$</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-abyss-925 border border-teal-200 dark:border-teal-800 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-module="mod-5" class="module-check w-4 h-4 rounded accent-teal-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 mb-2">💡 ELI5 Intuition: Voltage-Controlled vs. Current-Controlled</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                A BJT is like a current amplifier ($I_c = \beta I_b$), so its input draws current through $\beta r_e$. A FET (JFET, D-MOSFET, or E-MOSFET) has an insulated or reverse-biased gate—<strong>zero gate current flows</strong> ($I_g = 0 \implies Z_{i(\text{FET})} = \infty\;\Omega$)! Instead, the gate-to-source voltage $V_{gs}$ acts like an electric field valve that controls the drain current via <strong>transconductance $g_m$</strong> ($I_d = g_m V_{gs}$).
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-2">📐 Transconductance $g_m$ &amp; Output Resistance $r_d$</div>
+              <div class="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-200">
+                <p><strong>1. JFET &amp; Depletion-MOSFET (Shockley Equation):</strong></p>
+                $$g_{m0} = \frac{2 I_{DSS}}{|V_P|}, \qquad g_m = g_{m0}\left(1 - \frac{V_{GS_Q}}{V_P}\right) = g_{m0}\sqrt{\frac{I_{D_Q}}{I_{DSS}}}$$
+                <p><strong>2. Enhancement-MOSFET ($I_D = k(V_{GS} - V_{GS(\text{Th})})^2$):</strong></p>
+                $$k = \frac{I_{D(\text{on})}}{(V_{GS(\text{on})} - V_{GS(\text{Th})})^2}, \qquad g_m = 2k(V_{GS_Q} - V_{GS(\text{Th})}) = 2\sqrt{k I_{D_Q}}$$
+                <p><strong>3. FET Output Impedance (from spec sheet $g_{os}$ or $y_{os}$):</strong></p>
+                $$r_d = \frac{1}{g_{os}} = \frac{1}{y_{os}} \quad (\text{if omitted, } r_d = \infty\;\Omega)$$
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG FET Small-Signal Model -->
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">FET AC Equivalent Circuit (Open Gate, $g_m V_{gs}$ Current Source, $r_d$)</div>
+            <svg viewBox="0 0 600 175" class="w-full h-auto max-h-48 mx-auto">
+              <circle cx="80" cy="55" r="4.5" fill="#14b8a6"/>
+              <text x="64" y="50" fill="#94a3b8" font-size="13" font-weight="bold">G</text>
+              <line x1="85" y1="55" x2="175" y2="55" stroke="#94a3b8" stroke-width="2.2"/>
+              <circle cx="175" cy="55" r="3.5" fill="#14b8a6"/>
+              <!-- Vgs polarity -->
+              <text x="169" y="76" fill="#2dd4bf" font-size="14" font-weight="bold">+</text>
+              <text x="155" y="102" fill="#2dd4bf" font-size="13" font-weight="bold">V_gs</text>
+              <text x="171" y="128" fill="#2dd4bf" font-size="16" font-weight="bold">−</text>
+
+              <!-- Blue device box -->
+              <rect x="195" y="25" width="220" height="125" rx="12" fill="rgba(20,184,166,0.08)" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <!-- Controlled source gm*Vgs -->
+              <line x1="265" y1="55" x2="265" y2="72" stroke="#94a3b8" stroke-width="2"/>
+              <polygon points="265,72 282,92 265,112 248,92" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <line x1="265" y1="80" x2="265" y2="104" stroke="#38bdf8" stroke-width="2"/>
+              <polygon points="265,106 261,98 269,98" fill="#38bdf8"/>
+              <text x="288" y="96" fill="#38bdf8" font-size="13" font-weight="bold">g_m V_gs</text>
+              <line x1="265" y1="112" x2="265" y2="135" stroke="#94a3b8" stroke-width="2"/>
+
+              <!-- rd resistor -->
+              <line x1="265" y1="55" x2="375" y2="55" stroke="#94a3b8" stroke-width="2.2"/>
+              <polyline points="375,55 375,72 367,77 383,85 367,93 383,101 367,109 375,114 375,135" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <text x="389" y="98" fill="#fbbf24" font-size="13" font-weight="bold">r_d</text>
+
+              <!-- Drain terminal -->
+              <line x1="375" y1="55" x2="510" y2="55" stroke="#94a3b8" stroke-width="2.2"/>
+              <circle cx="510" cy="55" r="4.5" fill="#14b8a6"/>
+              <text x="520" y="50" fill="#94a3b8" font-size="13" font-weight="bold">D</text>
+
+              <!-- Source rail -->
+              <line x1="80" y1="135" x2="510" y2="135" stroke="#94a3b8" stroke-width="2.2"/>
+              <circle cx="80" cy="135" r="4.5" fill="#14b8a6"/>
+              <circle cx="510" cy="135" r="4.5" fill="#14b8a6"/>
+              <text x="295" y="162" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="bold">Source (S) — Open Gate means Z_i(device) = ∞ Ω</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 6: JFET FIXED-BIAS, SELF-BIAS & VOLTAGE-DIVIDER -->
+      <!-- ===================================================================== -->
+      <article id="mod-6" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-teal-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-teal-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-teal-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Module 06 • Ch. 2 Slides 140–159</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">JFET Common-Source: Fixed-Bias, Self-Bias (Bypassed &amp; Unbypassed) &amp; Voltage-Divider</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-abyss-925 border border-teal-200 dark:border-teal-800 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-module="mod-6" class="module-check w-4 h-4 rounded accent-teal-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 mb-2">💡 ELI5 Intuition: Why $Z_i$ Is Simply the Gate Resistors</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                Because the FET gate is an open circuit in AC, the input signal never sees $R_S$ or $g_m$! Whether $R_S$ is bypassed or unbypassed, $Z_i$ is <strong>always</strong> just $R_G$ (for fixed/self-bias) or $R_1 \parallel R_2$ (for voltage-divider). However, leaving $R_S$ unbypassed creates negative feedback at the source, which reduces voltage gain by dividing by $(1 + g_m R_S)$ and boosts $Z_o$ when $r_d$ is finite.
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-2">📐 Common-Source JFET Equations</div>
+              <div class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-200">
+                <div>
+                  <strong>1. Fixed-Bias &amp; Self-Bias (Bypassed $C_S$):</strong>
+                  $$Z_i = R_G, \quad Z_o = r_d \parallel R_D \cong R_D \;(r_d \ge 10R_D), \quad A_v = -g_m(r_d \parallel R_D) \cong -g_m R_D$$
+                </div>
+                <div>
+                  <strong>2. Self-Bias (Unbypassed $R_S$):</strong>
+                  $$Z_i = R_G, \quad Z_o = \left[1 + g_m R_S + \frac{R_S}{r_d}\right]r_d \parallel R_D \cong R_D \;(r_d \ge 10R_D)$$
+                  $$A_v = -\frac{g_m R_D}{1 + g_m R_S + \frac{R_D + R_S}{r_d}} \cong -\frac{g_m R_D}{1 + g_m R_S} \;(r_d \ge 10R_D)$$
+                </div>
+                <div>
+                  <strong>3. Voltage-Divider Bias (Bypassed $C_S$):</strong>
+                  $$Z_i = R_1 \parallel R_2, \quad Z_o = r_d \parallel R_D \cong R_D, \quad A_v = -g_m(r_d \parallel R_D) \cong -g_m R_D$$
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 7: SOURCE-FOLLOWER, COMMON-GATE, D-MOSFET & E-MOSFET -->
+      <!-- ===================================================================== -->
+      <article id="mod-7" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-teal-200/80 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-teal-100 dark:border-teal-900/60 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-teal-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Module 07 • Ch. 2 Slides 160–183</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Source-Follower (CD), Common-Gate (CG), D-MOSFET &amp; E-MOSFET</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-abyss-925 border border-teal-200 dark:border-teal-800 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-module="mod-7" class="module-check w-4 h-4 rounded accent-teal-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 mb-2">💡 ELI5 Intuition: FET Twins of CC, CB &amp; Collector-Feedback</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                Every FET topology mirrors a BJT topology, just swapping $r_e \leftrightarrow 1/g_m$ and $\beta r_e \leftrightarrow \infty$:
+                <br/>• <strong>Source-Follower (CD):</strong> Twin of Emitter-Follower! $Z_i = R_G$, $Z_o = r_d \parallel R_S \parallel (1/g_m)$, and $A_v \approx \frac{g_m R_S}{1 + g_m R_S} &lt; 1$ (non-inverting).<br/>
+                • <strong>Common-Gate (CG):</strong> Twin of Common-Base! Low $Z_i \cong R_S \parallel (1/g_m)$, high $Z_o \cong R_D$, large <strong>positive</strong> gain $A_v \cong +g_m R_D$.<br/>
+                • <strong>D-MOSFET:</strong> Uses the exact same Shockley $g_m$ and AC formulas as JFET (even when $V_{GS_Q} &gt; 0$ in enhancement mode!).<br/>
+                • <strong>E-MOSFET Drain-Feedback:</strong> $R_F$ bridges Drain to Gate, pulling $Z_i$ down via Miller resistance $\frac{R_F}{1 + g_m R_D}$.
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-2">📐 CD, CG &amp; E-MOSFET Drain-Feedback Equations</div>
+              <div class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-200">
+                <div>
+                  <strong>1. Source-Follower (Common-Drain):</strong>
+                  $$Z_i = R_G, \quad Z_o = r_d \parallel R_S \parallel \frac{1}{g_m} \cong R_S \parallel \frac{1}{g_m}$$
+                  $$A_v = \frac{g_m(r_d \parallel R_S)}{1 + g_m(r_d \parallel R_S)} \cong \frac{g_m R_S}{1 + g_m R_S}$$
+                </div>
+                <div>
+                  <strong>2. Common-Gate (CG):</strong>
+                  $$Z_i = R_S \parallel \left[\frac{r_d + R_D}{1 + g_m r_d}\right] \cong R_S \parallel \frac{1}{g_m}, \quad Z_o = R_D \parallel r_d \cong R_D$$
+                  $$A_v = \frac{g_m R_D + \frac{R_D}{r_d}}{1 + \frac{R_D}{r_d}} \cong +g_m R_D \quad (\text{Non-inverting})$$
+                </div>
+                <div>
+                  <strong>3. E-MOSFET Drain-Feedback ($R_F$):</strong>
+                  $$Z_i = \frac{R_F + r_d \parallel R_D}{1 + g_m(r_d \parallel R_D)} \cong \frac{R_F}{1 + g_m R_D}, \quad Z_o = R_F \parallel r_d \parallel R_D \cong R_D$$
+                  $$A_v = -g_m(R_F \parallel r_d \parallel R_D) \cong -g_m R_D$$
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 8: LOGARITHMS, DECIBELS, OCTAVES & DECADES -->
+      <!-- ===================================================================== -->
+      <article id="mod-8" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-amber-200/80 dark:border-amber-900/60 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-amber-100 dark:border-amber-900/50 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-amber-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Module 08 • Ch. 3 Slides 185–218 + Octave/Decade Handout</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Logarithms, Decibels (dB, dBm), Octaves &amp; Decades</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-400 transition">
+            <input type="checkbox" data-module="mod-8" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-2">💡 ELI5 Intuition: Why $10\log$ for Power vs. $20\log$ for Voltage</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                Power is proportional to voltage <strong>squared</strong> ($P = V^2 / R$). Because $\log(V^2) = 2\log(V)$, the $10\log_{10}(P_o/P_i)$ rule automatically becomes $20\log_{10}(V_o/V_i)$ when $R_i = R_o$!
+                <br/><br/>
+                • <strong>Octave = $\times 2$ or $\div 2$ in frequency:</strong> Each octave changes voltage gain by $\pm 6\text{ dB}$ ($20\log_{10} 2 \approx 6.02\text{ dB}$).<br/>
+                • <strong>Decade = $\times 10$ or $\div 10$ in frequency:</strong> Each decade changes voltage gain by $\pm 20\text{ dB}$ ($20\log_{10} 10 = 20\text{ dB}$).<br/>
+                • <strong>$-6\text{ dB/octave} \cong -20\text{ dB/decade}$:</strong> Both describe the exact same first-order single-capacitor roll-off slope!
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 mb-2">📐 Decibel, Normalized Gain &amp; Log-Axis Equations</div>
+              <div class="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-200">
+                <p><strong>1. Power &amp; Voltage Gain in dB:</strong></p>
+                $$G_{\text{dB}} = 10\log_{10}\frac{P_2}{P_1}, \qquad G_{\text{dBm}} = 10\log_{10}\frac{P_2}{1\text{ mW}}\Big|_{600\;\Omega}$$
+                $$A_{v(\text{dB})} = 20\log_{10}\frac{V_o}{V_i} \iff \frac{V_o}{V_i} = 10^{A_{v(\text{dB})}/20}$$
+                <p><strong>2. Half-Power Cutoff Frequencies ($f_L, f_H$) &amp; Bandwidth:</strong></p>
+                $$|A_v|_{\text{cutoff}} = \frac{1}{\sqrt{2}} A_{v_{\text{mid}}} = 0.707 A_{v_{\text{mid}}} \iff -3\text{ dB}, \quad P_{o,\text{HPF}} = 0.5\,P_{o,\text{mid}}$$
+                $$\text{BW} = f_H - f_L \cong f_H \quad (\text{when } f_H \gg f_L)$$
+                <p><strong>3. Reading an Unmarked Log Plot Ruler Measurement (Eq. 9.9):</strong></p>
+                $$\text{Value} = 10^x \times 10^{d_1 / d_2}$$
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Reference Table from Handout 1 & Table 9.2 -->
+          <div class="overflow-x-auto rounded-2xl border border-emerald-200 dark:border-teal-800/60">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-emerald-100/70 dark:bg-abyss-925 text-slate-800 dark:text-emerald-200 font-bold">
+                <tr>
+                  <th class="p-3">Linear Voltage Ratio $V_o/V_i$</th>
+                  <th class="p-3">dB Level</th>
+                  <th class="p-3">Octave Step Example ($-6\text{ dB/oct}$)</th>
+                  <th class="p-3">Meaning on Bode Plot</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-emerald-100 dark:divide-teal-900/50">
+                <tr><td class="p-3 font-mono">1</td><td class="p-3 font-mono font-bold text-emerald-500">0 dB</td><td class="p-3 font-mono">100 Hz (ref)</td><td class="p-3">Midband normalized reference ($A_v = A_{v_{\text{mid}}}$)</td></tr>
+                <tr><td class="p-3 font-mono">0.707 ($1/\sqrt{2}$)</td><td class="p-3 font-mono font-bold text-amber-500">−3 dB</td><td class="p-3 font-mono">At $f_L$ or $f_H$</td><td class="p-3">Actual curve drop at corner frequency ($0.5\,P_{\text{mid}}$)</td></tr>
+                <tr><td class="p-3 font-mono">0.5 (1/2)</td><td class="p-3 font-mono font-bold text-cyan-500">−6 dB</td><td class="p-3 font-mono">200 Hz (1 octave)</td><td class="p-3">1 octave into stopband ($f_L/2$ or $2f_H$)</td></tr>
+                <tr><td class="p-3 font-mono">0.25 (1/4)</td><td class="p-3 font-mono font-bold text-cyan-500">−12 dB</td><td class="p-3 font-mono">400 Hz (2 octaves)</td><td class="p-3">2 octaves into stopband ($f_L/4$ or $4f_H$)</td></tr>
+                <tr><td class="p-3 font-mono">0.1 (1/10)</td><td class="p-3 font-mono font-bold text-rose-500">−20 dB</td><td class="p-3 font-mono">1000 Hz (1 decade)</td><td class="p-3">1 decade into stopband ($f_L/10$ or $10f_H$)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 9: LOW-FREQUENCY RESPONSE & BODE PLOTS (BJT & FET) -->
+      <!-- ===================================================================== -->
+      <article id="mod-9" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-amber-200/80 dark:border-amber-900/60 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-amber-100 dark:border-amber-900/50 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-amber-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Module 09 • Ch. 3 Slides 219–267 (High-Yield Exam Core!)</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Low-Frequency Response &amp; Bode Plots for BJT &amp; FET Amplifiers</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-400 transition">
+            <input type="checkbox" data-module="mod-9" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-2">💡 ELI5 Intuition: The Highest Low-Cutoff Wins!</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                At low frequencies, the three big external capacitors ($C_s, C_C, C_E$ in BJT; $C_G, C_C, C_S$ in FET) stop acting like shorts because $X_C = \frac{1}{2\pi f C}$ grows huge as $f \to 0$. Each capacitor creates its own low-frequency corner $f_L = \frac{1}{2\pi R_{\text{eq}} C}$.
+                <br/><br/>
+                Imagine walking down in frequency from the flat midband: the <strong>first</strong> cliff you hit is the <strong>largest</strong> of the three $f_L$ values! That dominant corner sets the overall amplifier $f_L$ (typically $f_{L_E}$ in BJT or $f_{L_S}$ in FET because $R_{\text{eq}}$ seen by the bypass capacitor is tiny!).
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 mb-2">📐 Exact Low-Cutoff Formulas ($f_{L_1}, f_{L_2}, f_{L_3}$)</div>
+              <div class="text-xs sm:text-sm space-y-2.5 text-slate-700 dark:text-slate-200">
+                <div>
+                  <strong>1. Single High-Pass RC Stage Response:</strong>
+                  $$A_v = \frac{1}{1 - j(f_L / f)} = \frac{1}{\sqrt{1 + (f_L/f)^2}} \angle \tan^{-1}(f_L/f)$$
+                </div>
+                <div>
+                  <strong>2. BJT Amplifier (with Source Resistance $R_s$):</strong>
+                  $$f_{L_s} = \frac{1}{2\pi(R_s + R_i)C_s}, \quad R_i = R_1 \parallel R_2 \parallel \beta r_e$$
+                  $$f_{L_C} = \frac{1}{2\pi(R_o + R_L)C_C}, \quad R_o = R_C \parallel r_o$$
+                  $$f_{L_E} = \frac{1}{2\pi R_e C_E}, \quad R_e = R_E \parallel \left(\frac{R'_s}{\beta} + r_e\right), \quad R'_s = R_s \parallel R_1 \parallel R_2$$
+                </div>
+                <div>
+                  <strong>3. FET Amplifier (with Source Resistance $R_{\text{sig}}$):</strong>
+                  $$f_{L_G} = \frac{1}{2\pi(R_{\text{sig}} + R_G)C_G}, \quad f_{L_C} = \frac{1}{2\pi(R_D \parallel r_d + R_L)C_C}$$
+                  $$f_{L_S} = \frac{1}{2\pi R_{\text{eq}} C_S}, \quad R_{\text{eq}} = \frac{R_S}{1 + R_S(1 + g_m r_d)/(r_d + R_D \parallel R_L)} \cong R_S \parallel \frac{1}{g_m} \;(r_d = \infty)$$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive BJT Low-Frequency Cutoff Calculator -->
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-amber-500/10 border border-emerald-300/60 dark:border-teal-700/60 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">🧮 Interactive BJT Low-Cutoff ($f_{L_s}, f_{L_C}, f_{L_E}$) Sandbox (Defaults = Ex. 9.12)</div>
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Live updates as you type</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$R_s$ (kΩ)</span>
+                <input id="lf_rs" type="number" step="0.1" value="1" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$R_1 \parallel R_2$ (kΩ)</span>
+                <input id="lf_rb" type="number" step="0.1" value="8" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$R_C$ (kΩ)</span>
+                <input id="lf_rc" type="number" step="0.1" value="4" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$R_L$ (kΩ)</span>
+                <input id="lf_rl" type="number" step="0.1" value="2.2" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$R_E$ (kΩ)</span>
+                <input id="lf_re_ext" type="number" step="0.1" value="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$r_e$ (Ω)</span>
+                <input id="lf_re" type="number" step="0.01" value="15.76" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$\beta$</span>
+                <input id="lf_beta" type="number" step="1" value="100" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$C_s$ (μF)</span>
+                <input id="lf_cs" type="number" step="0.5" value="10" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$C_C$ (μF)</span>
+                <input id="lf_cc" type="number" step="0.5" value="1" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$C_E$ (μF)</span>
+                <input id="lf_ce" type="number" step="1" value="20" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800 font-mono" />
+              </label>
+            </div>
+            <div id="lf_out" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-500/30 text-sm">
+            <span class="font-bold text-rose-600 dark:text-rose-300">⚠️ Multi-Pole Bode Plot Rule (Fig. 9.36 &amp; Fig. 9.41):</span>
+            When sketching the composite low-frequency Bode plot, start at $0\text{ dB}$ in the midband and move left. At the highest cutoff (e.g., $f_{L_E}$), the asymptote drops at <strong>$-6\text{ dB/octave}$ ($-20\text{ dB/decade}$)</strong>. When it crosses the second cutoff ($f_{L_C}$), the slopes add to <strong>$-12\text{ dB/octave}$ ($-40\text{ dB/decade}$)</strong>. Past all three cutoffs ($f &lt; f_{L_s}$), the slope reaches <strong>$-18\text{ dB/octave}$ ($-60\text{ dB/decade}$)</strong>!
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- MODULE 10: SQUARE-WAVE TESTING (HANDOUT 2 / SEC. 9.14) -->
+      <!-- ===================================================================== -->
+      <article id="mod-10" class="study-module scroll-mt-24 rounded-3xl bg-white dark:bg-abyss-850 border border-amber-200/80 dark:border-amber-900/60 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-7 border-b border-amber-100 dark:border-amber-900/50 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-amber-500/10 via-transparent to-transparent">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Module 10 • Square-Wave Testing Handout (Sec. 9.14)</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">Square-Wave Testing: Rise Time ($t_r$), Tilt ($P\%$), BW &amp; $f_{L_o}$</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-400 transition">
+            <input type="checkbox" data-module="mod-10" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-6">
+          <div class="dual-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="eli5-block rounded-2xl p-5 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-2">💡 ELI5 Intuition: Why One Square Wave Tests Every Frequency at Once</div>
+              <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                Sweeping hundreds of sine waves by hand is slow. Instead, feed a single square wave of frequency $f_s = 1/T$ into the amplifier! By Fourier series, a square wave contains the fundamental $f_s$ plus all odd harmonics ($3f_s, 5f_s, 7f_s, 9f_s, \dots$).
+                <br/><br/>
+                • <strong>Slanted/Drooping Roof (Tilt):</strong> Coupling capacitors can't hold a flat DC top $\implies$ <strong>Poor low-frequency response</strong> ($f_{L_o}$ is too high).<br/>
+                • <strong>Rounded/Slow Rising Edge ($t_r$):</strong> High harmonics ($9f_s$, etc.) are attenuated $\implies$ <strong>Poor high-frequency response</strong> ($\text{BW} \cong f_{H_i}$ is too low).
+              </p>
+            </div>
+
+            <div class="math-block rounded-2xl p-5 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 mb-2">📐 Square-Wave Testing Equations (Eqs. 9.78–9.82)</div>
+              <div class="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-200">
+                <p><strong>1. Fourier Series of Square Wave (Amplitude $V_m$, Freq $f_s$):</strong></p>
+                $$v(t) = \frac{4}{\pi}V_m \left(\sin 2\pi f_s t + \frac{1}{3}\sin 2\pi(3f_s)t + \frac{1}{5}\sin 2\pi(5f_s)t + \frac{1}{7}\sin 2\pi(7f_s)t + \frac{1}{9}\sin 2\pi(9f_s)t + \cdots\right)$$
+                <p><strong>2. High-Cutoff &amp; Bandwidth from Rise Time ($t_r$ between $10\%$ and $90\%$):</strong></p>
+                $$\text{BW} \cong f_{H_i} = \frac{0.35}{t_r}, \qquad f_{s,\min} \ge \frac{\text{BW}}{9}$$
+                <p><strong>3. Low-Cutoff Frequency from Waveform Tilt ($P$):</strong></p>
+                $$P = \frac{V - V'}{V} \quad (\text{decimal}), \qquad P\% = \frac{V - V'}{V} \times 100\%, \qquad f_{L_o} = \frac{P}{\pi} f_s$$
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Diagram of Rise Time & Tilt -->
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-abyss-925 border border-slate-200 dark:border-teal-800/50">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visual Guide: Measuring Rise Time $t_r$ ($10\% \to 90\%$) &amp; Tilt ($V \to V'$)</div>
+            <svg viewBox="0 0 640 205" class="w-full h-auto max-h-52 mx-auto">
+              <!-- Axes -->
+              <line x1="70" y1="175" x2="580" y2="175" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="70" y1="175" x2="70" y2="18" stroke="#94a3b8" stroke-width="2"/>
+              <text x="58" y="25" fill="#94a3b8" font-size="13" font-weight="bold">v</text>
+              <text x="588" y="180" fill="#94a3b8" font-size="13" font-weight="bold">t</text>
+
+              <!-- Waveform path -->
+              <path d="M 105 175 C 122 105, 145 42, 185 42 L 455 78 C 462 135, 472 170, 492 175" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3"/>
+
+              <!-- V (100%) dashed line -->
+              <line x1="70" y1="42" x2="185" y2="42" stroke="#94a3b8" stroke-dasharray="4,4"/>
+              <text x="52" y="46" fill="#e2e8f0" font-size="12" font-weight="bold">V</text>
+              <text x="120" y="36" fill="#94a3b8" font-size="11">100%</text>
+
+              <!-- 90% marker -->
+              <line x1="145" y1="55" x2="165" y2="55" stroke="#34d399" stroke-width="2"/>
+              <line x1="155" y1="55" x2="155" y2="192" stroke="#34d399" stroke-dasharray="4,4"/>
+              <text x="115" y="59" fill="#34d399" font-size="11" font-weight="bold">90%</text>
+
+              <!-- 10% marker -->
+              <line x1="100" y1="161" x2="120" y2="161" stroke="#34d399" stroke-width="2"/>
+              <line x1="110" y1="161" x2="110" y2="192" stroke="#34d399" stroke-dasharray="4,4"/>
+              <text x="76" y="164" fill="#34d399" font-size="11" font-weight="bold">10%</text>
+
+              <!-- tr arrow -->
+              <line x1="110" y1="188" x2="155" y2="188" stroke="#34d399" stroke-width="2"/>
+              <text x="132" y="201" text-anchor="middle" fill="#34d399" font-size="12" font-weight="bold">t_r</text>
+
+              <!-- Tilt & V' -->
+              <line x1="455" y1="78" x2="480" y2="78" stroke="#f59e0b" stroke-width="2"/>
+              <text x="488" y="82" fill="#fbbf24" font-size="13" font-weight="bold">V'</text>
+              <text x="320" y="45" fill="#fbbf24" font-size="12" font-weight="bold">Tilt = (V − V') / V → Low-Freq Response (f_Lo)</text>
+              <text x="245" y="115" fill="#38bdf8" font-size="12" font-weight="bold">Rise Time t_r → High-Freq Response (BW ≈ 0.35 / t_r)</text>
+            </svg>
+          </div>
+
+          <!-- Interactive Square-Wave Calculator -->
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-amber-500/10 via-emerald-500/10 to-cyan-500/10 border border-amber-300/60 dark:border-amber-700/60 space-y-4">
+            <div class="text-sm font-extrabold text-amber-700 dark:text-amber-300">🧮 Interactive Square-Wave Testing Calculator (Defaults = Example 9.16)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">Square Freq $f_s$ (kHz)</span>
+                <input id="sq_fs" type="number" step="0.5" value="5" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$t_{10\%}$ (μs)</span>
+                <input id="sq_t1" type="number" step="0.5" value="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">$t_{90\%}$ (μs)</span>
+                <input id="sq_t2" type="number" step="0.5" value="18" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">Peak $V$ (mV)</span>
+                <input id="sq_v" type="number" step="1" value="50" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 font-mono" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-500 dark:text-slate-400">Drooped $V'$ (mV)</span>
+                <input id="sq_vp" type="number" step="1" value="40" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-abyss-925 border border-amber-200 dark:border-amber-800 font-mono" />
+              </label>
+            </div>
+            <div id="sq_out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================== -->
+      <!-- RAPID FORMULA & EXAM TRAP CHEAT SHEET -->
+      <!-- ===================================================================== -->
+      <section id="cheat-sheet" class="scroll-mt-24 rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white p-6 sm:p-8 border border-emerald-500/40 shadow-xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/30 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">⚡ Last-Minute Exam Desk Sheet</span>
+            <h3 class="text-2xl font-extrabold mt-0.5">Master Electronics II Formula &amp; Trap Summary</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">Zero Deleted Material Included</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+            <div class="font-bold text-emerald-300">1. BJT AC Quick Keys</div>
+            <p>• $r_e = \frac{26\text{ mV}}{I_E}$ (find $I_E$ from DC first!).</p>
+            <p>• <strong>CE Bypassed:</strong> $Z_i = R_B \parallel \beta r_e$, $Z_o \cong R_C$, $A_v \cong -R_C / r_e$.</p>
+            <p>• <strong>CE Unbypassed:</strong> $Z_i = R_B \parallel \beta(r_e + R_E)$, $A_v \cong -\frac{R_C}{r_e + R_E}$.</p>
+            <p>• <strong>Emitter-Follower:</strong> $Z_i = R_B \parallel \beta(r_e + R_E)$, $Z_o \cong r_e$, $A_v \cong +1$.</p>
+            <p>• <strong>Common-Base:</strong> $Z_i \cong r_e$, $Z_o \cong R_C$, $A_v \cong +R_C / r_e$.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+            <div class="font-bold text-teal-300">2. FET AC Quick Keys</div>
+            <p>• JFET/D-MOS: $g_{m0} = \frac{2I_{DSS}}{|V_P|}$, $g_m = g_{m0}\left(1 - \frac{V_{GS_Q}}{V_P}\right)$.</p>
+            <p>• E-MOSFET: $g_m = 2k(V_{GS_Q} - V_{GS(\text{Th})})$, $r_d = 1/g_{os}$.</p>
+            <p>• <strong>CS Bypassed:</strong> $Z_i = R_G$ (or $R_1 \parallel R_2$), $Z_o \cong R_D$, $A_v \cong -g_m R_D$.</p>
+            <p>• <strong>CS Unbypassed:</strong> $A_v \cong -\frac{g_m R_D}{1 + g_m R_S}$.</p>
+            <p>• <strong>Source-Follower:</strong> $Z_o \cong R_S \parallel \frac{1}{g_m}$, $A_v \cong \frac{g_m R_S}{1 + g_m R_S}$.</p>
+            <p>• <strong>Common-Gate:</strong> $Z_i \cong R_S \parallel \frac{1}{g_m}$, $Z_o \cong R_D$, $A_v \cong +g_m R_D$.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+            <div class="font-bold text-amber-300">3. Low-Frequency Cutoffs ($f_L$)</div>
+            <p>• Overall $f_L \cong \max(f_{L_1}, f_{L_2}, f_{L_3})$ (the <strong>highest</strong> low cutoff dominates).</p>
+            <p>• <strong>BJT:</strong> $f_{L_s} = \frac{1}{2\pi(R_s+R_i)C_s}$, $f_{L_C} = \frac{1}{2\pi(R_o+R_L)C_C}$, $f_{L_E} = \frac{1}{2\pi R_e C_E}$ with $R_e = R_E \parallel \left(\frac{R_s \parallel R_1 \parallel R_2}{\beta} + r_e\right)$.</p>
+            <p>• <strong>FET:</strong> $f_{L_G} = \frac{1}{2\pi(R_{\text{sig}}+R_G)C_G}$, $f_{L_C} = \frac{1}{2\pi(R_o+R_L)C_C}$, $f_{L_S} = \frac{1}{2\pi(R_S \parallel \frac{1}{g_m})C_S}$.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+            <div class="font-bold text-cyan-300">4. Bode Slopes &amp; Square-Wave Testing</div>
+            <p>• 1 pole roll-off = <strong>$-6\text{ dB/octave} \cong -20\text{ dB/decade}$</strong>.</p>
+            <p>• 2 poles = $-12\text{ dB/oct}$ ($-40\text{ dB/dec}$); 3 poles = $-18\text{ dB/oct}$ ($-60\text{ dB/dec}$).</p>
+            <p>• At $f = f_L$, actual response is <strong>$-3\text{ dB}$</strong> ($0.707\,A_{v_{\text{mid}}}$) below asymptote corner.</p>
+            <p>• Square-wave BW: $\text{BW} \cong f_{H_i} = \frac{0.35}{t_r}$ ($t_r = t_{90\%} - t_{10\%}$).</p>
+            <p>• Square-wave Low Cutoff: $P = \frac{V - V'}{V}$, $f_{L_o} = \frac{P}{\pi} f_s$.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme Toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const htmlEl = document.documentElement;
+      if (localStorage.getItem('elec2_theme') === 'light') {
+        htmlEl.classList.remove('dark');
+      }
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('elec2_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. Study Mode Switcher (Side-by-Side / ELI5 Only / Math & Rules)
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          document.body.classList.remove('mode-eli5', 'mode-math');
+          if (mode === 'eli5') document.body.classList.add('mode-eli5');
+          if (mode === 'math') document.body.classList.add('mode-math');
+
+          modeBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-emerald-600', 'to-teal-500', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-emerald-600', 'to-teal-500', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        });
+      });
+
+      // 3. Mobile Sidebar Drawer
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      function toggleSidebar(forceClose = false) {
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+        if (forceClose || !isClosed) {
+          sidebar.classList.add('-translate-x-full');
+          sidebarBackdrop.classList.add('hidden');
+        } else {
+          sidebar.classList.remove('-translate-x-full');
+          sidebarBackdrop.classList.remove('hidden');
+        }
+      }
+      sidebarToggle.addEventListener('click', () => toggleSidebar(false));
+      sidebarBackdrop.addEventListener('click', () => toggleSidebar(true));
+      document.querySelectorAll('#tocList a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) toggleSidebar(true);
+        });
+      });
+
+      // 4. Dopamine Confetti & Progress Tracker
+      const canvas = document.getElementById('celebrationCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti(count = 55) {
+        const colors = ['#10b981', '#14b8a6', '#06b6d4', '#f59e0b', '#34d399', '#fbbf24'];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: window.innerWidth * (0.3 + Math.random() * 0.4),
+            y: window.innerHeight * 0.45,
+            vx: (Math.random() - 0.5) * 12,
+            vy: -Math.random() * 11 - 3,
+            size: Math.random() * 7 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            rot: Math.random() * 360
+          });
+        }
+        if (particles.length <= count) requestAnimationFrame(animateConfetti);
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.alpha -= 0.016;
+          p.rot += 6;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        particles = particles.filter(p => p.alpha > 0);
+        if (particles.length > 0) requestAnimationFrame(animateConfetti);
+      }
+
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast-anim px-4 py-2 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-lg border border-emerald-300/40 whitespace-nowrap';
+        el.textContent = msg;
+        container.innerHTML = '';
+        container.appendChild(el);
+      }
+
+      const TOTAL_MODULES = 10;
+      const STORAGE_KEY = 'elec2_midterm_mastered_v1';
+      let mastered = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const allChecks = document.querySelectorAll('.module-check');
+
+      function syncProgress(triggerCelebration = false, modTitle = '') {
+        allChecks.forEach(cb => {
+          cb.checked = !!mastered[cb.dataset.module];
+        });
+        const count = Object.values(mastered).filter(Boolean).length;
+        const pct = Math.round((count / TOTAL_MODULES) * 100);
+        document.getElementById('progressText').textContent = `${count} / ${TOTAL_MODULES} Modules (${pct}%)`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+
+        if (triggerCelebration) {
+          launchConfetti(count === TOTAL_MODULES ? 130 : 50);
+          showToast(count === TOTAL_MODULES
+            ? '🏆 100% Mastered! You are ready to crush Prof. Dwairi’s Midterm!'
+            : `⚡ Module Mastered! (${count}/${TOTAL_MODULES} done)`
+          );
+        }
+      }
+
+      allChecks.forEach(cb => {
+        cb.addEventListener('change', () => {
+          const mod = cb.dataset.module;
+          mastered[mod] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(mastered));
+          const label = cb.closest('label');
+          if (label && cb.checked) {
+            label.classList.remove('pill-celebrate');
+            void label.offsetWidth;
+            label.classList.add('pill-celebrate');
+          }
+          syncProgress(cb.checked);
+        });
+      });
+
+      document.getElementById('resetProgress').addEventListener('click', () => {
+        mastered = {};
+        localStorage.removeItem(STORAGE_KEY);
+        syncProgress(false);
+      });
+      syncProgress(false);
+
+      // 5. Live Search Filter
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('clearSearch');
+      const modules = document.querySelectorAll('.study-module');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle('hidden', q.length === 0);
+        let visibleCount = 0;
+        modules.forEach(mod => {
+          const match = mod.textContent.toLowerCase().includes(q);
+          mod.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      });
+
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+
+      // 6. Calculator 1: BJT Low-Frequency Cutoffs (fLs, fLc, fLE)
+      function updateLowFreq() {
+        const Rs = (parseFloat(document.getElementById('lf_rs').value) || 0) * 1e3;
+        const Rb = (parseFloat(document.getElementById('lf_rb').value) || 0) * 1e3;
+        const Rc = (parseFloat(document.getElementById('lf_rc').value) || 0) * 1e3;
+        const Rl = (parseFloat(document.getElementById('lf_rl').value) || 0) * 1e3;
+        const RE = (parseFloat(document.getElementById('lf_re_ext').value) || 0) * 1e3;
+        const re = parseFloat(document.getElementById('lf_re').value) || 1;
+        const beta = parseFloat(document.getElementById('lf_beta').value) || 100;
+        const Cs = (parseFloat(document.getElementById('lf_cs').value) || 1) * 1e-6;
+        const Cc = (parseFloat(document.getElementById('lf_cc').value) || 1) * 1e-6;
+        const Ce = (parseFloat(document.getElementById('lf_ce').value) || 1) * 1e-6;
+
+        const betaRe = beta * re;
+        const Ri = (Rb * betaRe) / (Rb + betaRe);
+        const fLs = 1 / (2 * Math.PI * (Rs + Ri) * Cs);
+        const fLc = 1 / (2 * Math.PI * (Rc + Rl) * Cc);
+
+        const RsPrime = Rs > 0 ? (Rs * Rb) / (Rs + Rb) : Rb;
+        const branch = (RsPrime / beta) + re;
+        const ReEq = (RE * branch) / (RE + branch);
+        const fLe = 1 / (2 * Math.PI * ReEq * Ce);
+
+        const dominant = Math.max(fLs, fLc, fLe);
+        document.getElementById('lf_out').innerHTML = `
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800">
+            <div class="text-slate-400">Input Coupling $f_{L_s}$</div>
+            <div class="font-bold text-sm text-cyan-600 dark:text-cyan-300">${fLs.toFixed(2)} Hz</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800">
+            <div class="text-slate-400">Output Coupling $f_{L_C}$</div>
+            <div class="font-bold text-sm text-teal-600 dark:text-teal-300">${fLc.toFixed(2)} Hz</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-abyss-925 border border-emerald-200 dark:border-teal-800">
+            <div class="text-slate-400">Emitter Bypass $f_{L_E}$</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${fLe.toFixed(2)} Hz</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40">
+            <div class="text-slate-400">Dominant System $f_L$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">≈ ${dominant.toFixed(2)} Hz</div>
+          </div>
+        `;
+      }
+      ['lf_rs','lf_rb','lf_rc','lf_rl','lf_re_ext','lf_re','lf_beta','lf_cs','lf_cc','lf_ce'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateLowFreq);
+      });
+      updateLowFreq();
+
+      // 7. Calculator 2: Square-Wave Testing (BW & fLo)
+      function updateSqWave() {
+        const fs = (parseFloat(document.getElementById('sq_fs').value) || 0) * 1e3;
+        const t1 = parseFloat(document.getElementById('sq_t1').value) || 0;
+        const t2 = parseFloat(document.getElementById('sq_t2').value) || 0;
+        const V = parseFloat(document.getElementById('sq_v').value) || 1;
+        const Vp = parseFloat(document.getElementById('sq_vp').value) || 0;
+
+        const trUs = Math.max(0.001, t2 - t1);
+        const bw = 0.35 / (trUs * 1e-6);
+        const P = (V - Vp) / V;
+        const fLo = (P / Math.PI) * fs;
+
+        document.getElementById('sq_out').innerHTML = `
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-abyss-925 border border-amber-200 dark:border-amber-800">
+            <div class="text-slate-400">Rise Time $t_r$ &amp; BW</div>
+            <div class="font-bold text-sm text-cyan-600 dark:text-cyan-300">${trUs.toFixed(1)} μs → BW ≈ ${bw.toFixed(1)} Hz</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-abyss-925 border border-amber-200 dark:border-amber-800">
+            <div class="text-slate-400">Tilt $P$ ($P\%$)</div>
+            <div class="font-bold text-sm text-amber-600 dark:text-amber-300">${P.toFixed(3)} (${(P * 100).toFixed(1)}%)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-abyss-925 border border-amber-200 dark:border-amber-800">
+            <div class="text-slate-400">Low Cutoff $f_{L_o}$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${fLo.toFixed(2)} Hz</div>
+          </div>
+        `;
+      }
+      ['sq_fs','sq_t1','sq_t2','sq_v','sq_vp'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSqWave);
+      });
+      updateSqWave();
+    });
+  </script>
+</body>
+</html>
