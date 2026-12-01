@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antenna &amp; Wave Propagation Midterm Guide — Chapters 1–3</title>
+  <title>Antenna &amp; Wave Propagation Midterm Guide — Chapters 1–2</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -113,8 +113,8 @@
         </button>
         <div>
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-amber-500/25 to-yellow-500/25 text-amber-800 dark:text-yellow-300 border border-amber-500/40">ANTENNA MIDTERM • 30/30</span>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Chapters 1–3 • Balanis</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-amber-500/25 to-yellow-500/25 text-amber-800 dark:text-yellow-300 border border-amber-500/40">ANTENNA MIDTERM • Dr. Majid Omar</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Chapters 1–2 • Balanis</span>
           </div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Antenna &amp; Wave Propagation Study Guide</h1>
         </div>
@@ -123,7 +123,7 @@
       <!-- Center: Search Bar -->
       <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
         <svg class="w-4 h-4 text-amber-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="searchInput" type="text" placeholder="Filter directivity, HPBW, Friis, RCS, PLF, VSWR, vector potential..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800/70 focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-slate-400" />
+        <input id="searchInput" type="text" placeholder="Filter directivity, HPBW, Friis, RCS, PLF, VSWR, gain..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800/70 focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-slate-400" />
         <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
       </div>
 
@@ -151,8 +151,8 @@
       <!-- Progress Header -->
       <div class="p-4 border-b border-amber-200/80 dark:border-amber-900/60">
         <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-          <span class="text-slate-600 dark:text-slate-300">30/30 Midterm Mastery</span>
-          <span id="progressText" class="font-mono text-amber-700 dark:text-yellow-400">0 / 9 Modules (0%)</span>
+          <span class="text-slate-600 dark:text-slate-300">Antenna Midterm Mastery</span>
+          <span id="progressText" class="font-mono text-amber-700 dark:text-yellow-400">0 / 7 Modules (0%)</span>
         </div>
         <div class="w-full h-2.5 rounded-full bg-amber-100 dark:bg-obsidian-850 overflow-hidden">
           <div id="progressBar" class="h-full grad-bar rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -225,27 +225,9 @@
           </a>
         </div>
 
-        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-yellow-600 dark:text-amber-300">Ch. 3: Radiation Integrals &amp; Potentials</div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
-          <input type="checkbox" data-module="mod-8" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
-          <a href="#mod-8" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">8. Vector Potentials $\mathbf{A}$ &amp; $\mathbf{F}$ (Lorentz Gauge)</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 3A • Helmholtz Eq., Green's Function &amp; Duality</div>
-          </a>
-        </div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
-          <input type="checkbox" data-module="mod-9" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
-          <a href="#mod-9" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">9. Far-Field Radiation Integrals $N_\theta, N_\phi, L_\theta, L_\phi$</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 3B • 4-Step Recipe &amp; Cartesian-to-Spherical</div>
-          </a>
-        </div>
-
         <div class="pt-3">
           <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-800 dark:text-yellow-200 border border-amber-500/40 font-semibold text-xs transition">
-            <span>⚡ 30/30 Exam Sanity &amp; Trap Sheet</span>
+            <span>⚡ Rapid Formula Sanity &amp; Trap Sheet</span>
           </a>
         </div>
       </nav>
@@ -262,11 +244,11 @@
         <div class="relative z-10 flex flex-wrap items-start justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 text-yellow-100 text-xs font-bold">
-              <span>☀️ Complete Chapters 1–3 Antenna Midterm Guide • Target: 30/30</span>
+              <span>☀️ Complete Chapters 1–2 Antenna Midterm Guide • Dr. Majid Omar </span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Antenna Theory, Parameters &amp; Radiation Integrals</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Antenna Theory &amp; Fundamental Parameters</h2>
             <p class="text-sm text-amber-50/95 leading-relaxed">
-              Every definition, warning-highlighted exam equation, and worked derivation from <strong>Chapters 1, 2 &amp; 3</strong> paired into <span class="text-yellow-200 font-bold">ELI5 Intuition</span> and <span class="text-orange-200 font-bold">Exact Exam Math</span>, complete with interactive calculators and unit/factor-of-2 trap alerts.
+              Every definition, warning-highlighted exam equation, and worked derivation from <strong>Chapters 1 &amp; 2</strong> paired into <span class="text-yellow-200 font-bold">ELI5 Intuition</span> and <span class="text-orange-200 font-bold">Exact Exam Math</span>, complete with interactive calculators and unit/factor-of-2 trap alerts.
             </p>
           </div>
           <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0 w-full sm:w-auto">
@@ -283,8 +265,8 @@
               <div class="font-mono font-bold text-lime-200 text-sm">$\frac{P_r}{P_t} = e_{cd t}e_{cd r}\left(\frac{\lambda}{4\pi R}\right)^2 D_t D_r |\hat{\rho}_t\cdot\hat{\rho}_r|^2$</div>
             </div>
             <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
-              <div class="text-amber-200/90">Far-Field E &amp; H</div>
-              <div class="font-mono font-bold text-orange-200 text-sm">$E_\theta \simeq -\frac{j\omega\mu e^{-jkr}}{4\pi r}N_\theta$</div>
+              <div class="text-amber-200/90">VSWR &amp; Reflection</div>
+              <div class="font-mono font-bold text-orange-200 text-sm">$\text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}$</div>
             </div>
           </div>
         </div>
@@ -293,7 +275,7 @@
       <!-- No Search Results Message -->
       <div id="noResults" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800">
         <p class="text-lg font-bold">No matching Antenna topics or formulas found</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for "directivity", "HPBW", "Friis", "radar", "polarization", "VSWR", or "Helmholtz".</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for "directivity", "HPBW", "Friis", "radar", "polarization", "VSWR", or "gain".</p>
       </div>
 
       <!-- =================================================================== -->
@@ -798,132 +780,11 @@
       </article>
 
       <!-- =================================================================== -->
-      <!-- MODULE 8: CHAPTER 3A (VECTOR POTENTIALS A & F, LORENTZ GAUGE)       -->
-      <!-- =================================================================== -->
-      <article id="mod-8" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 dark:text-amber-300">Chapter 3 • Sections 3.1–3.5</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">8. Auxiliary Vector Potentials $\mathbf{A}$ &amp; $\mathbf{F}$, Helmholtz Eq. &amp; Duality</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
-            <input type="checkbox" data-module="mod-8" class="module-check w-4 h-4 rounded accent-amber-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
-            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>Why Use Auxiliary Potentials $\mathbf{A}$ and $\mathbf{F}$?</strong> Solving Maxwell's coupled curl equations directly for $\mathbf{E}$ and $\mathbf{H}$ from a curved wire or slot is a vector calculus nightmare. Instead, we take a two-step detour:
-              <br>1. Integrate the source current $\mathbf{J}$ (or equivalent magnetic current $\mathbf{M}$) to get a simpler potential $\mathbf{A}$ (or $\mathbf{F}$).
-              <br>2. Differentiate $\mathbf{A}$ and $\mathbf{F}$ to recover $\mathbf{E}$ and $\mathbf{H}$!
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Lorentz Gauge = Decluttering the Wave Equation:</strong> When substituting $\mathbf{B} = \nabla \times \mathbf{A}$ into Maxwell's equations, a messy $\nabla(\nabla \cdot \mathbf{A} + j\omega\mu\varepsilon \phi_e)$ term pops up. By <em>choosing</em> $\nabla \cdot \mathbf{A} = -j\omega\mu\varepsilon \phi_e$ (the Lorentz condition), that entire term vanishes—leaving the clean inhomogeneous Helmholtz equation $\nabla^2 \mathbf{A} + k^2 \mathbf{A} = -\mu \mathbf{J}$!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
-            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Helmholtz Equations, Green's Solutions &amp; Duality</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Vector Potentials, Lorentz Conditions &amp; Inhomogeneous Helmholtz Eqs:</strong>
-                $$\mathbf{B}_A = \nabla \times \mathbf{A}, \qquad \nabla \cdot \mathbf{A} = -j\omega\mu\varepsilon \phi_e \implies \nabla^2 \mathbf{A} + k^2 \mathbf{A} = -\mu \mathbf{J}$$
-                $$\mathbf{D}_F = -\nabla \times \mathbf{F}, \qquad \nabla \cdot \mathbf{F} = -j\omega\mu\varepsilon \phi_m \implies \nabla^2 \mathbf{F} + k^2 \mathbf{F} = -\varepsilon \mathbf{M}$$
-              </div>
-              <div class="warn-eq">
-                <strong>3D Free-Space Green's Function Solutions ($R = |\mathbf{r} - \mathbf{r}'|$):</strong>
-                $$\mathbf{A}(x,y,z) = \frac{\mu}{4\pi}\iiint_V \mathbf{J}(x',y',z')\frac{e^{-jkR}}{R}\,dv', \qquad \mathbf{F}(x,y,z) = \frac{\varepsilon}{4\pi}\iiint_V \mathbf{M}(x',y',z')\frac{e^{-jkR}}{R}\,dv'$$
-              </div>
-              <p><strong>Total Exact Fields by Superposition ($\mathbf{E} = \mathbf{E}_A + \mathbf{E}_F$, $\mathbf{H} = \mathbf{H}_A + \mathbf{H}_F$):</strong></p>
-              $$\mathbf{E}_A = -j\omega\mathbf{A} - \frac{j}{\omega\mu\varepsilon}\nabla(\nabla \cdot \mathbf{A}), \qquad \mathbf{H}_A = \frac{1}{\mu}\nabla \times \mathbf{A}$$
-              $$\mathbf{E}_F = -\frac{1}{\varepsilon}\nabla \times \mathbf{F}, \qquad \mathbf{H}_F = -j\omega\mathbf{F} - \frac{j}{\omega\mu\varepsilon}\nabla(\nabla \cdot \mathbf{F})$$
-              <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200/70 dark:border-amber-800/60 text-xs font-mono">
-                <strong>Duality Substitutions ($\mathbf{J} \leftrightarrow \mathbf{M}$):</strong> $\mathbf{E}_A \leftrightarrow \mathbf{H}_F$, $\mathbf{H}_A \leftrightarrow -\mathbf{E}_F$, $\mathbf{J} \leftrightarrow \mathbf{M}$, $\mathbf{A} \leftrightarrow \mathbf{F}$, $\mu \leftrightarrow \varepsilon$, $k \leftrightarrow k$, $\eta \leftrightarrow 1/\eta$.
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 9: CHAPTER 3B (FAR-FIELD RADIATION INTEGRALS N & L)          -->
-      <!-- =================================================================== -->
-      <article id="mod-9" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 dark:text-amber-300">Chapter 3 • Sections 3.6–3.7</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">9. Far-Field Approximations, Radiation Integrals ($N_\theta, N_\phi, L_\theta, L_\phi$) &amp; 4-Step Recipe</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
-            <input type="checkbox" data-module="mod-9" class="module-check w-4 h-4 rounded accent-amber-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
-            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>The Two Far-Field Approximations for $R$:</strong>
-              <br>• <strong>In the Amplitude ($1/R$):</strong> You are miles away ($r \gg r'$), so tiny source offsets $r'$ barely change the loudness: $R \approx r$.
-              <br>• <strong>In the Phase ($e^{-jkR}$):</strong> Even a half-wavelength offset $r'\cos\psi = \lambda/2$ flips the phase by $180^\circ$ (destructive interference!), so we MUST keep the first-order path difference: $R \approx r - r'\cos\psi$.
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>The 4-Step Exam Recipe for Any Antenna Problem:</strong>
-              <br>1. Convert source current $\mathbf{J}$ (usually along $\hat{a}_z$, $\hat{a}_x$, or $\hat{a}_y$) into spherical components $J_\theta, J_\phi$.
-              <br>2. Integrate to find $N_\theta, N_\phi$ (and $L_\theta, L_\phi$ if magnetic currents $\mathbf{M}$ exist).
-              <br>3. Multiply by $-\frac{j\omega\mu e^{-jkr}}{4\pi r}$ (and $-\frac{jk e^{-jkr}}{4\pi r}$ for $\mathbf{L}$) to get $E_\theta, E_\phi$.
-              <br>4. Drop the radial $A_r$ term ($E_r \simeq 0$ in far field!) and use $H_\phi \simeq E_\theta/\eta$, $H_\theta \simeq -E_\phi/\eta$!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
-            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Far-Field Integrals &amp; Cartesian-to-Spherical Conversion</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Far-Field Path-Length Approximation:</strong>
-                $$R \simeq \begin{cases} r - r'\cos\psi, & \text{for phase variations } (e^{-jkR}) \\ r, & \text{for amplitude variations } (1/R) \end{cases}$$
-                $$r'\cos\psi = \mathbf{r}' \cdot \hat{a}_r = x'\sin\theta\cos\phi + y'\sin\theta\sin\phi + z'\cos\theta$$
-              </div>
-              <div class="warn-eq">
-                <strong>Radiation Integrals ($N_\theta, N_\phi, L_\theta, L_\phi$) &amp; Far-Zone Fields:</strong>
-                $$N_\theta = \iiint_V J_\theta e^{+jkr'\cos\psi}\,dv', \qquad N_\phi = \iiint_V J_\phi e^{+jkr'\cos\psi}\,dv'$$
-                $$L_\theta = \iiint_V M_\theta e^{+jkr'\cos\psi}\,dv', \qquad L_\phi = \iiint_V M_\phi e^{+jkr'\cos\psi}\,dv'$$
-                $$E_\theta \simeq -\frac{j k e^{-jkr}}{4\pi r}\left(L_\phi + \eta N_\theta\right), \qquad E_\phi \simeq +\frac{j k e^{-jkr}}{4\pi r}\left(L_\theta - \eta N_\phi\right)$$
-                $$H_\theta \simeq -\frac{E_\phi}{\eta}, \qquad H_\phi \simeq +\frac{E_\theta}{\eta}, \qquad E_r \simeq 0, \qquad H_r \simeq 0$$
-              </div>
-              <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200/70 dark:border-amber-800/60 text-xs font-mono space-y-1">
-                <div class="font-sans font-bold text-amber-800 dark:text-yellow-300">Essential Unit Vector Conversions (Rectangular $\to$ Spherical):</div>
-                <div>• $\hat{a}_x = \hat{a}_r\sin\theta\cos\phi + \hat{a}_\theta\cos\theta\cos\phi - \hat{a}_\phi\sin\phi$</div>
-                <div>• $\hat{a}_y = \hat{a}_r\sin\theta\sin\phi + \hat{a}_\theta\cos\theta\sin\phi + \hat{a}_\phi\cos\phi$</div>
-                <div>• $\hat{a}_z = \hat{a}_r\cos\theta - \hat{a}_\theta\sin\theta$  <span class="text-rose-500 font-bold">(Notice the minus sign on $\hat{a}_\theta$!)</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Worked Example: Infinitesimal z-Directed Dipole -->
-        <div class="rounded-2xl p-5 bg-gradient-to-r from-emerald-50/80 to-teal-50/70 dark:from-emerald-950/25 dark:to-teal-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-2">
-          <div class="font-bold text-sm text-emerald-700 dark:text-emerald-300">✅ Classic Ch. 3 Derivation: Infinitesimal $z$-Directed Dipole ($l \ll \lambda$)</div>
-          <div class="text-xs font-mono space-y-1 leading-relaxed">
-            <div><strong>Given:</strong> Filamentary current $\mathbf{I}(z') = \hat{a}_z I_0$ of length $l \ll \lambda$ along $z' \in [-l/2, l/2]$ ($\mathbf{M} = 0 \implies L_\theta = L_\phi = 0$).</div>
-            <div>1. Convert $\hat{a}_z$ to spherical: $J_z \hat{a}_z = I_0(\hat{a}_r\cos\theta - \hat{a}_\theta\sin\theta) \implies J_\theta = -I_0\sin\theta$, $J_\phi = 0$.</div>
-            <div>2. Since $l \ll \lambda$, $e^{+jkz'\cos\theta} \approx 1 \implies N_\theta = \int_{-l/2}^{l/2} (-I_0\sin\theta)\,dz' = -I_0 l \sin\theta$, $N_\phi = 0$.</div>
-            <div>3. Substitute into far-field formula ($k\eta = \omega\mu$): $E_\theta \simeq -\frac{jk\eta e^{-jkr}}{4\pi r}(-I_0 l \sin\theta) = \mathbf{j\eta \frac{k I_0 l e^{-jkr}}{4\pi r}\sin\theta}$, $E_\phi = 0$, $H_\phi = E_\theta/\eta$.</div>
-            <div>4. Power &amp; Directivity: $U(\theta) = \frac{\eta}{2}\left(\frac{k I_0 l}{4\pi}\right)^2 \sin^2\theta \implies P_{\text{rad}} = \eta\frac{\pi}{3}\left(\frac{I_0 l}{\lambda}\right)^2 \implies R_r = \mathbf{80\pi^2\left(\frac{l}{\lambda}\right)^2}$, $\Omega_A = \frac{8\pi}{3}\text{ sr}$, $\mathbf{D_0 = \frac{4\pi}{8\pi/3} = 1.5\text{ (1.76 dBi)}}$.</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
       <!-- RAPID EXAM CHEAT SHEET & TRAP ALERTS                                -->
       <!-- =================================================================== -->
       <section id="cheat-sheet" class="scroll-mt-24 rounded-3xl p-6 bg-gradient-to-br from-amber-500/15 via-yellow-500/10 to-orange-500/15 dark:from-amber-950/45 dark:via-obsidian-850 dark:to-orange-950/30 border border-amber-400/50 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-lg sm:text-xl font-extrabold grad-accent-text">⚡ 30/30 Antenna Midterm Sanity Checklist &amp; Classic Traps</h3>
+          <h3 class="text-lg sm:text-xl font-extrabold grad-accent-text">⚡ Rapid Antenna Midterm Sanity Checklist &amp; Classic Traps</h3>
           <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-900 dark:text-yellow-200">Check Before Submitting</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
@@ -931,10 +792,10 @@
             <strong class="text-amber-700 dark:text-yellow-400">1. Radians vs. Degrees in $\Omega_A$ &amp; Kraus:</strong> $\Omega_A$ in $D_0 = 4\pi / \Omega_A$ MUST be in <strong>steradians</strong>! If HPBWs are in degrees, either divide $41{,}253$ by $\Theta_{1d}\Theta_{2d}$ or convert degrees to radians first ($\times \pi/180$).
           </div>
           <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
-            <strong class="text-orange-600 dark:text-orange-400">2. Peak Phasors &amp; Factor of $\frac{1}{2}$:</strong> All Balanis field phasors ($E_0, I_0$) are <strong>peak</strong> values, NOT RMS. Always include $\frac{1}{2}$ in $W_{\text{rad}} = \frac{|E|^2}{2\eta_0}$ and $P_{\text{rad}} = \frac{1}{2}|I_0|^2 R_r$.
+            <strong class="text-orange-600 dark:text-orange-400">2. Peak Phasors &amp; Factor of $\frac{1}{2}$:</strong> All Balanis field phasors ($E_0, I_0$) are <strong>peak</strong> values, NOT RMS. Always include $\frac{1}{2}$ in $W_{\text{rad}} = \frac{|E|^2}{2\eta_0}$.
           </div>
           <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
-            <strong class="text-yellow-700 dark:text-amber-300">3. Minus Sign in $\hat{a}_z \to \hat{a}_\theta$:</strong> $\hat{a}_z = \hat{a}_r\cos\theta \mathbf{-} \hat{a}_\theta\sin\theta$. Forgetting that minus sign flips the sign of $N_\theta$ and $E_\theta$!
+            <strong class="text-yellow-700 dark:text-amber-300">3. Friis ($1/R^2$) vs. Radar ($1/R^4$):</strong> Never mix up one-way link range ($R^2$) with round-trip radar target range ($R^4$ for monostatic, or $R_1^2 R_2^2$ for bistatic).
           </div>
           <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
             <strong class="text-rose-600 dark:text-rose-400">4. Gain $G_0$ vs. Realized Gain $G_{\text{re}}$:</strong> $G_0 = e_{cd}D_0$ does NOT include impedance mismatch $(1 - |\Gamma|^2)$. Only multiply by $(1 - |\Gamma|^2)$ when computing <strong>realized gain</strong> $G_{\text{re}}$ or received power $P_r$ in Friis/Radar!
@@ -943,7 +804,7 @@
       </section>
 
       <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pb-8">
-        Complete Antenna &amp; Wave Propagation Midterm Guide • Chapters 1–3 • Built for 30/30
+        Complete Antenna &amp; Wave Propagation Midterm Guide • Chapters 1–2 • Dr. Majid Omar Al-Dwairi
       </footer>
     </main>
   </div>
@@ -1008,9 +869,9 @@
       const progressText = document.getElementById('progressText');
       const progressBar = document.getElementById('progressBar');
       const resetProgress = document.getElementById('resetProgress');
-      const totalModules = 9;
+      const totalModules = 7;
 
-      let mastered = JSON.parse(localStorage.getItem('antenna_mastered') || '{}');
+      let mastered = JSON.parse(localStorage.getItem('antenna_ch12_mastered') || '{}');
 
       function syncCheckboxes() {
         allChecks.forEach(cb => {
@@ -1038,8 +899,8 @@
       const palette = ['#facc15', '#fbbf24', '#fb923c', '#f472b6', '#34d399', '#38bdf8', '#fde047'];
       const cheers = [
         '☀️ Module Mastered! +100 RF Brainpower!',
-        '✨ Slayed those radiation integrals! Keep going!',
-        '💛 Certified Far-Field & Friis Wizard!',
+        '✨ Slayed those antenna parameters! Keep going!',
+        '💛 Certified Friis & Directivity Wizard!',
         '🎆 Boom! Another chapter locked in for 30/30!',
         '🌟 So proud of you! That’s midterm-ready!',
         '👑 Pure Antenna Engineering weapon energy!'
@@ -1167,7 +1028,7 @@
         }
 
         if (totalMastered === totalModules) {
-          showCutesyToast('👑 9/9 ALL MODULES MASTERED! 30/30 ON THIS ANTENNA MIDTERM! 🎆💛');
+          showCutesyToast('👑 7/7 ALL MODULES MASTERED! 30/30 ON THIS ANTENNA MIDTERM! 🎆💛');
           setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 55, true), 250);
           setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 55, true), 450);
           setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70, true), 650);
@@ -1181,7 +1042,7 @@
         cb.addEventListener('change', (e) => {
           const isChecked = e.target.checked;
           mastered[e.target.dataset.module] = isChecked;
-          localStorage.setItem('antenna_mastered', JSON.stringify(mastered));
+          localStorage.setItem('antenna_ch12_mastered', JSON.stringify(mastered));
           syncCheckboxes();
           if (isChecked) {
             const count = Object.values(mastered).filter(Boolean).length;
@@ -1192,7 +1053,7 @@
 
       resetProgress.addEventListener('click', () => {
         mastered = {};
-        localStorage.removeItem('antenna_mastered');
+        localStorage.removeItem('antenna_ch12_mastered');
         syncCheckboxes();
       });
       syncCheckboxes();
@@ -1289,7 +1150,7 @@
             <div class="text-slate-400">Friis $P_r / P_t$ ($1/R^2$)</div>
             <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${friisRatio.toExponential(2)} (${friisDb.toFixed(2)} dB)</div>
           </div>
-          <div class="p-2.5 rounded-xl bg-orange-50/60 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800">
+          <div class="p-2.5 rounded-xl bg-orange-50/60 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-8030/300">
             <div class="text-slate-400">Radar $P_r / P_t$ ($1/R^4$)</div>
             <div class="font-bold text-sm text-orange-600 dark:text-orange-300">${radarRatio.toExponential(2)} (${radarDb.toFixed(2)} dB)</div>
           </div>
