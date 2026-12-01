@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antenna &amp; Wave Propagation Midterm Guide — Chapters 1–3</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              850: '#1c1810',
+              925: '#13100a',
+              950: '#0b0905',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp, zero-glitch LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.65rem 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.25rem; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(234, 179, 8, 0.6); }
+    /* View Mode Toggles */
+    body.mode-eli5 .math-block { display: none !important; }
+    body.mode-eli5 .dual-grid { grid-template-columns: 1fr !important; }
+    body.mode-math .eli5-block { display: none !important; }
+    body.mode-math .dual-grid { grid-template-columns: 1fr !important; }
+    /* Upbeat Yellow-Gold Gradient Utilities */
+    .grad-hero {
+      background: linear-gradient(135deg, #451a03 0%, #92400e 35%, #d97706 72%, #eab308 100%);
+    }
+    .grad-accent-text {
+      background: linear-gradient(90deg, #facc15, #fb923c, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-bar {
+      background: linear-gradient(90deg, #facc15, #f59e0b, #ea580c);
+    }
+    /* High-Priority Exam Warning Equation Highlight */
+    .warn-eq {
+      border-left: 4px solid #f59e0b;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(234, 88, 12, 0.05));
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      margin: 0.5rem 0;
+    }
+    /* Dopamine Celebration Animations */
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14) rotate(-2deg); }
+      70% { transform: scale(0.96) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pill-celebrate {
+      animation: pillPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: #facc15 !important;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+    }
+    @keyframes floatToast {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+      85% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+    }
+    .dopamine-toast {
+      animation: floatToast 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-amber-50/45 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Full-screen Dopamine Confetti & Fireworks Canvas -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-obsidian-925/90 border-b border-amber-200/80 dark:border-amber-900/60">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" aria-label="Toggle Table of Contents" class="lg:hidden p-2 rounded-xl bg-amber-100/80 dark:bg-obsidian-850 hover:bg-amber-200 dark:hover:bg-amber-900/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-amber-500/25 to-yellow-500/25 text-amber-800 dark:text-yellow-300 border border-amber-500/40">ANTENNA MIDTERM • 30/30</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Chapters 1–3 • Balanis</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Antenna &amp; Wave Propagation Study Guide</h1>
+        </div>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
+        <svg class="w-4 h-4 text-amber-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Filter directivity, HPBW, Friis, RCS, PLF, VSWR, vector potential..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800/70 focus:outline-none focus:ring-2 focus:ring-amber-500/50 placeholder:text-slate-400" />
+        <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
+      </div>
+
+      <!-- Right: Study Mode Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="inline-flex rounded-xl p-1 bg-amber-100/80 dark:bg-obsidian-850 border border-amber-200/90 dark:border-amber-800/70 text-xs font-semibold" role="group" aria-label="Study View Mode">
+          <button data-mode="both" class="mode-btn px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold shadow-sm transition">Side-by-Side</button>
+          <button data-mode="eli5" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">ELI5 Only</button>
+          <button data-mode="math" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Math &amp; Rules</button>
+        </div>
+
+        <button id="themeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-xl bg-amber-100/80 dark:bg-obsidian-850 hover:bg-amber-200 dark:hover:bg-amber-900/60 border border-amber-200/90 dark:border-amber-800/70 transition">
+          <svg id="sunIcon" class="w-4 h-4 text-yellow-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-amber-800 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Collapsible / Sticky Sidebar Table of Contents -->
+    <aside id="sidebar" class="fixed lg:sticky top-[61px] left-0 z-30 h-[calc(100vh-61px)] w-80 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white/95 dark:bg-obsidian-925/95 backdrop-blur-md border-r border-amber-200/80 dark:border-amber-900/60 flex flex-col">
+      <!-- Progress Header -->
+      <div class="p-4 border-b border-amber-200/80 dark:border-amber-900/60">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">30/30 Midterm Mastery</span>
+          <span id="progressText" class="font-mono text-amber-700 dark:text-yellow-400">0 / 9 Modules (0%)</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-amber-100 dark:bg-obsidian-850 overflow-hidden">
+          <div id="progressBar" class="h-full grad-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Check off modules as you master them</span>
+          <button id="resetProgress" class="hover:underline text-rose-500 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm">
+        <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-yellow-400">Ch. 1: Antenna Basics &amp; Radiation</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-1" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-1" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">1. Antenna Types &amp; Radiation Physics</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 1 • Wire, Aperture, Array, Microstrip</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Ch. 2: Fundamental Parameters</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-2" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-2" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">2. Patterns, HPBW, FNBW &amp; Field Regions</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2A • Lobes, Solid Angle $\Omega_A$, $2D^2/\lambda$</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-3" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-3" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">3. Power Density $W_{\text{rad}}$ &amp; Intensity $U(\theta,\phi)$</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2B • Poynting Vector &amp; $P_{\text{rad}}$ Integrals</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-4" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-4" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">4. Directivity $D$, Gain $G$ &amp; Kraus / Tai-Pereira</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2C • Efficiencies $e_r, e_c, e_d, e_0$ &amp; dBi</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-5" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-5" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">5. Input Impedance $Z_A$, VSWR &amp; Bandwidth</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2D • $R_r, R_L$, Matching &amp; Fractional BW</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-6" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-6" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">6. Polarization, Axial Ratio &amp; PLF</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2E • LP, CP (RHCP/LHCP), EP &amp; Tilt</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-7" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-7" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">7. Effective Area $A_{em}$, Friis &amp; Radar Range</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 2F • Link Budget, RCS $\sigma$ &amp; Noise Temp</div>
+          </a>
+        </div>
+
+        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-yellow-600 dark:text-amber-300">Ch. 3: Radiation Integrals &amp; Potentials</div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-8" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-8" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">8. Vector Potentials $\mathbf{A}$ &amp; $\mathbf{F}$ (Lorentz Gauge)</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 3A • Helmholtz Eq., Green's Function &amp; Duality</div>
+          </a>
+        </div>
+
+        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-100/60 dark:hover:bg-obsidian-850 transition">
+          <input type="checkbox" data-module="mod-9" class="module-check mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <a href="#mod-9" class="flex-1 leading-snug">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">9. Far-Field Radiation Integrals $N_\theta, N_\phi, L_\theta, L_\phi$</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Ch. 3B • 4-Step Recipe &amp; Cartesian-to-Spherical</div>
+          </a>
+        </div>
+
+        <div class="pt-3">
+          <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-800 dark:text-yellow-200 border border-amber-500/40 font-semibold text-xs transition">
+            <span>⚡ 30/30 Exam Sanity &amp; Trap Sheet</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Study Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 space-y-10 max-w-5xl mx-auto">
+
+      <!-- Welcome / Exam Strategy Banner -->
+      <section class="rounded-3xl grad-hero text-white p-6 sm:p-8 border border-yellow-300/35 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 text-yellow-100 text-xs font-bold">
+              <span>☀️ Complete Chapters 1–3 Antenna Midterm Guide • Target: 30/30</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Antenna Theory, Parameters &amp; Radiation Integrals</h2>
+            <p class="text-sm text-amber-50/95 leading-relaxed">
+              Every definition, warning-highlighted exam equation, and worked derivation from <strong>Chapters 1, 2 &amp; 3</strong> paired into <span class="text-yellow-200 font-bold">ELI5 Intuition</span> and <span class="text-orange-200 font-bold">Exact Exam Math</span>, complete with interactive calculators and unit/factor-of-2 trap alerts.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0 w-full sm:w-auto">
+            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
+              <div class="text-amber-200/90">Directivity &amp; Solid Angle</div>
+              <div class="font-mono font-bold text-yellow-200 text-sm">$D_0 = \frac{4\pi U_{\max}}{P_{\text{rad}}} = \frac{4\pi}{\Omega_A}$</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
+              <div class="text-amber-200/90">Max Effective Area</div>
+              <div class="font-mono font-bold text-amber-200 text-sm">$A_{em} = \frac{\lambda^2}{4\pi} G_0$</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
+              <div class="text-amber-200/90">Friis Transmission</div>
+              <div class="font-mono font-bold text-lime-200 text-sm">$\frac{P_r}{P_t} = e_{cd t}e_{cd r}\left(\frac{\lambda}{4\pi R}\right)^2 D_t D_r |\hat{\rho}_t\cdot\hat{\rho}_r|^2$</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
+              <div class="text-amber-200/90">Far-Field E &amp; H</div>
+              <div class="font-mono font-bold text-orange-200 text-sm">$E_\theta \simeq -\frac{j\omega\mu e^{-jkr}}{4\pi r}N_\theta$</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- No Search Results Message -->
+      <div id="noResults" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800">
+        <p class="text-lg font-bold">No matching Antenna topics or formulas found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for "directivity", "HPBW", "Friis", "radar", "polarization", "VSWR", or "Helmholtz".</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 1: CHAPTER 1 (ANTENNA TYPES & RADIATION MECHANISM)           -->
+      <!-- =================================================================== -->
+      <article id="mod-1" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-yellow-400">Chapter 1 • Introduction &amp; Radiation Physics</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">1. Antenna Families, Transition Role &amp; How Charges Radiate</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-1" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- ELI5 -->
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="flex items-center gap-2 text-amber-800 dark:text-yellow-300 font-bold text-sm">
+              <span>💡 ELI5 Intuition</span>
+            </div>
+            <p class="text-sm leading-relaxed">
+              <strong>The Impedance Megaphone:</strong> A transmission line traps electromagnetic energy inside copper wires (guided wave), while free space has an intrinsic wave impedance of $\eta_0 \approx 120\pi \approx 377\,\Omega$. An <strong>antenna</strong> is the transitional adapter that smoothly launches guided waves into free-space radiated waves (and vice-versa on receive)—just like a megaphone matches your vocal cords to open air!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The Golden Rule of Radiation (Acceleration!):</strong>
+              <br>• <strong>Stationary charge ($v = 0$):</strong> Creates only an electrostatic field — <em>zero radiation</em>.
+              <br>• <strong>Steady DC current ($v = \text{const}$ in straight wire):</strong> Creates a static magnetic field — <em>zero radiation</em>.
+              <br>• <strong>Accelerated / Oscillating charge ($a \ne 0$, or steady current rounding a bend/end):</strong> Shakes the electric field lines like snapping a jump rope, sending self-sustaining $\mathbf{E}$ and $\mathbf{H}$ ripples outward at $c = 3 \times 10^8\text{ m/s}$!
+            </p>
+          </div>
+
+          <!-- Math -->
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="flex items-center gap-2 text-orange-600 dark:text-orange-400 font-bold text-sm">
+              <span>📐 Core Physics &amp; 6 Antenna Categories (Ch. 1)</span>
+            </div>
+            <div class="text-sm space-y-2 leading-relaxed">
+              <div class="warn-eq">
+                <strong>Fundamental Radiation Equation (Current-Element Acceleration):</strong>
+                $$I_z L = Q v_z \implies L \frac{dI_z}{dt} = Q \frac{dv_z}{dt} = Q a_z \quad [\text{A}\cdot\text{m/s}]$$
+                <span class="text-xs text-slate-600 dark:text-slate-300">Time-varying current ($dI/dt \ne 0$) or curved/terminated geometry creates charge acceleration $a_z \ne 0$, which is mandatory for EM radiation.</span>
+              </div>
+              <p><strong>Free-Space Constants:</strong></p>
+              $$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}} \approx 3 \times 10^8\text{ m/s}, \qquad \eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} \approx 120\pi \approx 376.73\,\Omega, \qquad k = \beta = \frac{2\pi}{\lambda} = \frac{\omega}{c}$$
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-amber-200 dark:border-amber-800">
+                  <thead class="bg-amber-50 dark:bg-obsidian-925">
+                    <tr>
+                      <th class="p-2 border border-amber-200 dark:border-amber-800 text-left">Category</th>
+                      <th class="p-2 border border-amber-200 dark:border-amber-800 text-left">Examples &amp; Key Trait</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-semibold">1. Wire Antennas</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">Dipole, monopole, loop, helix — most common, low-to-moderate gain.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-semibold">2. Aperture Antennas</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">Pyramidal/conical horns, waveguides — flush-mountable on aircraft/spacecraft.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-semibold">3. Microstrip (Patch)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">Metallic patch on grounded dielectric — low profile, conformal, narrow BW.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-semibold">4. Array Antennas</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">Yagi-Uda, phased arrays — electronic beam steering &amp; pattern shaping.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-semibold">5. Reflector Antennas</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">Parabolic dish, corner reflector — very high gain for deep-space/satellite.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-semibold">6. Lens Antennas</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">Convex dielectric/metallic lenses — collimate diverging rays at mmWave.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 2: CHAPTER 2A (PATTERNS, BEAMWIDTHS & FIELD REGIONS)         -->
+      <!-- =================================================================== -->
+      <article id="mod-2" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Chapter 2 • Sections 2.2–2.4</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">2. Radiation Patterns, Lobes, HPBW / FNBW &amp; Field Regions</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-2" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Field vs. Power Pattern ($0.707$ vs. $0.5$!):</strong> Think of a flashlight beam. Where the beam brightness drops to <strong>half power ($50\%$, or $-3\text{ dB}$)</strong> defines the angular width of the beam (<strong>HPBW</strong>). Because power is proportional to field squared ($P \propto |E|^2$), half-power happens where the electric field drops to $1/\sqrt{2} \approx \mathbf{0.707}$ of its peak!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The 3 Concentric Field Zones:</strong>
+              <br>1. <strong>Reactive Near-Field ($R &lt; 0.62\sqrt{D^3/\lambda}$):</strong> Stored energy sloshing back and forth like a spring—doesn't radiate away.
+              <br>2. <strong>Radiating Near-Field / Fresnel ($0.62\sqrt{D^3/\lambda} \le R &lt; 2D^2/\lambda$):</strong> Energy radiates, but the angular pattern shape still warps with distance $R$.
+              <br>3. <strong>Far-Field / Fraunhofer ($R \ge 2D^2/\lambda$):</strong> Spherical wavefronts look locally planar, $\mathbf{E} \perp \mathbf{H} \perp \hat{a}_r$, and the normalized pattern shape is frozen forever!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Beamwidth, Solid Angle &amp; Boundary Equations</div>
+            <div class="text-sm space-y-2">
+              <p><strong>1. Pattern Definitions &amp; Beamwidths:</strong>
+                <br>• <strong>Isotropic:</strong> Hypothetical lossless point source radiating equally in all $4\pi\text{ sr}$.
+                <br>• <strong>Directional:</strong> Radiates/receives more effectively in specific directions than others.
+                <br>• <strong>Omnidirectional:</strong> Directional in one plane (e.g., elevation $\theta$), non-directional (circular) in the orthogonal plane (azimuth $\phi$).
+                <br>• <strong>HPBW (Half-Power Beamwidth):</strong> Angle between directions where $U(\theta,\phi) = \frac{1}{2}U_{\max}$ ($-3\text{ dB}$), i.e. $|E|_{\text{norm}} = \frac{1}{\sqrt{2}} \approx 0.707$.
+                <br>• <strong>FNBW (First-Null Beamwidth):</strong> Angular separation between the first nulls flanking the major lobe.
+              </p>
+              <div class="warn-eq">
+                <strong>Beam Solid Angle $\Omega_A$ &amp; Steradian Conversion (Exam Must-Know!):</strong>
+                $$\Omega_A = \iint_{4\pi} P_n(\theta, \phi)\,d\Omega = \int_0^{2\pi}\!\!\int_0^{\pi} \frac{U(\theta,\phi)}{U_{\max}} \sin\theta\,d\theta\,d\phi \quad [\text{sr}]$$
+                $$1\text{ sr} = \left(\frac{180}{\pi}\right)^2 \approx \mathbf{3282.8\text{ deg}^2}, \qquad 4\pi\text{ sr} \approx \mathbf{41{,}253\text{ deg}^2}, \qquad \Omega_A \approx \Theta_{1r}\Theta_{2r}\text{ [sr]}$$
+              </div>
+              <div class="warn-eq">
+                <strong>Three Field Region Boundaries (for electrically large antennas $D &gt; \lambda$):</strong>
+                $$R_1 = 0.62\sqrt{\frac{D^3}{\lambda}}, \qquad R_2 = \frac{2D^2}{\lambda} \quad (\text{plus } R \gg D \text{ and } R \gg \lambda)$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Example: Field Regions & HPBW -->
+        <div class="rounded-2xl p-5 bg-gradient-to-r from-emerald-50/80 to-teal-50/70 dark:from-emerald-950/25 dark:to-teal-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-2">
+          <div class="font-bold text-sm text-emerald-700 dark:text-emerald-300">✅ Worked Exam Pattern: Finding HPBW &amp; Field Boundaries</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-obsidian-925/90 border border-emerald-200/60 dark:border-amber-800/50 space-y-1">
+              <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">Ex: Normalized Power $U_n(\theta) = \sin^3\theta$ ($0 \le \theta \le \pi$)</div>
+              <div>1. Peak at $\theta_0 = 90^\circ$ ($U_n(90^\circ) = 1$).</div>
+              <div>2. Set $\sin^3\theta = 0.5 \implies \sin\theta = (0.5)^{1/3} = 0.7937$.</div>
+              <div>3. $\theta_1 = \arcsin(0.7937) = 52.53^\circ$, $\theta_2 = 180^\circ - 52.53^\circ = 127.47^\circ$.</div>
+              <div>4. $\text{HPBW} = \theta_2 - \theta_1 = 127.47^\circ - 52.53^\circ = \mathbf{74.94^\circ}$.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/90 dark:bg-obsidian-925/90 border border-emerald-200/60 dark:border-amber-800/50 space-y-1">
+              <div class="font-sans font-bold text-sm text-slate-900 dark:text-white">Ex: Dish Antenna $D = 2\text{ m}$ at $f = 3\text{ GHz}$ ($\lambda = 0.1\text{ m}$)</div>
+              <div>1. Reactive Near-Field limit: $R_1 = 0.62\sqrt{2^3 / 0.1} = 0.62\sqrt{80} = \mathbf{5.55\text{ m}}$.</div>
+              <div>2. Far-Field (Fraunhofer) limit: $R_2 = \frac{2(2)^2}{0.1} = \mathbf{80\text{ m}}$.</div>
+              <div>3. Radiating Near-Field (Fresnel): $\mathbf{5.55\text{ m} \le R &lt; 80\text{ m}}$.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 3: CHAPTER 2B (POWER DENSITY & RADIATION INTENSITY)          -->
+      <!-- =================================================================== -->
+      <article id="mod-3" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Chapter 2 • Sections 2.5–2.6</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">3. Radiation Power Density $W_{\text{rad}}$, Radiation Intensity $U$ &amp; $P_{\text{rad}}$</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-3" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>$W_{\text{rad}}$ vs. $U(\theta,\phi)$ (Watts/m² vs. Watts/steradian):</strong>
+              <br>• <strong>Power Density $W_{\text{rad}}$ ($\text{W/m}^2$):</strong> How much solar heat hits $1\text{ m}^2$ of solar panel. As you walk twice as far from the antenna, the sphere expands by $r^2$, so $W_{\text{rad}}$ drops by $1/r^2$.
+              <br>• <strong>Radiation Intensity $U(\theta,\phi)$ ($\text{W/sr}$):</strong> Multiply $W_{\text{rad}}$ by $r^2$! That cancels the $1/r^2$ distance decay completely, giving a <em>distance-independent</em> brightness measure in each angular direction $(\theta,\phi)$.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Watch the $\frac{1}{2}$ in Time-Average Poynting Vector!</strong> Phasor amplitudes $\mathbf{E}$ and $\mathbf{H}$ in Balanis are <strong>peak</strong> phasors, NOT RMS! So time-average power density ALWAYS has a $\mathbf{\frac{1}{2}}$ out front: $\mathbf{W}_{\text{av}} = \frac{1}{2}\text{Re}[\mathbf{E} \times \mathbf{H}^*]$.
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Poynting Vector, $U(\theta,\phi)$ &amp; Total Radiated Power</div>
+            <div class="text-sm space-y-2">
+              <div class="warn-eq">
+                <strong>Time-Average Power Density &amp; Far-Field Simplification:</strong>
+                $$\mathbf{W}_{\text{av}} = \frac{1}{2}\text{Re}\left[\mathbf{E} \times \mathbf{H}^*\right] \;\xrightarrow{\text{Far-Field}}\; W_{\text{rad}} = \frac{|E_\theta|^2 + |E_\phi|^2}{2\eta_0} = \frac{\eta_0}{2}\left(|H_\theta|^2 + |H_\phi|^2\right) \quad [\text{W/m}^2]$$
+              </div>
+              <div class="warn-eq">
+                <strong>Radiation Intensity $U(\theta,\phi)$ &amp; Total Radiated Power $P_{\text{rad}}$:</strong>
+                $$U(\theta,\phi) = r^2 W_{\text{rad}} = \frac{r^2}{2\eta_0}\left(|E_\theta|^2 + |E_\phi|^2\right) \quad [\text{W/sr}]$$
+                $$P_{\text{rad}} = \oiint_S \mathbf{W}_{\text{av}} \cdot d\mathbf{s} = \int_0^{2\pi}\!\!\int_0^{\pi} U(\theta,\phi)\sin\theta\,d\theta\,d\phi \quad [\text{W}]$$
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                <strong>Isotropic Reference:</strong> For an isotropic source radiating $P_{\text{rad}}$ uniformly over $4\pi\text{ sr}$, $W_0 = \frac{P_{\text{rad}}}{4\pi r^2}$ and $U_0 = \frac{P_{\text{rad}}}{4\pi}$.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 4: CHAPTER 2C (DIRECTIVITY, GAIN, EFFICIENCIES & KRAUS)      -->
+      <!-- =================================================================== -->
+      <article id="mod-4" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Chapter 2 • Sections 2.7–2.10</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">4. Directivity $D_0$, Gain $G_0$, Efficiencies &amp; Kraus / Tai-Pereira</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-4" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Squeezing a Water Balloon (Directivity $D_0$):</strong> Imagine a round water balloon holding $P_{\text{rad}}$ liters of water (an isotropic antenna, $D_0 = 1$). You cannot create extra water—you can only <em>squeeze</em> the balloon so it bulges far out in one direction and flattens everywhere else! <strong>Directivity $D_0$</strong> tells you how many times brighter that bulge is compared to the un-squeezed sphere.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Gain vs. Realized Gain (Where Power Gets Lost):</strong>
+              <br>• <strong>Directivity $D_0$:</strong> Assumes $100\%$ of accepted power radiates (ignores antenna heat losses).
+              <br>• <strong>Gain $G_0 = e_{cd} D_0$:</strong> Multiplies by radiation efficiency $e_{cd} = e_c e_d$ (accounts for conductor &amp; dielectric heating inside the antenna, <em>excludes</em> cable mismatch!).
+              <br>• <strong>Realized Gain $G_{\text{re}} = e_0 D_0 = e_r e_{cd} D_0$:</strong> Accounts for <em>everything</em>, including reflection mismatch $e_r = 1 - |\Gamma|^2$ at the antenna terminals!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Directivity, Gain &amp; Beamwidth Approximations</div>
+            <div class="text-sm space-y-2">
+              <div class="warn-eq">
+                <strong>Exact Directivity $D(\theta,\phi)$ &amp; Maximum Directivity $D_0$:</strong>
+                $$D(\theta,\phi) = \frac{U(\theta,\phi)}{U_0} = \frac{4\pi U(\theta,\phi)}{P_{\text{rad}}}, \qquad D_0 = \frac{4\pi U_{\max}}{P_{\text{rad}}} = \frac{4\pi}{\Omega_A}$$
+                $$D_0\text{ [dBi]} = 10\log_{10}(D_0), \qquad D_0\text{ [dBd]} = D_0\text{ [dBi]} - 2.15\text{ dB}$$
+              </div>
+              <div class="warn-eq">
+                <strong>Kraus &amp; Tai-Pereira Approximations (Degrees vs. Radians!):</strong>
+                $$\text{Kraus (1-lobe): } D_0 \approx \frac{4\pi}{\Theta_{1r}\Theta_{2r}} = \frac{41{,}253}{\Theta_{1d}\Theta_{2d}} \quad (\text{or } \frac{32{,}400}{\Theta_{1d}\Theta_{2d}}\text{ with minor lobes})$$
+                $$\text{Tai &amp; Pereira (Circularly symmetric): } D_0 \approx \frac{72{,}815}{\Theta_{1d}^2 + \Theta_{2d}^2} \quad (\text{or } \frac{22.181}{\Theta_{1r}^2 + \Theta_{2r}^2})$$
+              </div>
+              <div class="warn-eq">
+                <strong>Efficiency Chain &amp; Gain Relations:</strong>
+                $$e_0 = e_r \cdot e_c \cdot e_d = e_r \cdot e_{cd}, \qquad e_r = 1 - |\Gamma|^2, \qquad e_{cd} = \frac{R_r}{R_r + R_L}$$
+                $$G_0 = e_{cd} D_0 = \frac{4\pi U_{\max}}{P_{\text{in}}}, \qquad G_{\text{re}} = e_0 D_0 = e_r G_0 = (1 - |\Gamma|^2)G_0$$
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                <strong>Reference Benchmarks:</strong> Isotropic: $D_0 = 1$ ($0\text{ dBi}$); Infinitesimal dipole ($l \ll \lambda$): $D_0 = 1.5$ ($1.76\text{ dBi}$); Half-wave dipole ($\lambda/2$): $D_0 = 1.643$ ($2.15\text{ dBi}$).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 1: Directivity, Kraus/Tai-Pereira & Gain Calculator -->
+        <div class="rounded-2xl p-5 bg-white/90 dark:bg-obsidian-850/90 border border-amber-400/50 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-amber-800 dark:text-yellow-300">🧮 Interactive Tool: Directivity (Kraus / Tai-Pereira), Gain &amp; dBi Calculator</h4>
+            <span class="text-[11px] font-mono text-slate-500">Enter orthogonal HPBWs in degrees &amp; antenna efficiencies</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">$\Theta_{1d}$ (HPBW 1, deg)</label>
+              <input id="ant_th1" type="number" value="30" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-amber-50/50 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$\Theta_{2d}$ (HPBW 2, deg)</label>
+              <input id="ant_th2" type="number" value="40" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-amber-50/50 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Rad. Efficiency $e_{cd}$ (0–1)</label>
+              <input id="ant_ecd" type="number" value="0.85" min="0" max="1" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg bg-amber-50/50 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Reflection $|\Gamma|$ (0–1)</label>
+              <input id="ant_gam" type="number" value="0.2" min="0" max="0.99" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg bg-amber-50/50 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800 font-mono" />
+            </div>
+          </div>
+          <div id="ant_dir_out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 5: CHAPTER 2D (IMPEDANCE, VSWR & BANDWIDTH)                  -->
+      <!-- =================================================================== -->
+      <article id="mod-5" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Chapter 2 • Sections 2.11 &amp; 2.13–2.14</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5. Input Impedance $Z_A$, Radiation Resistance $R_r$, VSWR &amp; Bandwidth</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-5" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>$R_r$ vs. $R_L$ (Useful Radiation vs. Wasted Heat):</strong> To the transmitter, an antenna looks like two resistors in series plus a reactance: $Z_A = (R_r + R_L) + jX_A$.
+              <br>• <strong>Radiation Resistance $R_r$:</strong> A virtual resistor representing energy successfully launched into space as radio waves ($P_{\text{rad}} = \frac{1}{2}|I_0|^2 R_r$).
+              <br>• <strong>Loss Resistance $R_L$:</strong> Actual copper/dielectric resistance that warms up the antenna ($P_L = \frac{1}{2}|I_0|^2 R_L$).
+              <br>• <strong>Reactance $X_A$:</strong> Near-field energy storage—at resonance ($X_A = 0$), the antenna accepts maximum power!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Maximum Power Transfer (Conjugate Match):</strong> When $Z_A = Z_g^*$, half of the generator's total power goes into internal generator resistance $R_g$, and the other half is delivered to the antenna ($P_{\text{rad}} + P_L$)!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Impedance, Conjugate Match, VSWR &amp; Bandwidth</div>
+            <div class="text-sm space-y-2">
+              <div class="warn-eq">
+                <strong>Antenna Impedance, Radiation Resistance &amp; Efficiency:</strong>
+                $$Z_A = R_A + jX_A = (R_r + R_L) + jX_A, \qquad R_r = \frac{2P_{\text{rad}}}{|I_0|^2}, \qquad e_{cd} = \frac{R_r}{R_r + R_L}$$
+              </div>
+              <div class="warn-eq">
+                <strong>Reflection Coefficient $\Gamma$, VSWR &amp; Return Loss:</strong>
+                $$\Gamma = \frac{Z_A - Z_0}{Z_A + Z_0}, \qquad \text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}, \qquad |\Gamma| = \frac{\text{VSWR} - 1}{\text{VSWR} + 1}, \qquad \text{RL} = -20\log_{10}|\Gamma|\text{ [dB]}$$
+              </div>
+              <p><strong>Conjugate Match ($Z_A = Z_g^*$, i.e., $R_r + R_L = R_g,\; X_A = -X_g$):</strong></p>
+              $$P_{\text{rad}} = \frac{|V_g|^2}{8}\frac{R_r}{(R_r + R_L)^2}, \qquad P_L = \frac{|V_g|^2}{8}\frac{R_L}{(R_r + R_L)^2}, \qquad P_g = \frac{|V_g|^2}{8(R_r + R_L)}$$
+              <p><strong>Bandwidth (Broadband Ratio vs. Narrowband Fractional %):</strong></p>
+              $$\text{BW}_{\text{broadband}} = \frac{f_U}{f_L}\text{ (e.g. 10:1)}, \qquad \text{BW}_{\text{narrowband}} = \frac{f_U - f_L}{f_0} \times 100\%$$
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 6: CHAPTER 2E (POLARIZATION, AXIAL RATIO & PLF)              -->
+      <!-- =================================================================== -->
+      <article id="mod-6" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Chapter 2 • Section 2.12</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">6. Wave Polarization (LP, CP, EP), Sense of Rotation &amp; PLF</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-6" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Polarization = The Shape Traced by the Tip of $\mathbf{E}(t)$:</strong> Freeze a plane perpendicular to the wave's travel and watch the tip of the electric field arrow over time:
+              <br>• <strong>Linear (LP):</strong> Bobs back and forth along a straight line ($\Delta\phi = 0$ or $\pm\pi$).
+              <br>• <strong>Circular (CP):</strong> Traces a perfect circle ($E_{x0} = E_{y0}$ AND $\Delta\phi = \pm\frac{\pi}{2}$).
+              <br>• <strong>Elliptical (EP):</strong> Everything else traces an ellipse!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Right-Hand Rule for Sense (RHCP vs. LHCP):</strong> Point your <strong>right thumb</strong> in the direction the wave is propagating ($+\hat{a}_z$ or $-\hat{a}_z$). If your fingers curl the same way the $\mathbf{E}$-vector rotates as time advances, it's <strong>Right-Hand (CW)</strong>; otherwise it's <strong>Left-Hand (CCW)</strong>!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Polarization Loss Factor (PLF):</strong> Think of trying to slide a flat credit card ($\hat{\rho}_w$) through a card reader slot ($\hat{\rho}_a$). Aligned ($\psi = 0^\circ$) $\implies \text{PLF} = 1$; crossed at $90^\circ$ $\implies \text{PLF} = 0$ (total blackout!); LP wave into CP antenna (or vice versa) $\implies \text{PLF} = \frac{1}{2}$ ($-3\text{ dB}$)!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Polarization Equations, Sense Table &amp; PLF</div>
+            <div class="text-sm space-y-2">
+              <p><strong>1. Plane Wave Traveling in $+\hat{a}_z$ ($\Delta\phi = \phi_y - \phi_x$):</strong></p>
+              $$\mathbf{E}(z,t) = \hat{a}_x E_{x0}\cos(\omega t - kz + \phi_x) + \hat{a}_y E_{y0}\cos(\omega t - kz + \phi_y)$$
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-amber-200 dark:border-amber-800">
+                  <thead class="bg-amber-50 dark:bg-obsidian-925">
+                    <tr>
+                      <th class="p-2 border border-amber-200 dark:border-amber-800 text-left">Type</th>
+                      <th class="p-2 border border-amber-200 dark:border-amber-800 text-left">Amplitude &amp; Phase Condition ($+\hat{a}_z$ wave)</th>
+                      <th class="p-2 border border-amber-200 dark:border-amber-800 text-left">Axial Ratio AR</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono">
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-sans font-semibold">Linear (LP)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$\Delta\phi = n\pi$ ($n = 0, \pm 1, \dots$)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$\infty$</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-sans font-semibold">RHCP (CW)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$E_{x0} = E_{y0}$ and $\Delta\phi = -\frac{\pi}{2} + 2n\pi$ ($\hat{a}_x - j\hat{a}_y$)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$1$ ($0\text{ dB}$)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-sans font-semibold">LHCP (CCW)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$E_{x0} = E_{y0}$ and $\Delta\phi = +\frac{\pi}{2} + 2n\pi$ ($\hat{a}_x + j\hat{a}_y$)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$1$ ($0\text{ dB}$)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800 font-sans font-semibold">Elliptical (EP)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">General $E_{x0}, E_{y0}, \Delta\phi$ (RH if $\sin\Delta\phi &lt; 0$, LH if $\sin\Delta\phi &gt; 0$)</td>
+                      <td class="p-2 border border-amber-200 dark:border-amber-800">$1 &lt; \text{AR} &lt; \infty$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="warn-eq">
+                <strong>Axial Ratio &amp; Polarization Loss Factor (PLF) (Watch the Conjugate!):</strong>
+                $$\text{AR} = \frac{\text{Major Axis}}{\text{Minor Axis}} \ge 1, \qquad \text{PLF} = |\hat{\rho}_w \cdot \hat{\rho}_a|^2 = \cos^2\psi_p \quad (0 \le \text{PLF} \le 1)$$
+                <span class="text-xs text-slate-600 dark:text-slate-300"><strong>Crucial Trap:</strong> Because $\hat{\rho}_a$ is defined as the antenna's <em>transmitting</em> unit vector, complex unit vectors satisfy $\hat{\rho}_w \cdot \hat{\rho}_a = 1$ when matched (e.g., $\frac{\hat{a}_x - j\hat{a}_y}{\sqrt{2}} \cdot \frac{\hat{a}_x + j\hat{a}_y}{\sqrt{2}}$ flips sign upon reversal of propagation direction, so $\text{RHCP}_{\text{wave}}$ matches $\text{RHCP}_{\text{antenna}}$!).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 7: CHAPTER 2F (EFFECTIVE AREA, FRIIS, RADAR & NOISE TEMP)    -->
+      <!-- =================================================================== -->
+      <article id="mod-7" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">Chapter 2 • Sections 2.15–2.18</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">7. Effective Area $A_{em}$, Friis Equation, Radar Range &amp; Noise Temp $T_A$</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-7" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Effective Area $A_{em}$ (Invisible Butterfly Net):</strong> Even a razor-thin wire dipole catches energy from an invisible patch of wavefront of area $A_{em} = \frac{\lambda^2}{4\pi} G_0$. For large dishes, <strong>aperture efficiency</strong> $\varepsilon_{ap} = A_{em} / A_p$ ($0.5$ to $0.8$) tells how effectively the physical dish area $A_p$ captures incoming waves.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Friis ($1/R^2$) vs. Radar ($1/R^4$):</strong>
+              <br>• <strong>Friis (One-Way Link):</strong> Power spreads over one sphere of radius $R$, so received power drops as $\mathbf{1/R^2}$.
+              <br>• <strong>Radar (Round-Trip Echo):</strong> Power spreads out to the target ($1/R^2$), bounces off a target of radar cross section $\sigma$ ($\text{m}^2$), and spreads out <em>again</em> coming back ($1/R^2$), so received echo drops as $\mathbf{1/R^4}$!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Link Budget, Radar Cross Section &amp; Brightness Temperature</div>
+            <div class="text-sm space-y-2">
+              <div class="warn-eq">
+                <strong>Maximum Effective Area &amp; Aperture Efficiency:</strong>
+                $$A_{em} = \frac{P_T}{W_i} = \frac{\lambda^2}{4\pi} G_0 = e_{cd}\left(\frac{\lambda^2}{4\pi} D_0\right), \qquad \varepsilon_{ap} = \frac{A_{em}}{A_p}$$
+              </div>
+              <div class="warn-eq">
+                <strong>Friis Transmission Equation (Far-Field $R \ge 2D^2/\lambda$):</strong>
+                $$\frac{P_r}{P_t} = e_{cd t} e_{cd r} (1 - |\Gamma_t|^2)(1 - |\Gamma_r|^2)\left(\frac{\lambda}{4\pi R}\right)^2 D_t(\theta_t,\phi_t) D_r(\theta_r,\phi_r)\,|\hat{\rho}_t \cdot \hat{\rho}_r|^2$$
+                <span class="text-xs text-slate-600 dark:text-slate-300">When matched &amp; polarization-aligned ($e_r = 1, \text{PLF} = 1$): $\frac{P_r}{P_t} = \left(\frac{\lambda}{4\pi R}\right)^2 G_{0t} G_{0r}$.</span>
+              </div>
+              <div class="warn-eq">
+                <strong>Radar Range Equation &amp; Radar Cross Section ($\sigma$):</strong>
+                $$\sigma = \lim_{R \to \infty}\left[4\pi R^2 \frac{W_s}{W_i}\right] \quad [\text{m}^2]$$
+                $$\frac{P_r}{P_t} = e_{cd t} e_{cd r}(1 - |\Gamma_t|^2)(1 - |\Gamma_r|^2)\,\sigma\,\frac{D_t D_r}{4\pi}\left(\frac{\lambda}{4\pi R_1 R_2}\right)^2 |\hat{\rho}_w \cdot \hat{\rho}_r|^2 \;\xrightarrow{\text{Monostatic } R_1=R_2=R}\; \propto \frac{1}{R^4}$$
+              </div>
+              <p><strong>Antenna Noise Temperature $T_A$ &amp; Thermal Noise Power:</strong></p>
+              $$T_A = \frac{\int_0^{2\pi}\!\!\int_0^\pi T_B(\theta,\phi) G(\theta,\phi)\sin\theta\,d\theta\,d\phi}{\int_0^{2\pi}\!\!\int_0^\pi G(\theta,\phi)\sin\theta\,d\theta\,d\phi}, \qquad N_0 = k_B T_{\text{sys}} B \quad (k_B = 1.38 \times 10^{-23}\text{ J/K})$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator 2: Friis & Radar Link Budget Sandbox -->
+        <div class="rounded-2xl p-5 bg-white/90 dark:bg-obsidian-850/90 border border-orange-400/50 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-sm text-orange-700 dark:text-orange-300">🧮 Interactive Sandbox: Friis Transmission &amp; Monostatic Radar Calculator</h4>
+            <span class="text-[11px] font-mono text-slate-500">Matched &amp; aligned ($e_r = 1, \text{PLF} = 1$)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">Freq $f$ (GHz)</label>
+              <input id="link_f" type="number" value="2.4" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-orange-50/40 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Distance $R$ (km)</label>
+              <input id="link_r" type="number" value="10" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-orange-50/40 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$G_t$ (dBi)</label>
+              <input id="link_gt" type="number" value="15" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-orange-50/40 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">$G_r$ (dBi)</label>
+              <input id="link_gr" type="number" value="15" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-orange-50/40 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Target RCS $\sigma$ ($\text{m}^2$)</label>
+              <input id="link_sig" type="number" value="5" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-orange-50/40 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800 font-mono" />
+            </div>
+          </div>
+          <div id="link_out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono"></div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 8: CHAPTER 3A (VECTOR POTENTIALS A & F, LORENTZ GAUGE)       -->
+      <!-- =================================================================== -->
+      <article id="mod-8" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 dark:text-amber-300">Chapter 3 • Sections 3.1–3.5</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">8. Auxiliary Vector Potentials $\mathbf{A}$ &amp; $\mathbf{F}$, Helmholtz Eq. &amp; Duality</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-8" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>Why Use Auxiliary Potentials $\mathbf{A}$ and $\mathbf{F}$?</strong> Solving Maxwell's coupled curl equations directly for $\mathbf{E}$ and $\mathbf{H}$ from a curved wire or slot is a vector calculus nightmare. Instead, we take a two-step detour:
+              <br>1. Integrate the source current $\mathbf{J}$ (or equivalent magnetic current $\mathbf{M}$) to get a simpler potential $\mathbf{A}$ (or $\mathbf{F}$).
+              <br>2. Differentiate $\mathbf{A}$ and $\mathbf{F}$ to recover $\mathbf{E}$ and $\mathbf{H}$!
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>Lorentz Gauge = Decluttering the Wave Equation:</strong> When substituting $\mathbf{B} = \nabla \times \mathbf{A}$ into Maxwell's equations, a messy $\nabla(\nabla \cdot \mathbf{A} + j\omega\mu\varepsilon \phi_e)$ term pops up. By <em>choosing</em> $\nabla \cdot \mathbf{A} = -j\omega\mu\varepsilon \phi_e$ (the Lorentz condition), that entire term vanishes—leaving the clean inhomogeneous Helmholtz equation $\nabla^2 \mathbf{A} + k^2 \mathbf{A} = -\mu \mathbf{J}$!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Helmholtz Equations, Green's Solutions &amp; Duality</div>
+            <div class="text-sm space-y-2">
+              <div class="warn-eq">
+                <strong>Vector Potentials, Lorentz Conditions &amp; Inhomogeneous Helmholtz Eqs:</strong>
+                $$\mathbf{B}_A = \nabla \times \mathbf{A}, \qquad \nabla \cdot \mathbf{A} = -j\omega\mu\varepsilon \phi_e \implies \nabla^2 \mathbf{A} + k^2 \mathbf{A} = -\mu \mathbf{J}$$
+                $$\mathbf{D}_F = -\nabla \times \mathbf{F}, \qquad \nabla \cdot \mathbf{F} = -j\omega\mu\varepsilon \phi_m \implies \nabla^2 \mathbf{F} + k^2 \mathbf{F} = -\varepsilon \mathbf{M}$$
+              </div>
+              <div class="warn-eq">
+                <strong>3D Free-Space Green's Function Solutions ($R = |\mathbf{r} - \mathbf{r}'|$):</strong>
+                $$\mathbf{A}(x,y,z) = \frac{\mu}{4\pi}\iiint_V \mathbf{J}(x',y',z')\frac{e^{-jkR}}{R}\,dv', \qquad \mathbf{F}(x,y,z) = \frac{\varepsilon}{4\pi}\iiint_V \mathbf{M}(x',y',z')\frac{e^{-jkR}}{R}\,dv'$$
+              </div>
+              <p><strong>Total Exact Fields by Superposition ($\mathbf{E} = \mathbf{E}_A + \mathbf{E}_F$, $\mathbf{H} = \mathbf{H}_A + \mathbf{H}_F$):</strong></p>
+              $$\mathbf{E}_A = -j\omega\mathbf{A} - \frac{j}{\omega\mu\varepsilon}\nabla(\nabla \cdot \mathbf{A}), \qquad \mathbf{H}_A = \frac{1}{\mu}\nabla \times \mathbf{A}$$
+              $$\mathbf{E}_F = -\frac{1}{\varepsilon}\nabla \times \mathbf{F}, \qquad \mathbf{H}_F = -j\omega\mathbf{F} - \frac{j}{\omega\mu\varepsilon}\nabla(\nabla \cdot \mathbf{F})$$
+              <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200/70 dark:border-amber-800/60 text-xs font-mono">
+                <strong>Duality Substitutions ($\mathbf{J} \leftrightarrow \mathbf{M}$):</strong> $\mathbf{E}_A \leftrightarrow \mathbf{H}_F$, $\mathbf{H}_A \leftrightarrow -\mathbf{E}_F$, $\mathbf{J} \leftrightarrow \mathbf{M}$, $\mathbf{A} \leftrightarrow \mathbf{F}$, $\mu \leftrightarrow \varepsilon$, $k \leftrightarrow k$, $\eta \leftrightarrow 1/\eta$.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- MODULE 9: CHAPTER 3B (FAR-FIELD RADIATION INTEGRALS N & L)          -->
+      <!-- =================================================================== -->
+      <article id="mod-9" class="study-module scroll-mt-24 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 dark:border-amber-900/60 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 dark:text-amber-300">Chapter 3 • Sections 3.6–3.7</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">9. Far-Field Approximations, Radiation Integrals ($N_\theta, N_\phi, L_\theta, L_\phi$) &amp; 4-Step Recipe</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-850 border border-amber-200 dark:border-amber-800 cursor-pointer hover:border-amber-500 transition">
+            <input type="checkbox" data-module="mod-9" class="module-check w-4 h-4 rounded accent-amber-500" />
+            <span>Mark Mastered</span>
+          </label>
+        </div>
+
+        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="eli5-block rounded-2xl p-5 bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/30 dark:to-yellow-950/20 border border-amber-200/80 dark:border-amber-800/50 space-y-3">
+            <div class="text-amber-800 dark:text-yellow-300 font-bold text-sm">💡 ELI5 Intuition</div>
+            <p class="text-sm leading-relaxed">
+              <strong>The Two Far-Field Approximations for $R$:</strong>
+              <br>• <strong>In the Amplitude ($1/R$):</strong> You are miles away ($r \gg r'$), so tiny source offsets $r'$ barely change the loudness: $R \approx r$.
+              <br>• <strong>In the Phase ($e^{-jkR}$):</strong> Even a half-wavelength offset $r'\cos\psi = \lambda/2$ flips the phase by $180^\circ$ (destructive interference!), so we MUST keep the first-order path difference: $R \approx r - r'\cos\psi$.
+            </p>
+            <p class="text-sm leading-relaxed">
+              <strong>The 4-Step Exam Recipe for Any Antenna Problem:</strong>
+              <br>1. Convert source current $\mathbf{J}$ (usually along $\hat{a}_z$, $\hat{a}_x$, or $\hat{a}_y$) into spherical components $J_\theta, J_\phi$.
+              <br>2. Integrate to find $N_\theta, N_\phi$ (and $L_\theta, L_\phi$ if magnetic currents $\mathbf{M}$ exist).
+              <br>3. Multiply by $-\frac{j\omega\mu e^{-jkr}}{4\pi r}$ (and $-\frac{jk e^{-jkr}}{4\pi r}$ for $\mathbf{L}$) to get $E_\theta, E_\phi$.
+              <br>4. Drop the radial $A_r$ term ($E_r \simeq 0$ in far field!) and use $H_\phi \simeq E_\theta/\eta$, $H_\theta \simeq -E_\phi/\eta$!
+            </p>
+          </div>
+
+          <div class="math-block rounded-2xl p-5 bg-white dark:bg-obsidian-850 border border-amber-200/70 dark:border-amber-900/60 space-y-3">
+            <div class="text-orange-600 dark:text-orange-400 font-bold text-sm">📐 Far-Field Integrals &amp; Cartesian-to-Spherical Conversion</div>
+            <div class="text-sm space-y-2">
+              <div class="warn-eq">
+                <strong>Far-Field Path-Length Approximation:</strong>
+                $$R \simeq \begin{cases} r - r'\cos\psi, & \text{for phase variations } (e^{-jkR}) \\ r, & \text{for amplitude variations } (1/R) \end{cases}$$
+                $$r'\cos\psi = \mathbf{r}' \cdot \hat{a}_r = x'\sin\theta\cos\phi + y'\sin\theta\sin\phi + z'\cos\theta$$
+              </div>
+              <div class="warn-eq">
+                <strong>Radiation Integrals ($N_\theta, N_\phi, L_\theta, L_\phi$) &amp; Far-Zone Fields:</strong>
+                $$N_\theta = \iiint_V J_\theta e^{+jkr'\cos\psi}\,dv', \qquad N_\phi = \iiint_V J_\phi e^{+jkr'\cos\psi}\,dv'$$
+                $$L_\theta = \iiint_V M_\theta e^{+jkr'\cos\psi}\,dv', \qquad L_\phi = \iiint_V M_\phi e^{+jkr'\cos\psi}\,dv'$$
+                $$E_\theta \simeq -\frac{j k e^{-jkr}}{4\pi r}\left(L_\phi + \eta N_\theta\right), \qquad E_\phi \simeq +\frac{j k e^{-jkr}}{4\pi r}\left(L_\theta - \eta N_\phi\right)$$
+                $$H_\theta \simeq -\frac{E_\phi}{\eta}, \qquad H_\phi \simeq +\frac{E_\theta}{\eta}, \qquad E_r \simeq 0, \qquad H_r \simeq 0$$
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200/70 dark:border-amber-800/60 text-xs font-mono space-y-1">
+                <div class="font-sans font-bold text-amber-800 dark:text-yellow-300">Essential Unit Vector Conversions (Rectangular $\to$ Spherical):</div>
+                <div>• $\hat{a}_x = \hat{a}_r\sin\theta\cos\phi + \hat{a}_\theta\cos\theta\cos\phi - \hat{a}_\phi\sin\phi$</div>
+                <div>• $\hat{a}_y = \hat{a}_r\sin\theta\sin\phi + \hat{a}_\theta\cos\theta\sin\phi + \hat{a}_\phi\cos\phi$</div>
+                <div>• $\hat{a}_z = \hat{a}_r\cos\theta - \hat{a}_\theta\sin\theta$  <span class="text-rose-500 font-bold">(Notice the minus sign on $\hat{a}_\theta$!)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Example: Infinitesimal z-Directed Dipole -->
+        <div class="rounded-2xl p-5 bg-gradient-to-r from-emerald-50/80 to-teal-50/70 dark:from-emerald-950/25 dark:to-teal-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-2">
+          <div class="font-bold text-sm text-emerald-700 dark:text-emerald-300">✅ Classic Ch. 3 Derivation: Infinitesimal $z$-Directed Dipole ($l \ll \lambda$)</div>
+          <div class="text-xs font-mono space-y-1 leading-relaxed">
+            <div><strong>Given:</strong> Filamentary current $\mathbf{I}(z') = \hat{a}_z I_0$ of length $l \ll \lambda$ along $z' \in [-l/2, l/2]$ ($\mathbf{M} = 0 \implies L_\theta = L_\phi = 0$).</div>
+            <div>1. Convert $\hat{a}_z$ to spherical: $J_z \hat{a}_z = I_0(\hat{a}_r\cos\theta - \hat{a}_\theta\sin\theta) \implies J_\theta = -I_0\sin\theta$, $J_\phi = 0$.</div>
+            <div>2. Since $l \ll \lambda$, $e^{+jkz'\cos\theta} \approx 1 \implies N_\theta = \int_{-l/2}^{l/2} (-I_0\sin\theta)\,dz' = -I_0 l \sin\theta$, $N_\phi = 0$.</div>
+            <div>3. Substitute into far-field formula ($k\eta = \omega\mu$): $E_\theta \simeq -\frac{jk\eta e^{-jkr}}{4\pi r}(-I_0 l \sin\theta) = \mathbf{j\eta \frac{k I_0 l e^{-jkr}}{4\pi r}\sin\theta}$, $E_\phi = 0$, $H_\phi = E_\theta/\eta$.</div>
+            <div>4. Power &amp; Directivity: $U(\theta) = \frac{\eta}{2}\left(\frac{k I_0 l}{4\pi}\right)^2 \sin^2\theta \implies P_{\text{rad}} = \eta\frac{\pi}{3}\left(\frac{I_0 l}{\lambda}\right)^2 \implies R_r = \mathbf{80\pi^2\left(\frac{l}{\lambda}\right)^2}$, $\Omega_A = \frac{8\pi}{3}\text{ sr}$, $\mathbf{D_0 = \frac{4\pi}{8\pi/3} = 1.5\text{ (1.76 dBi)}}$.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- RAPID EXAM CHEAT SHEET & TRAP ALERTS                                -->
+      <!-- =================================================================== -->
+      <section id="cheat-sheet" class="scroll-mt-24 rounded-3xl p-6 bg-gradient-to-br from-amber-500/15 via-yellow-500/10 to-orange-500/15 dark:from-amber-950/45 dark:via-obsidian-850 dark:to-orange-950/30 border border-amber-400/50 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg sm:text-xl font-extrabold grad-accent-text">⚡ 30/30 Antenna Midterm Sanity Checklist &amp; Classic Traps</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-900 dark:text-yellow-200">Check Before Submitting</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
+            <strong class="text-amber-700 dark:text-yellow-400">1. Radians vs. Degrees in $\Omega_A$ &amp; Kraus:</strong> $\Omega_A$ in $D_0 = 4\pi / \Omega_A$ MUST be in <strong>steradians</strong>! If HPBWs are in degrees, either divide $41{,}253$ by $\Theta_{1d}\Theta_{2d}$ or convert degrees to radians first ($\times \pi/180$).
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
+            <strong class="text-orange-600 dark:text-orange-400">2. Peak Phasors &amp; Factor of $\frac{1}{2}$:</strong> All Balanis field phasors ($E_0, I_0$) are <strong>peak</strong> values, NOT RMS. Always include $\frac{1}{2}$ in $W_{\text{rad}} = \frac{|E|^2}{2\eta_0}$ and $P_{\text{rad}} = \frac{1}{2}|I_0|^2 R_r$.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
+            <strong class="text-yellow-700 dark:text-amber-300">3. Minus Sign in $\hat{a}_z \to \hat{a}_\theta$:</strong> $\hat{a}_z = \hat{a}_r\cos\theta \mathbf{-} \hat{a}_\theta\sin\theta$. Forgetting that minus sign flips the sign of $N_\theta$ and $E_\theta$!
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-obsidian-925/90 border border-amber-200/70 dark:border-amber-800/60">
+            <strong class="text-rose-600 dark:text-rose-400">4. Gain $G_0$ vs. Realized Gain $G_{\text{re}}$:</strong> $G_0 = e_{cd}D_0$ does NOT include impedance mismatch $(1 - |\Gamma|^2)$. Only multiply by $(1 - |\Gamma|^2)$ when computing <strong>realized gain</strong> $G_{\text{re}}$ or received power $P_r$ in Friis/Radar!
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pb-8">
+        Complete Antenna &amp; Wave Propagation Midterm Guide • Chapters 1–3 • Built for 30/30
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('antenna_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('antenna_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. View Mode Switcher (Side-by-Side / ELI5 / Math)
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          document.body.classList.remove('mode-eli5', 'mode-math');
+          if (mode === 'eli5') document.body.classList.add('mode-eli5');
+          if (mode === 'math') document.body.classList.add('mode-math');
+
+          modeBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-amber-500', 'to-yellow-500', 'text-slate-950', 'font-bold', 'shadow-sm');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-amber-500', 'to-yellow-500', 'text-slate-950', 'font-bold', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        });
+      });
+
+      // 3. Mobile Sidebar Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
+      });
+      backdrop.addEventListener('click', closeSidebar);
+      document.querySelectorAll('#tocList a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeSidebar();
+        });
+      });
+
+      // 4. Mastery Checkboxes & Progress Sync
+      const allChecks = document.querySelectorAll('.module-check');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const resetProgress = document.getElementById('resetProgress');
+      const totalModules = 9;
+
+      let mastered = JSON.parse(localStorage.getItem('antenna_mastered') || '{}');
+
+      function syncCheckboxes() {
+        allChecks.forEach(cb => {
+          cb.checked = !!mastered[cb.dataset.module];
+        });
+        const count = Object.values(mastered).filter(Boolean).length;
+        const pct = Math.round((count / totalModules) * 100);
+        progressText.textContent = `${count} / ${totalModules} Modules (${pct}%)`;
+        progressBar.style.width = `${pct}%`;
+      }
+
+      // Cutesy Dopamine Confetti & Mini Fireworks Engine
+      const canvas = document.getElementById('celebrationCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const palette = ['#facc15', '#fbbf24', '#fb923c', '#f472b6', '#34d399', '#38bdf8', '#fde047'];
+      const cheers = [
+        '☀️ Module Mastered! +100 RF Brainpower!',
+        '✨ Slayed those radiation integrals! Keep going!',
+        '💛 Certified Far-Field & Friis Wizard!',
+        '🎆 Boom! Another chapter locked in for 30/30!',
+        '🌟 So proud of you! That’s midterm-ready!',
+        '👑 Pure Antenna Engineering weapon energy!'
+      ];
+
+      function showCutesyToast(text) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'dopamine-toast px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-xl border border-white/40 whitespace-nowrap';
+        toast.textContent = text;
+        container.innerHTML = '';
+        container.appendChild(toast);
+      }
+
+      function drawHeart(c, x, y, size) {
+        c.beginPath();
+        const topCurveHeight = size * 0.3;
+        c.moveTo(x, y + topCurveHeight);
+        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.3, x, y + size);
+        c.bezierCurveTo(x, y + (size + topCurveHeight) / 1.3, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        c.closePath();
+        c.fill();
+      }
+
+      function drawStar(c, cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        let step = Math.PI / spikes;
+        c.beginPath();
+        c.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        c.closePath();
+        c.fill();
+      }
+
+      function spawnBurst(x, y, count = 42, isFirework = false) {
+        const shapes = ['heart', 'star', 'ribbon', 'dot'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = isFirework ? (3 + Math.random() * 5.5) : (2.5 + Math.random() * 6.5);
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isFirework ? 1.5 : 3.2),
+            gravity: isFirework ? 0.11 : 0.16,
+            drag: 0.965,
+            size: 5 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.01
+          });
+        }
+        if (!animId) animateParticles();
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha > 0) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+
+            if (p.shape === 'heart') {
+              drawHeart(ctx, 0, -p.size / 2, p.size * 1.25);
+            } else if (p.shape === 'star') {
+              drawStar(ctx, 0, 0, 5, p.size * 0.85, p.size * 0.38);
+            } else if (p.shape === 'ribbon') {
+              ctx.fillRect(-p.size * 0.7, -p.size * 0.3, p.size * 1.4, p.size * 0.6);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        });
+
+        particles = particles.filter(p => p.alpha > 0);
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(animateParticles);
+        } else {
+          animId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function triggerDopamineCelebration(checkboxEl, totalMastered) {
+        const rect = checkboxEl.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        spawnBurst(originX, originY, 44, false);
+
+        setTimeout(() => {
+          const fwX = Math.min(window.innerWidth - 80, Math.max(80, originX + (Math.random() - 0.5) * 220));
+          const fwY = Math.max(90, originY - 110);
+          spawnBurst(fwX, fwY, 34, true);
+        }, 180);
+
+        const pill = checkboxEl.closest('label') || checkboxEl.closest('.toc-item');
+        if (pill) {
+          pill.classList.remove('pill-celebrate');
+          void pill.offsetWidth;
+          pill.classList.add('pill-celebrate');
+        }
+
+        if (totalMastered === totalModules) {
+          showCutesyToast('👑 9/9 ALL MODULES MASTERED! 30/30 ON THIS ANTENNA MIDTERM! 🎆💛');
+          setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 55, true), 250);
+          setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 55, true), 450);
+          setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70, true), 650);
+        } else {
+          const msg = cheers[Math.floor(Math.random() * cheers.length)];
+          showCutesyToast(msg);
+        }
+      }
+
+      allChecks.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const isChecked = e.target.checked;
+          mastered[e.target.dataset.module] = isChecked;
+          localStorage.setItem('antenna_mastered', JSON.stringify(mastered));
+          syncCheckboxes();
+          if (isChecked) {
+            const count = Object.values(mastered).filter(Boolean).length;
+            triggerDopamineCelebration(e.target, count);
+          }
+        });
+      });
+
+      resetProgress.addEventListener('click', () => {
+        mastered = {};
+        localStorage.removeItem('antenna_mastered');
+        syncCheckboxes();
+      });
+      syncCheckboxes();
+
+      // 5. Instant Search Filter
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('clearSearch');
+      const modules = document.querySelectorAll('.study-module');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle('hidden', q.length === 0);
+        let visibleCount = 0;
+
+        modules.forEach(mod => {
+          const match = mod.textContent.toLowerCase().includes(q);
+          mod.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      });
+
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+
+      // 6. Calculator 1: Directivity (Kraus / Tai-Pereira) & Gain Calculator
+      function updateDirCalc() {
+        const th1 = parseFloat(document.getElementById('ant_th1').value) || 1;
+        const th2 = parseFloat(document.getElementById('ant_th2').value) || 1;
+        const ecd = Math.min(1, Math.max(0, parseFloat(document.getElementById('ant_ecd').value) || 0));
+        const gam = Math.min(0.999, Math.max(0, parseFloat(document.getElementById('ant_gam').value) || 0));
+
+        const dKraus = 41253 / (th1 * th2);
+        const dKrausDb = 10 * Math.log10(dKraus);
+        const dTP = 72815 / (th1 * th1 + th2 * th2);
+        const g0 = ecd * dKraus;
+        const g0Db = 10 * Math.log10(Math.max(1e-9, g0));
+        const er = 1 - gam * gam;
+        const gRe = er * g0;
+        const gReDb = 10 * Math.log10(Math.max(1e-9, gRe));
+
+        document.getElementById('ant_dir_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800">
+            <div class="text-slate-400">Kraus $D_0$ (41,253 / Θ₁Θ₂)</div>
+            <div class="font-bold text-sm text-amber-700 dark:text-yellow-300">${dKraus.toFixed(2)} (${dKrausDb.toFixed(2)} dBi)</div>
+            <div class="text-[11px] text-slate-500">Tai-Pereira: ${dTP.toFixed(2)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800">
+            <div class="text-slate-400">Antenna Gain $G_0 = e_{cd}D_0$</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${g0.toFixed(2)} (${g0Db.toFixed(2)} dBi)</div>
+            <div class="text-[11px] text-slate-500">$e_{cd}$ = ${(ecd * 100).toFixed(0)}%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-obsidian-925 border border-amber-200 dark:border-amber-800">
+            <div class="text-slate-400">Realized Gain $G_{re} = e_r G_0$</div>
+            <div class="font-bold text-sm text-orange-600 dark:text-orange-300">${gRe.toFixed(2)} (${gReDb.toFixed(2)} dBi)</div>
+            <div class="text-[11px] text-slate-500">$e_r = 1 - |Γ|^2$ = ${er.toFixed(3)}</div>
+          </div>
+        `;
+      }
+      ['ant_th1', 'ant_th2', 'ant_ecd', 'ant_gam'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateDirCalc);
+      });
+      updateDirCalc();
+
+      // 7. Calculator 2: Friis Transmission & Monostatic Radar Calculator
+      function updateLinkCalc() {
+        const fGhz = parseFloat(document.getElementById('link_f').value) || 1;
+        const rKm = parseFloat(document.getElementById('link_r').value) || 1;
+        const gtDb = parseFloat(document.getElementById('link_gt').value) || 0;
+        const grDb = parseFloat(document.getElementById('link_gr').value) || 0;
+        const sigma = parseFloat(document.getElementById('link_sig').value) || 1;
+
+        const lam = 0.3 / fGhz; // meters
+        const R = rKm * 1000; // meters
+        const gt = Math.pow(10, gtDb / 10);
+        const gr = Math.pow(10, grDb / 10);
+
+        const friisRatio = Math.pow(lam / (4 * Math.PI * R), 2) * gt * gr;
+        const friisDb = 10 * Math.log10(Math.max(1e-30, friisRatio));
+
+        const radarRatio = (gt * gr * sigma * lam * lam) / (Math.pow(4 * Math.PI, 3) * Math.pow(R, 4));
+        const radarDb = 10 * Math.log10(Math.max(1e-30, radarRatio));
+
+        document.getElementById('link_out').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-orange-50/60 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800">
+            <div class="text-slate-400">Wavelength $\\lambda = c/f$</div>
+            <div class="font-bold text-sm text-amber-700 dark:text-yellow-300">${(lam * 100).toFixed(2)} cm (${lam.toFixed(4)} m)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-orange-50/60 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800">
+            <div class="text-slate-400">Friis $P_r / P_t$ ($1/R^2$)</div>
+            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">${friisRatio.toExponential(2)} (${friisDb.toFixed(2)} dB)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-orange-50/60 dark:bg-obsidian-925 border border-orange-200 dark:border-amber-800">
+            <div class="text-slate-400">Radar $P_r / P_t$ ($1/R^4$)</div>
+            <div class="font-bold text-sm text-orange-600 dark:text-orange-300">${radarRatio.toExponential(2)} (${radarDb.toFixed(2)} dB)</div>
+          </div>
+        `;
+      }
+      ['link_f', 'link_r', 'link_gt', 'link_gr', 'link_sig'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateLinkCalc);
+      });
+      updateLinkCalc();
+    });
+  </script>
+</body>
+</html>
