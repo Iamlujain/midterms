@@ -1,1728 +1,860 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Economy Midterm Study Guide — BSE0401</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-          },
-          colors: {
-            abyss: {
-              850: '#0f233c',
-              925: '#0a182b',
-              950: '#060f1d',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- KaTeX for crisp, zero-glitch LaTeX rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
-    delimiters: [
-      {left: '$$', right: '$$', display: true},
-      {left: '$', right: '$', display: false}
-    ],
-    throwOnError: false
-  });"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .katex { font-size: 1.04em; }
-    .katex-display { margin: 0.65rem 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.25rem; }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.65); }
-    /* View Mode Toggles */
-    body.mode-eli5 .math-block { display: none !important; }
-    body.mode-eli5 .dual-grid { grid-template-columns: 1fr !important; }
-    body.mode-math .eli5-block { display: none !important; }
-    body.mode-math .dual-grid { grid-template-columns: 1fr !important; }
-    /* Refreshing Light Blue & Sky Cyan Gradient Utilities */
-    .grad-hero {
-      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 38%, #38bdf8 74%, #7dd3fc 100%);
-    }
-    .grad-accent-text {
-      background: linear-gradient(90deg, #0284c7, #0ea5e9, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .dark .grad-accent-text {
-      background: linear-gradient(90deg, #7dd3fc, #38bdf8, #a5f3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .grad-bar {
-      background: linear-gradient(90deg, #38bdf8, #0ea5e9, #22d3ee);
-    }
-    /* High-Priority Exam Warning Equation Highlight */
-    .warn-eq {
-      border-left: 4px solid #0ea5e9;
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.13), rgba(56, 189, 248, 0.05));
-      border-radius: 0.75rem;
-      padding: 0.65rem 0.9rem;
-      margin: 0.5rem 0;
-    }
-    /* Trap Alert Box */
-    .trap-box {
-      border-left: 4px solid #f43f5e;
-      background: linear-gradient(90deg, rgba(244, 63, 94, 0.12), rgba(251, 113, 133, 0.04));
-      border-radius: 0.75rem;
-      padding: 0.65rem 0.9rem;
-      margin: 0.5rem 0;
-    }
-    /* Dopamine Celebration Animations */
-    @keyframes pillPop {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.14) rotate(-2deg); }
-      70% { transform: scale(0.96) rotate(1deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-    .pill-celebrate {
-      animation: pillPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-      border-color: #38bdf8 !important;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
-    }
-    @keyframes floatToast {
-      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
-      15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
-      85% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
-    }
-    .dopamine-toast {
-      animation: floatToast 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    /* Light Mode Refreshing Sky Background (only when NOT in dark mode!) */
-    html:not(.dark) body.light-sky {
-      background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Economy — Complete Interactive Study Guide</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #0284c7;
+    --gradient: linear-gradient(135deg, #0d9488 0%, #0284c7 50%, #3b82f6 100%);
+    --formula-bg: #f0fdfa;
+    --formula-border: #14b8a6;
+    --eli5-bg: #eff6ff;
+    --eli5-border: #3b82f6;
+    --trap-bg: #fff1f2;
+    --trap-border: #f43f5e;
+    --example-bg: #f8fafc;
+    --example-border: #64748b;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #38bdf8;
+    --gradient: linear-gradient(135deg, #0f766e 0%, #0369a1 50%, #1d4ed8 100%);
+    --formula-bg: #042f2e;
+    --formula-border: #2dd4bf;
+    --eli5-bg: #172554;
+    --eli5-border: #60a5fa;
+    --trap-bg: #4c0519;
+    --trap-border: #fb7185;
+    --example-bg: #1e293b;
+    --example-border: #94a3b8;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  /* Header & Controls */
+  header {
+    background: var(--gradient);
+    color: #fff;
+    padding: 2.2rem 1.5rem 2.6rem;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  header h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+  header p { opacity: 0.92; font-size: 1.02rem; max-width: 720px; margin: 0 auto 1.2rem; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .btn {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover, .btn.active {
+    background: #fff;
+    color: #0f766e;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    max-width: 960px;
+    margin: -1.2rem auto 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1.3rem;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 10;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+  .progress-track {
+    height: 10px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gradient);
+    transition: width 0.4s ease;
+  }
+  .encouragement {
+    font-size: 0.83rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 0.4rem;
+    min-height: 1.2em;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.2rem 4rem;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+    nav { position: static !important; }
+  }
+
+  /* Sidebar Nav */
+  nav {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  nav h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.7rem; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    transition: background 0.15s;
+  }
+  .nav-item:hover { background: var(--surface-alt); }
+  .nav-badge {
+    font-size: 0.72rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+  }
+  .nav-item.done .nav-badge {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Module Cards */
+  .module {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.6rem;
+    margin-bottom: 1.6rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+  }
+  .module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
+  }
+  .module-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.35rem;
+  }
+  .module h2 { font-size: 1.35rem; font-weight: 800; }
+  .master-btn {
+    border: 1.5px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .master-btn.mastered {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Callout Boxes */
+  .box {
+    border-left: 4px solid;
+    border-radius: 10px;
+    padding: 0.95rem 1.1rem;
+    margin: 0.95rem 0;
+  }
+  .box-title {
+    font-weight: 800;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .eli5 { background: var(--eli5-bg); border-color: var(--eli5-border); }
+  .eli5 .box-title { color: var(--eli5-border); }
+
+  .formula { background: var(--formula-bg); border-color: var(--formula-border); }
+  .formula .box-title { color: var(--primary); }
+
+  .trap { background: var(--trap-bg); border-color: var(--trap-border); }
+  .trap .box-title { color: var(--trap-border); }
+
+  .example { background: var(--example-bg); border-color: var(--example-border); }
+  .example .box-title { color: var(--text); }
+
+  /* View Mode Filtering */
+  body.view-formulas .eli5,
+  body.view-formulas .example,
+  body.view-formulas .prose-detail { display: none; }
+
+  body.view-cram .eli5,
+  body.view-cram .prose-detail { display: none; }
+
+  /* Tables & Lists */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.9rem 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+  }
+  th { background: var(--surface-alt); font-weight: 700; }
+  ul, ol { padding-left: 1.3rem; margin: 0.5rem 0; }
+  li { margin-bottom: 0.35rem; }
+
+  /* Interactive Widgets */
+  .widget {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    margin-top: 1.1rem;
+  }
+  .widget h4 { font-size: 0.95rem; margin-bottom: 0.65rem; color: var(--primary); }
+  .widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+  .widget label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--text-muted); }
+  .widget input, .widget select {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  .calc-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .calc-out {
+    margin-top: 0.7rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary);
+  }
+
+  /* Celebratory Pulse */
+  @keyframes celebrate {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.015); box-shadow: 0 0 0 6px rgba(20, 184, 166, 0.25); }
+    100% { transform: scale(1); }
+  }
+  .celebrate { animation: celebrate 0.55s ease; }
+</style>
 </head>
-<body class="light-sky text-slate-900 dark:bg-abyss-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-200">
-
-  <!-- Full-screen Dopamine Confetti & Fireworks Canvas -->
-  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
-  <div id="toastContainer" class="fixed bottom-6 left-1/2 z-50 pointer-events-none"></div>
-
-  <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-sky-50/90 dark:bg-abyss-925/90 border-b border-sky-200/80 dark:border-sky-900/60">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Left: Mobile Sidebar Toggle + Brand -->
-      <div class="flex items-center gap-3">
-        <button id="sidebarToggle" aria-label="Toggle Table of Contents" class="lg:hidden p-2 rounded-xl bg-sky-100/90 dark:bg-abyss-850 hover:bg-sky-200 dark:hover:bg-sky-900/60 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-gradient-to-r from-sky-500/20 to-cyan-500/20 text-sky-900 dark:text-sky-300 border border-sky-400/50">ENG ECON MIDTERM • BSE0401</span>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Dr. Yusra Alhadidi • Blank &amp; Tarquin</span>
-          </div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Engineering Economy Complete Midterm Study Guide</h1>
-        </div>
-      </div>
-
-      <!-- Center: Search Bar -->
-      <div class="relative flex-1 min-w-[200px] max-w-md order-3 md:order-2 w-full md:w-auto">
-        <svg class="w-4 h-4 text-sky-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="searchInput" type="text" placeholder="Filter TVM, simple vs compound, P/A, gradient G, interpolation, effective rate..." class="w-full pl-10 pr-8 py-2 text-sm rounded-xl bg-white/95 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800/70 focus:outline-none focus:ring-2 focus:ring-sky-500/50 placeholder:text-slate-400" />
-        <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 px-1.5 py-0.5 rounded">✕</button>
-      </div>
-
-      <!-- Right: Study Mode Switcher + Theme Toggle -->
-      <div class="flex items-center gap-2 order-2 md:order-3">
-        <div class="inline-flex rounded-xl p-1 bg-sky-100/90 dark:bg-abyss-850 border border-sky-200/90 dark:border-sky-800/70 text-xs font-semibold" role="group" aria-label="Study View Mode">
-          <button data-mode="both" class="mode-btn px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold shadow-sm transition">Side-by-Side</button>
-          <button data-mode="eli5" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">ELI5 Only</button>
-          <button data-mode="math" class="mode-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Math &amp; Rules</button>
-        </div>
-
-        <button id="themeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-xl bg-sky-100/90 dark:bg-abyss-850 hover:bg-sky-200 dark:hover:bg-sky-900/60 border border-sky-200/90 dark:border-sky-800/70 transition">
-          <svg id="sunIcon" class="w-4 h-4 text-sky-300 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg id="moonIcon" class="w-4 h-4 text-sky-800 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Container -->
-  <div class="max-w-[1440px] mx-auto flex relative">
-
-    <!-- Collapsible / Sticky Sidebar Table of Contents -->
-    <aside id="sidebar" class="fixed lg:sticky top-[61px] left-0 z-30 h-[calc(100vh-61px)] w-80 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-sky-50/95 dark:bg-abyss-925/95 backdrop-blur-md border-r border-sky-200/80 dark:border-sky-900/60 flex flex-col">
-      <!-- Progress Header -->
-      <div class="p-4 border-b border-sky-200/80 dark:border-sky-900/60">
-        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-          <span class="text-slate-600 dark:text-slate-300">Midterm Mastery Tracker</span>
-          <span id="progressText" class="font-mono text-sky-700 dark:text-sky-300">0 / 8 Modules (0%)</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-sky-200/70 dark:bg-abyss-850 overflow-hidden">
-          <div id="progressBar" class="h-full grad-bar rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-          <span>Check off modules as you conquer them</span>
-          <button id="resetProgress" class="hover:underline text-rose-500 dark:text-rose-400">Reset</button>
-        </div>
-      </div>
-
-      <!-- Navigation Links -->
-      <nav id="tocList" class="flex-1 overflow-y-auto p-3 space-y-1.5 text-sm">
-        <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Part I: Foundations &amp; TVM (Ch. 1)</div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-1" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-1" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">1. Decision Making, Ethics &amp; Sensitivity</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">7-Step Study, NSPE Ethics &amp; Ex. 1.1</div>
-          </a>
-        </div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-2" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-2" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">2. TVM, Equivalence &amp; Simple vs. Compound</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Compounding/Discounting, $I=Pni$ vs $P(1+i)^n$</div>
-          </a>
-        </div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-3" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-3" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">3. Cash Flow Diagrams &amp; Timing Rules</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">FC, O&amp;M, SV, NCF &amp; Start-of-Year Shift!</div>
-          </a>
-        </div>
-
-        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Part II: Factors, Shifted Series &amp; Gradients</div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-4" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-4" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">4. Single ($P/F$) &amp; Uniform Series ($P/A, F/A$)</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Standard Anchor Rules &amp; Shifted Series</div>
-          </a>
-        </div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-5" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-5" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">5. Arithmetic Gradients ($G$) &amp; Decreasing Flows</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Base Payment $A_1$, $0G$ at Year 1, $F/G$ Trick</div>
-          </a>
-        </div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-6" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-6" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">6. Solving Unknown $n$ or $i$ &amp; Interpolation</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Calculator Logs vs. Linear Table Interpolation</div>
-          </a>
-        </div>
-
-        <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Part III: Nominal &amp; Effective Interest Rates</div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-7" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-7" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">7. Nominal ($r$) vs. Effective ($i_{\text{eff}}$) Rates</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Compounding Period $m$, Continuous $e^r - 1$</div>
-          </a>
-        </div>
-
-        <div class="toc-item flex items-start gap-2.5 p-2 rounded-xl hover:bg-sky-200/50 dark:hover:bg-abyss-850 transition">
-          <input type="checkbox" data-module="mod-8" class="module-check mt-1 w-4 h-4 rounded accent-sky-500 cursor-pointer" />
-          <a href="#mod-8" class="flex-1 leading-snug">
-            <div class="font-semibold text-slate-800 dark:text-slate-100">8. Multi-Period Rate Conversions (Ex. 4.5 &amp; More)</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Sub-Period Rate Method &amp; Impossible Cases</div>
-          </a>
-        </div>
-
-        <div class="pt-3">
-          <a href="#cheat-sheet" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500/20 via-cyan-500/20 to-blue-500/20 hover:from-sky-500/30 hover:to-blue-500/30 text-sky-900 dark:text-sky-200 border border-sky-400/50 font-semibold text-xs transition">
-            <span>🩵 Typo Alerts &amp; Exam Sanity Checklist</span>
-          </a>
-        </div>
-      </nav>
-    </aside>
-
-    <!-- Backdrop for mobile sidebar -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
-
-    <!-- Main Study Content -->
-    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 space-y-10 max-w-5xl mx-auto">
-
-      <!-- Welcome / Exam Strategy Banner -->
-      <section class="rounded-3xl grad-hero text-white p-6 sm:p-8 border border-sky-200/40 shadow-xl relative overflow-hidden">
-        <div class="relative z-10 flex flex-wrap items-start justify-between gap-6">
-          <div class="space-y-2.5 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 text-sky-100 text-xs font-bold">
-              <span>🩵 Engineering Economy Midterm (BSE0401 • Fall 2026)</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cash Flows, Equivalence, Gradients &amp; Effective Rates</h2>
-            <p class="text-sm text-sky-50/95 leading-relaxed">
-              Built directly from your lecture slides, textbook sections (<strong>Blank &amp; Tarquin</strong>), and handwritten worked examples (with every Arabic margin note translated into crystal-clear English!). Every module pairs <span class="text-sky-200 font-bold">ELI5 Intuition</span> with <span class="text-cyan-100 font-bold">Exact Exam Math</span>, SVG cash-flow diagrams, interactive calculators, and slide typo alerts.
-            </p>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0 w-full sm:w-auto">
-            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
-              <div class="text-sky-200/90">Simple vs. Compound</div>
-              <div class="font-mono font-bold text-white text-sm">$F = P(1+in)$ vs $P(1+i)^n$</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
-              <div class="text-sky-200/90">Uniform &amp; Gradient</div>
-              <div class="font-mono font-bold text-cyan-200 text-sm">$P = A(P/A,i,n) \pm G(P/G,i,n)$</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
-              <div class="text-sky-200/90">Effective Interest Rate</div>
-              <div class="font-mono font-bold text-sky-200 text-sm">$i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^m - 1$</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-black/30 backdrop-blur-sm border border-white/15">
-              <div class="text-sky-200/90">Continuous Compounding</div>
-              <div class="font-mono font-bold text-teal-200 text-sm">$i_{\text{eff}} = e^r - 1$</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- No Search Results Message -->
-      <div id="noResults" class="hidden text-center py-12 rounded-2xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800">
-        <p class="text-lg font-bold">No matching Engineering Economy topics found</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for "gradient", "interpolation", "nominal", "effective", "salvage", "simple", or "4.5".</p>
-      </div>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 1: DECISION MAKING, ETHICS & SENSITIVITY (CH. 1.1–1.3)       -->
-      <!-- =================================================================== -->
-      <article id="mod-1" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Lecture 1–2 • Blank &amp; Tarquin Sections 1.1–1.3</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">1. Engineering Economy Role, 7-Step Study, Ethics &amp; Sensitivity</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-1" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <!-- ELI5 -->
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="flex items-center gap-2 text-sky-800 dark:text-sky-300 font-bold text-sm">
-              <span>💡 ELI5 Intuition</span>
-            </div>
-            <p class="text-sm leading-relaxed">
-              <strong>Choosing Between Two Working Designs:</strong> Suppose two bridges or two server systems both pass every safety and physics test. Which one should the company actually build? <strong>Engineering Economy</strong> is the structured financial GPS that compares costs and revenues happening across different years so you don't waste limited capital.
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Engineering Economy vs. Accounting (Crystal Ball vs. History Book):</strong>
-              <br>• <strong>Accounting:</strong> Past-oriented &amp; reporting-focused (records money already spent).
-              <br>• <strong>Engineering Economy:</strong> Future-oriented &amp; decision-focused (estimates future cash flows to pick the best option today).
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Sensitivity Analysis (Safety Margin for Guessing the Future):</strong> Because future repair costs or revenues are estimates (random/stochastic), engineers test a percentage range (e.g., $\pm 5\%$ or $\pm 20\%$) around the average to make sure a small price jump won't ruin the project!
-            </p>
-          </div>
-
-          <!-- Math & Rules -->
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="flex items-center gap-2 text-cyan-700 dark:text-cyan-300 font-bold text-sm">
-              <span>📐 7-Step Framework, Ethics &amp; Sensitivity Formulas</span>
-            </div>
-            <div class="text-sm space-y-2 leading-relaxed">
-              <p><strong>1. The 7 Steps in an Engineering Economy Study (Figure 1-1):</strong>
-                <br>1. Identify problem &amp; define objective statement.
-                <br>2. Collect available data &amp; define viable solution alternatives.
-                <br>3. Estimate realistic cash flows, expected life, revenues, costs &amp; taxes (<em>hardest step!</em>).
-                <br>4. Identify the <strong>Measure of Worth</strong> criterion (PW, FW, AW, ROR, B/C, Payback, CC, EVA).
-                <br>5. Evaluate each alternative economically + consider <strong>noneconomic factors</strong>, sensitivity &amp; risk.
-                <br>6. Select the best alternative.
-                <br>7. Implement the solution and monitor results (triggers new problem description over time).
-              </p>
-              <div class="warn-eq">
-                <strong>Sensitivity Range Formula (from Example 1.1 Notes):</strong>
-                $$\text{Upper Deviation } \% = \frac{X_{\text{high}} - \text{Avg}}{\text{Avg}} \times 100\%, \qquad \text{Lower Deviation } \% = \frac{\text{Avg} - X_{\text{low}}}{\text{Avg}} \times 100\%$$
-              </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300">
-                <strong>Morals vs. Ethics (Sec. 1.3):</strong> <em>Universal/Common morals</em> (no stealing, lying, harming); <em>Personal morals</em> (individual integrity, e.g., not cheating on an exam); <em>Professional/Engineering ethics</em> (formal NSPE Code of Ethics—e.g., Sec. III.9.a requires crediting the engineer responsible for designs/writings, as seen in the Jamie/Carol/Burris case).
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Worked Example 1.1 -->
-        <div class="rounded-2xl p-5 bg-gradient-to-r from-cyan-50/90 to-sky-100/80 dark:from-cyan-950/30 dark:to-sky-950/25 border border-cyan-200 dark:border-cyan-800/60 space-y-3">
-          <div class="font-bold text-sm text-cyan-800 dark:text-cyan-300">📝 Practice &amp; Worked Example 1.1 (Blank &amp; Tarquin): Warranty Repair Cost Sensitivity</div>
-          <div class="text-xs leading-relaxed text-slate-800 dark:text-slate-100 bg-white/80 dark:bg-abyss-925/80 p-3.5 rounded-xl border border-sky-200/80 dark:border-sky-800/50">
-            <strong>Problem Statement:</strong> A large manufacturing company has recorded average warranty repair costs per incident over the past 5 years (2006–2010) as follows: <strong>2006:</strong> $\$525$, <strong>2007:</strong> $\$430$, <strong>2008:</strong> $\$619$, <strong>2009:</strong> $\$650$, and <strong>2010:</strong> $\$625$.
-            <br><strong>Required:</strong> Determine the average repair cost and recommend a sensitivity percentage range around the mean based on (a) all 5 years of historical data, and (b) the most recent 3 years (2008–2010) where costs have stabilized at a higher level.
-          </div>
-          <details class="group rounded-xl bg-white/95 dark:bg-abyss-925 border border-sky-300/70 dark:border-sky-700/60 p-3">
-            <summary class="cursor-pointer font-bold text-xs text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Step-by-Step Solution</summary>
-            <div class="mt-2.5 pt-2.5 border-t border-sky-200/70 dark:border-sky-800/60 text-xs font-mono space-y-1.5 leading-relaxed">
-              <div><strong>(a) Full 5-year analysis (2006–2010):</strong></div>
-              <div>• Mean: $\text{Avg}_5 = \frac{525 + 430 + 619 + 650 + 625}{5} = \frac{2850}{5} = \mathbf{\$570}$.</div>
-              <div>• Upper deviation ($\$650$): $\frac{650 - 570}{570} \times 100\% = +14.04\% \approx \mathbf{+15\%}$.</div>
-              <div>• Lower deviation ($\$430$): $\frac{570 - 430}{570} \times 100\% = 24.56\% \approx \mathbf{-25\%}$.</div>
-              <div>• <em>Conclusion (a):</em> Use a historical sensitivity range of <strong>$\pm 20\%$ to $\pm 25\%$</strong> around $\$570$.</div>
-              <div class="pt-1"><strong>(b) Recent 3-year trend (2008–2010):</strong></div>
-              <div>• Mean: $\text{Avg}_3 = \frac{619 + 650 + 625}{3} = \mathbf{\$631.33 \approx \$631}$.</div>
-              <div>• Extremes ($\$619$ and $\$650$) lie within $\frac{650 - 631}{631} = +3.0\%$ and $\frac{631 - 619}{631} = -1.9\%$.</div>
-              <div>• <em>Conclusion (b):</em> Use a tighter recent sensitivity range of <strong>$\pm 5\%$</strong> around $\$630$ (i.e., $\$599$ to $\$662$).</div>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 2: TVM, EQUIVALENCE & SIMPLE VS COMPOUND INTEREST            -->
-      <!-- =================================================================== -->
-      <article id="mod-2" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Lecture 1–2 • Sections 1.4, 1.7 &amp; 1.8</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">2. Time Value of Money (TVM), Equivalence &amp; Simple vs. Compound Interest</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-2" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>Why $1,000\text{ JOD}$ Today Beats $1,000\text{ JOD}$ in 5 Years:</strong>
-              <br>1. <strong>Opportunity to Invest:</strong> Money today can be invested and grow immediately.
-              <br>2. <strong>Inflation:</strong> Prices rise over time, shrinking your purchasing power.
-              <br>3. <strong>Risk &amp; Uncertainty:</strong> Future promises might be delayed or canceled.
-              <br>4. <strong>Immediate Consumption Preference:</strong> Having it now gives immediate utility.
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Compounding vs. Discounting (Time Travel Direction):</strong>
-              <br>• <strong>Compounding ($P \to F$):</strong> Pushing money <em>forward</em> in time (multiply by $(1+i)^n$).
-              <br>• <strong>Discounting ($F \to P$):</strong> Pulling future money <em>backward</em> to today (divide by $(1+i)^n$).
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Simple vs. Compound Interest (Flat Ladder vs. Snowball):</strong>
-              <br>• <strong>Simple Interest:</strong> Interest is calculated <em>only on the original principal $P$</em> every year (grows linearly/arithmetically).
-              <br>• <strong>Compound Interest:</strong> Interest earns interest on top of previous interest (grows exponentially/geometrically). <em>Unless an exam problem explicitly says "simple interest," ALWAYS use compound interest!</em>
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📐 Interest Rate, Rate of Return &amp; Compounding Formulas</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Interest Amount &amp; Percentage Rate (1 Period):</strong>
-                $$I = F - P, \qquad i\text{ (or ROR/ROI)} = \frac{\text{Interest accrued per time unit}}{\text{Principal } P} \times 100\%$$
-                <span class="text-xs text-slate-600 dark:text-slate-300">Same formula! Called <strong>Interest Rate</strong> for a borrower (paying) and <strong>Rate of Return (ROR) / ROI</strong> for an investor (earning). If no period is stated (e.g., "8.5%"), assume <strong>1 year</strong>.</span>
-              </div>
-              <div class="warn-eq">
-                <strong>Simple Interest vs. Compound Interest ($n$ Periods):</strong>
-                $$\text{Simple: } I = P \cdot n \cdot i, \qquad F = P(1 + i \cdot n)$$
-                $$\text{Compound: } I_t = \left(P + \sum_{j=1}^{t-1} I_j\right)i, \qquad F = P(1 + i)^n, \qquad I_{\text{total}} = F - P$$
-              </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300">
-                <strong>Economic Equivalence is Conditional!</strong> $\$1,000$ today is equivalent to $\$1,100$ in 1 year <em>only</em> at $i = 10\%$. Change $i$ to $5\%$, and $\$1,000$ becomes $\$1,050$—equivalence breaks whenever $i$ changes! Also, never judge loans by total dollars repaid alone (see Ex. 1.13 below).
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Worked Examples 1.5, 1.8, 1.12–1.15 -->
-        <div class="rounded-2xl p-5 bg-gradient-to-r from-cyan-50/90 to-sky-100/80 dark:from-cyan-950/30 dark:to-sky-950/25 border border-cyan-200 dark:border-cyan-800/60 space-y-4">
-          <div class="font-bold text-sm text-cyan-800 dark:text-cyan-300">📝 Practice &amp; Worked Examples (Blank &amp; Tarquin Ch. 1)</div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <!-- Ex 1.5 & 1.8 -->
-            <div class="p-4 rounded-xl bg-white/95 dark:bg-abyss-925/90 border border-sky-200/70 dark:border-sky-800/50 space-y-2.5">
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Ex. 1.5 &amp; 1.8: Working Backward ($F \to P$) &amp; Target Interest $I$</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem (Ex. 1.5):</strong> You now have $F = \$1,000$ in an account that earned $i = 5\%$ per year over the past $n = 1$ year. How much principal $P$ did you deposit 1 year ago, and how much interest $I$ was earned?
-                <br><strong>Problem (Ex. 1.8):</strong> A grandmother wants to deposit enough money $P$ today at $i = 6\%$ per year so that she earns exactly $I = \$5,000$ in interest after $n = 1$ year. Find $P$.
-              </p>
-              <details class="rounded-lg bg-sky-50/80 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-800 p-2.5">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• <strong>Ex. 1.5:</strong> $F = P(1+i) \implies 1000 = P(1.05) \implies P = \frac{1000}{1.05} = \mathbf{\$952.38}$.</div>
-                  <div>&nbsp;&nbsp;Interest earned: $I = F - P = 1000 - 952.38 = \mathbf{\$47.62}$.</div>
-                  <div>• <strong>Ex. 1.8:</strong> $I = P \cdot i \implies 5000 = P(0.06) \implies P = \frac{5000}{0.06} = \mathbf{\$83,333.33}$.</div>
-                </div>
-              </details>
-            </div>
-
-            <!-- Ex 1.14 & 1.15 -->
-            <div class="p-4 rounded-xl bg-white/95 dark:bg-abyss-925/90 border border-sky-200/70 dark:border-sky-800/50 space-y-2.5">
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Ex. 1.14 &amp; 1.15: Simple vs. Compound Loan Comparison</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> A company borrows $P = \$100,000$ for $n = 3$ years at an interest rate of $i = 10\%$ per year, with the entire principal and accumulated interest repaid in one lump sum at the end of Year 3. Calculate the total payment $F$ under (a) <strong>Simple Interest (Ex. 1.14)</strong> and (b) <strong>Compound Interest (Ex. 1.15)</strong>, and find the difference.
-              </p>
-              <details class="rounded-lg bg-sky-50/80 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-800 p-2.5">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• <strong>(a) Simple (Ex. 1.14):</strong> $I = Pni = 100{,}000(3)(0.10) = \$30{,}000 \implies F = \mathbf{\$130{,}000}$.</div>
-                  <div>• <strong>(b) Compound (Ex. 1.15):</strong> Yr 1: $\$110\text{k} \to$ Yr 2: $\$121\text{k} \to$ Yr 3: $F = 100{,}000(1.10)^3 = \mathbf{\$133{,}100}$.</div>
-                  <div>• <strong>Difference:</strong> $\$133{,}100 - \$130{,}000 = \mathbf{\$3,100}$ extra due to compounding (at $n=10\text{ yrs}$, extra is $\$59,374$!).</div>
-                </div>
-              </details>
-            </div>
-
-            <!-- Ex 1.12 -->
-            <div class="p-4 rounded-xl bg-white/95 dark:bg-abyss-925/90 border border-sky-200/70 dark:border-sky-800/50 space-y-2.5">
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Ex. 1.12: Inventory Carrying Charge Equivalence ($i = 5\%$/yr)</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> A battery manufacturer uses an inventory carrying charge rate of $i = 5\%$ per year. State whether each equivalence claim is <strong>True or False</strong>:
-                <br>(a) $\$98$ now is equivalent to $\$105.60$ one year from now.
-                <br>(b) $\$200$ one year ago is equivalent to $\$205$ now.
-                <br>(c) $\$38$ now is equivalent to $\$39.90$ one year from now.
-                <br>(d) $\$3,000$ now is equivalent to $\$2,887.14$ one year earlier.
-                <br>(e) The carrying charge accumulated in 1 year on an investment of $\$20,000$ worth of batteries is $\$1,000$.
-              </p>
-              <details class="rounded-lg bg-sky-50/80 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-800 p-2.5">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• (a) $98(1.05) = \$102.90 \ne \$105.60 \implies$ <strong>False</strong>.</div>
-                  <div>• (b) $200(1.05) = \$210.00 \ne \$205.00 \implies$ <strong>False</strong>.</div>
-                  <div>• (c) $38(1.05) = \$39.90 \implies$ <strong>True</strong>.</div>
-                  <div>• (d) $2887.14(1.05) = \$3031.50 \ne \$3000 \implies$ <strong>False</strong>.</div>
-                  <div>• (e) $I = 20{,}000(0.05) = \$1,000 \implies$ <strong>True</strong>.</div>
-                </div>
-              </details>
-            </div>
-
-            <!-- Ex 1.13 -->
-            <div class="p-4 rounded-xl bg-white/95 dark:bg-abyss-925/90 border border-sky-200/70 dark:border-sky-800/50 space-y-2.5">
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Ex. 1.13: Howard's $\$10,000$ Loan Selection Trap</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> Howard needs to borrow $P = \$10,000$ and has three offers:
-                <br>• <strong>Bank A:</strong> Pay $\$5,378.05$ at the end of each year for 2 years (total repaid $= \$10,756.10$).
-                <br>• <strong>Bank B:</strong> Pay $\$5,000$ at the end of Year 1 plus $\$5,775$ at the end of Year 2 (total repaid $= \$10,775$).
-                <br>• <strong>Brother-in-law:</strong> Pay one lump sum of $\$10,600$ at the end of Year 1 (total repaid $= \$10,600$, only $\$600$ interest!).
-                <br>Which option should Howard pick economically?
-              </p>
-              <details class="rounded-lg bg-sky-50/80 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-800 p-2.5">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• <strong>Bank A:</strong> $10{,}000 = 5378.05(P/A, i, 2) \implies i = \mathbf{5\%}$/yr.</div>
-                  <div>• <strong>Bank B:</strong> Yr 1 interest $= 10{,}000(0.05) = \$500$; after paying $\$5,000$, balance $= \$5,500$; Yr 2 payoff $= 5500(1.05) = \$5,775 \implies i = \mathbf{5\%}$/yr.</div>
-                  <div>• <strong>Brother-in-law:</strong> $i = \frac{10{,}600 - 10{,}000}{10{,}000} = \mathbf{6\%}$/yr.</div>
-                  <div>• <strong>Verdict:</strong> Choose <strong>Bank A or Bank B ($5\%$)</strong>! Never judge loans by total dollars repaid without accounting for time!</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 3: CASH FLOW DIAGRAMS & TIMING RULES (CH. 1.5–1.6)           -->
-      <!-- =================================================================== -->
-      <article id="mod-3" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Lecture 2 &amp; Notebook pp. 2–8 • Sections 1.5–1.6</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">3. Cash Flow Diagrams, Project Terms (FC, O&amp;M, SV) &amp; Timing Rules</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-3" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>The Calendar Tick-Mark Rule (Biggest Exam Trap!):</strong> Every tick mark $0, 1, 2, \dots, n$ on a cash-flow timeline represents the <strong>END of that year</strong>!
-              <br>• <strong>"Today / Now / First Cost (FC)"</strong> = Tick <strong>$0$</strong>.
-              <br>• <strong>"End of Year $k$"</strong> = Tick <strong>$k$</strong>.
-              <br>• <strong>"Start of Year $k$"</strong> = End of Year $k-1$ = Tick <strong>$k - 1$</strong>! (For example, "Start of Year 2" is Tick $1$; "Start of Year 6" is Tick $5$!)
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Standard Project Anatomy (from your Arabic Lecture Notes):</strong>
-              <br>• <strong>First Cost (FC / Initial Cost):</strong> Single outflow ($\downarrow$) at $t = 0$.
-              <br>• <strong>Operating &amp; Maintenance Cost (O&amp;M / M.C.):</strong> Uniform annual outflow ($\downarrow$) across years $1 \dots n$ unless stated otherwise.
-              <br>• <strong>Salvage Value (SV):</strong> Scrap/resale single inflow ($\uparrow$) at the <strong>end of the project ($t = n$)</strong>!
-              <br>• <strong>Perspective Matters:</strong> Pick <em>one</em> perspective (borrower vs. lender) and stick to it: cash coming into your pocket points <strong>UP ($+$)</strong>; cash leaving your pocket points <strong>DOWN ($-$)</strong>.
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📐 Symbols, Net Cash Flow &amp; End-of-Period Convention</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Net Cash Flow (NCF) &amp; End-of-Period Convention:</strong>
-                $$\text{NCF} = \text{Cash Inflows} - \text{Cash Outflows} = R - D$$
-                <span class="text-xs text-slate-600 dark:text-slate-300">Where $R$ = receipts/revenues/savings ($+$) and $D$ = disbursements/costs/taxes ($-$). If $R &gt; D \implies \text{NCF} &gt; 0$ (profit); if $D &gt; R \implies \text{NCF} &lt; 0$ (loss). All intra-period flows are placed at the <strong>end of that interest period</strong>.</span>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs border-collapse border border-sky-200 dark:border-sky-800">
-                  <thead class="bg-sky-50 dark:bg-abyss-925">
-                    <tr>
-                      <th class="p-2 border border-sky-200 dark:border-sky-800 text-left">Symbol</th>
-                      <th class="p-2 border border-sky-200 dark:border-sky-800 text-left">Meaning &amp; Timeline Position</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-mono font-bold">$P$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">Present Worth / Value at $t = 0$ (always <strong>1 period BEFORE</strong> the first $A$).</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-mono font-bold">$F$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">Future Worth / Value at $t = n$ (always lands on the <strong>SAME tick</strong> as the last $A$).</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-mono font-bold">$A$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">Uniform, consecutive, equal end-of-period series from $t=1$ through $t=n$.</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-mono font-bold">$G$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">Arithmetic gradient change per period ($0G$ at $t=1$, $1G$ at $t=2$, $(n-1)G$ at $t=n$).</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="trap-box text-xs">
-                <strong>3 Golden Rules for Adding/Combining Cash Flows (Notebook p. 5):</strong>
-                <br>1. Must be evaluated at the <strong>exact same point in time</strong> ($t$).
-                <br>2. Must be of the <strong>same type</strong> (e.g., Single + Single, or Annual + Annual over the exact same period).
-                <br>3. Respect arrow direction: <strong>Inflow ($+$)</strong> vs. <strong>Outflow ($-$)</strong>!
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SVG Cash Flow Diagrams from Notebook & Textbook Examples -->
-        <div class="rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800/70 space-y-4">
-          <div class="font-bold text-sm text-sky-800 dark:text-sky-300">📊 Visual Cash-Flow Diagrams (Translated from Your Notebook &amp; Textbook Ex. 1.9–1.11)</div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Diagram A: Notebook p. 2 & p. 3 -->
-            <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-abyss-925 border border-sky-200/80 dark:border-sky-800/60">
-              <div class="text-xs font-bold mb-1">Notebook Ex (p. 2): Income $\$100$ at End of Yr 3; Outflow $\$300$ at Start of Yr 6 ($n=8$)</div>
-              <svg viewBox="0 0 380 125" class="w-full h-auto text-slate-800 dark:text-slate-100">
-                <line x1="20" y1="65" x2="360" y2="65" stroke="currentColor" stroke-width="2" />
-                <!-- Ticks 0..8 -->
-                <g font-size="10" font-family="monospace" fill="currentColor" text-anchor="middle">
-                  <line x1="30" y1="60" x2="30" y2="70" stroke="currentColor"/><text x="30" y="81">0</text>
-                  <line x1="70" y1="60" x2="70" y2="70" stroke="currentColor"/><text x="70" y="81">1</text>
-                  <line x1="110" y1="60" x2="110" y2="70" stroke="currentColor"/><text x="110" y="81">2</text>
-                  <line x1="150" y1="60" x2="150" y2="70" stroke="currentColor"/><text x="150" y="81">3</text>
-                  <line x1="190" y1="60" x2="190" y2="70" stroke="currentColor"/><text x="190" y="81">4</text>
-                  <line x1="230" y1="60" x2="230" y2="70" stroke="#f43f5e" stroke-width="2"/><text x="230" y="81" fill="#f43f5e" font-weight="bold">5</text>
-                  <line x1="270" y1="60" x2="270" y2="70" stroke="currentColor"/><text x="270" y="81">6</text>
-                  <line x1="310" y1="60" x2="310" y2="70" stroke="currentColor"/><text x="310" y="81">7</text>
-                  <line x1="350" y1="60" x2="350" y2="70" stroke="currentColor"/><text x="350" y="81">8</text>
-                </g>
-                <!-- +100 at t=3 -->
-                <line x1="150" y1="65" x2="150" y2="25" stroke="#10b981" stroke-width="2.5" />
-                <polygon points="150,18 145,28 155,28" fill="#10b981" />
-                <text x="150" y="13" font-size="10" font-family="monospace" fill="#10b981" text-anchor="middle" font-weight="bold">+100 (End Yr 3)</text>
-                <!-- -300 at t=5 (Start of Yr 6!) -->
-                <line x1="230" y1="65" x2="230" y2="105" stroke="#f43f5e" stroke-width="2.5" />
-                <polygon points="230,112 225,102 235,102" fill="#f43f5e" />
-                <text x="230" y="122" font-size="10" font-family="monospace" fill="#f43f5e" text-anchor="middle" font-weight="bold">-300 (Start Yr 6 = t=5!)</text>
-              </svg>
-            </div>
-
-            <!-- Diagram B: Example 1.9 (Immediate Annuity t=0..4) -->
-            <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-abyss-925 border border-sky-200/80 dark:border-sky-800/60">
-              <div class="text-xs font-bold mb-1">Textbook Ex. 1.9: $\$1\text{M}$ Now ($t=0$) + Next 4 Yrs ($t=1..4$), Find $F$ at $t=4$</div>
-              <svg viewBox="0 0 380 125" class="w-full h-auto text-slate-800 dark:text-slate-100">
-                <line x1="25" y1="55" x2="90" y2="55" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3" />
-                <line x1="90" y1="55" x2="340" y2="55" stroke="currentColor" stroke-width="2" />
-                <g font-size="10" font-family="monospace" fill="currentColor" text-anchor="middle">
-                  <text x="45" y="48" fill="#0ea5e9">-1</text>
-                  <text x="95" y="48">0</text>
-                  <text x="150" y="48">1</text>
-                  <text x="205" y="48">2</text>
-                  <text x="260" y="48">3</text>
-                  <text x="315" y="48">4</text>
-                </g>
-                <!-- 5 down arrows at 0,1,2,3,4 -->
-                <g stroke="#f43f5e" stroke-width="2.2" fill="#f43f5e">
-                  <line x1="95" y1="55" x2="95" y2="92"/><polygon points="95,98 91,90 99,90"/>
-                  <line x1="150" y1="55" x2="150" y2="92"/><polygon points="150,98 146,90 154,90"/>
-                  <line x1="205" y1="55" x2="205" y2="92"/><polygon points="205,98 201,90 209,90"/>
-                  <line x1="260" y1="55" x2="260" y2="92"/><polygon points="260,98 256,90 264,90"/>
-                  <line x1="315" y1="55" x2="315" y2="92"/><polygon points="315,98 311,90 319,90"/>
-                </g>
-                <text x="205" y="114" font-size="10" font-family="monospace" fill="#f43f5e" text-anchor="middle" font-weight="bold">5 payments of A = -$1,000,000 (n = 5!)</text>
-                <!-- F=? at t=4 -->
-                <line x1="323" y1="55" x2="323" y2="18" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3,2" />
-                <polygon points="323,11 318,20 328,20" fill="#10b981" />
-                <text x="323" y="9" font-size="10" font-family="monospace" fill="#10b981" text-anchor="middle" font-weight="bold">F = ?</text>
-              </svg>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800/60 space-y-2">
-              <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 1.9 (Blank &amp; Tarquin): Immediate Annuity ($t = 0 \dots 4$)</div>
-              <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
-                <strong>Problem:</strong> A software company invests $\$1,000,000$ <strong>now</strong> ($t = 0$) and $\$1,000,000$ at the end of each of the next 4 years ($t = 1, 2, 3, 4$) into a fund earning $i = 12\%$ per year. Draw the cash-flow diagram and write the factor expression for the future amount $F$ accumulated at $t = 4$.
-              </p>
-              <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono">
-                  • Count the arrows from $t=0$ to $t=4$: $n = 4 - 0 + 1 = \mathbf{5}$ equal payments!
-                  <br>• $P$ sits 1 year before the first arrow ($t = -1$), and $F$ sits directly on the last arrow ($t = 4$):
-                  <br>• $F = 1{,}000{,}000(F/A, 12\%, 5) = 1{,}000{,}000(6.3528) = \mathbf{\$6,352,800}$.
-                </div>
-              </details>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800/60 space-y-2">
-              <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 1.11 (Blank &amp; Tarquin): Past-to-Future Net Cash Flow Table</div>
-              <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
-                <strong>Problem:</strong> An engineer bought a compressor <strong>7 years ago</strong> ($t = -7$) for $\$2,500$. It generated $\$750$/yr in rental income ($t = -6$ through $t = +1$). Maintenance cost $\$100$ at $t = -6$ and increased by $\$25$/yr each year thereafter. Next year ($t = +1$) she plans to sell it for $\$150$ salvage. Tabulate the Net Cash Flow ($	ext{NCF} = R - D$) from $t = -7$ to $t = +1$.
-              </p>
-              <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-0.5">
-                  <div>• $t = -7$: $R = 0,\; D = 2500 \implies \text{NCF}_{-7} = \mathbf{-\$2,500}$</div>
-                  <div>• $t = -6$: $R = 750,\; D = 100 \implies \text{NCF}_{-6} = \mathbf{+\$650}$</div>
-                  <div>• $t = -5 \dots 0$: Maintenance rises by $\$25$/yr ($125, 150, 175, 200, 225, 250$), so $\text{NCF}$ drops by $\$25$/yr: $+625, +600, +575, +550, +525, \mathbf{+500}$ (at $t=0$).</div>
-                  <div>• $t = +1$: $R = 750 + 150 = 900,\; D = 275 \implies \text{NCF}_{+1} = \mathbf{+\$625}$.</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 4: SINGLE & UNIFORM SERIES FACTORS + SHIFTED SERIES          -->
-      <!-- =================================================================== -->
-      <article id="mod-4" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Chapter 2 &amp; Notebook pp. 18–24 • Factor Notation &amp; Shifted Series</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">4. Single-Payment ($P/F, F/P$) &amp; Uniform-Series ($P/A, F/A$) Factors</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-4" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>How to Read Factor Notation $(X/Y, i\%, n)$:</strong> Read the slash as <strong>"Find $X$, Given $Y$"</strong>! Simply multiply the known number $Y$ by the table factor $(X/Y, i\%, n)$ so the $Y$'s cancel out and leave $X$: $X = Y(X/Y, i\%, n)$.
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>The Two Sacred Anchor Rules for Uniform Series $A$ (Never Violate!):</strong>
-              <br>1. <strong>$(P/A, i\%, n)$</strong> bundles $n$ equal arrows into ONE single lump sum located <strong>1 period BEFORE the first arrow</strong>!
-              <br>2. <strong>$(F/A, i\%, n)$</strong> bundles $n$ equal arrows into ONE single lump sum located <strong>ON TOP OF the last arrow</strong>!
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>What if the Series Starts Late (e.g., Years $4 \dots 9$)?</strong> Do it in 2 hops!
-              <br>• <strong>Hop 1:</strong> Count how many arrows exist ($n = 9 - 4 + 1 = 6$ arrows!). Use $P_3 = A(P/A, i\%, 6)$ to land at Year $3$ (1 year before Year 4).
-              <br>• <strong>Hop 2:</strong> Move that single lump sum $P_3$ back to Year $0$ using $P_0 = P_3(P/F, i\%, 3)$!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📐 Exact Factor Formulas &amp; Shifted-Series Algebra</div>
-            <div class="text-sm space-y-2">
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs border-collapse border border-sky-200 dark:border-sky-800">
-                  <thead class="bg-sky-50 dark:bg-abyss-925">
-                    <tr>
-                      <th class="p-2 border border-sky-200 dark:border-sky-800 text-left">Factor Name</th>
-                      <th class="p-2 border border-sky-200 dark:border-sky-800 text-left">Notation</th>
-                      <th class="p-2 border border-sky-200 dark:border-sky-800 text-left">Formula</th>
-                    </tr>
-                  </thead>
-                  <tbody class="font-mono">
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-sans">Single Compound</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(F/P, i, n)$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(1+i)^n$</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-sans">Single Present Worth</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(P/F, i, n)$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(1+i)^{-n}$</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-sans">Series Present Worth</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(P/A, i, n)$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$\frac{(1+i)^n - 1}{i(1+i)^n}$</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-sans">Capital Recovery</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(A/P, i, n)$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$\frac{i(1+i)^n}{(1+i)^n - 1}$</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-sans">Series Compound</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(F/A, i, n)$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$\frac{(1+i)^n - 1}{i}$</td>
-                    </tr>
-                    <tr>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800 font-sans">Sinking Fund</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$(A/F, i, n)$</td>
-                      <td class="p-2 border border-sky-200 dark:border-sky-800">$\frac{i}{(1+i)^n - 1}$</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="warn-eq">
-                <strong>Shifted Series Count Formula:</strong>
-                $$n = t_{\text{last}} - t_{\text{first}} + 1$$
-                $$\text{To } t=0: \; P_0 = A(P/A, i, n)(P/F, i, t_{\text{first}} - 1), \qquad \text{To } t=T: \; F_T = A(F/A, i, n)(F/P, i, T - t_{\text{last}})$$
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Worked Examples from Notebook pp. 18–24 -->
-        <div class="rounded-2xl p-5 bg-gradient-to-r from-cyan-50/90 to-sky-100/80 dark:from-cyan-950/30 dark:to-sky-950/25 border border-cyan-200 dark:border-cyan-800/60 space-y-4">
-          <div class="font-bold text-sm text-cyan-800 dark:text-cyan-300">📝 Practice &amp; Worked Examples (Notebook pp. 18–24 — Single &amp; Shifted Series)</div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-white/95 dark:bg-abyss-925/90 border border-sky-200/70 dark:border-sky-800/50 space-y-2.5">
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Ex. (Notebook p. 18): Moving Mixed Single Cash Flows to $t = 4$</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> A 7-year project has a First Cost of $\$62,000$ at $t = 0$, an extra repair cost of $\$6,000$ at the end of Year 2, a one-time revenue of $\$7,000$ at the end of Year 3, and a Salvage Value of $\$40,000$ at the end of Year 7. At $i = 8\%$ per year, find the single equivalent cash flow at the <strong>end of Year 4 ($t = 4$)</strong>.
-              </p>
-              <details class="rounded-lg bg-sky-50/80 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-800 p-2.5">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• Move $t=0, 2, 3$ <em>forward</em> to $t=4$ using $(F/P)$, and pull $t=7$ <em>backward</em> to $t=4$ using $(P/F)$:</div>
-                  <div>• $\text{Eq}(4) = -62{,}000(F/P,8\%,4) - 6{,}000(F/P,8\%,2) + 7{,}000(F/P,8\%,1) + 40{,}000(P/F,8\%,3)$</div>
-                  <div>• $= -62{,}000(1.3605) - 6{,}000(1.1664) + 7{,}000(1.0800) + 40{,}000(0.7938)$</div>
-                  <div>• $= -84{,}351 - 6{,}998.4 + 7{,}560 + 31{,}752 = \mathbf{-\$52,037.40}$ (net outflow).</div>
-                </div>
-              </details>
-            </div>
-
-            <div class="p-4 rounded-xl bg-white/95 dark:bg-abyss-925/90 border border-sky-200/70 dark:border-sky-800/50 space-y-2.5">
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Ex. (Notebook pp. 20–22): Shifted Uniform Series ($t = 4 \dots 9$)</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> A uniform series of inflows $A = \$1,000$/yr occurs at the end of Years $4, 5, 6, 7, 8,$ and $9$ at $i = 8\%$ per year. Find: (a) its single equivalent at $t = 3$, (b) its Present Worth at $t = 0$, (c) its Future Worth at $t = 9$, and (d) an equivalent uniform annual series over all 9 years ($t = 1 \dots 9$).
-              </p>
-              <details class="rounded-lg bg-sky-50/80 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-800 p-2.5">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-2 pt-2 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• Count arrows: $n = 9 - 4 + 1 = \mathbf{6}$ payments!</div>
-                  <div>• <strong>(a) At $t = 3$:</strong> $P_3 = 1000(P/A, 8\%, 6) = 1000(4.623) = \mathbf{\$4,623.00}$.</div>
-                  <div>• <strong>(b) At $t = 0$:</strong> $P_0 = 4623(P/F, 8\%, 3) = 4623(0.7938) = \mathbf{\$3,669.74}$.</div>
-                  <div>• <strong>(c) At $t = 9$:</strong> $F_9 = 1000(F/A, 8\%, 6) = 1000(7.336) = \mathbf{\$7,336.00}$.</div>
-                  <div>• <strong>(d) Over $t = 1 \dots 9$ ($n=9$):</strong> $A_{1..9} = 7336(A/F, 8\%, 9) = 7336(0.0801) = \mathbf{\$587.61/yr}$ (or $3669.74(A/P, 8\%, 9) = \$587.53/yr$).</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 5: ARITHMETIC GRADIENTS (G) & DECREASING SERIES              -->
-      <!-- =================================================================== -->
-      <article id="mod-5" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Chapter 2 &amp; Notebook pp. 25–32 • Arithmetic Gradient Series</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">5. Arithmetic Gradients ($G$), Base Payment $A_1$, Decreasing Series &amp; $F/G$</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-5" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>Split Every Staircase into a Rectangle ($A_1$) + a Triangle ($G$):</strong> When a cost or income increases (or decreases) by a constant dollar amount $G$ every year, slice it horizontally at the <strong>first arrow's height ($A_1$, called the Base Payment)</strong>:
-              <br>• <strong>Increasing Series ($A_1,\; A_1+G,\; A_1+2G,\dots$):</strong> Rectangle $A_1$ <strong>PLUS</strong> Triangle $G$!
-              <br>• <strong>Decreasing Series ($A_1,\; A_1-G,\; A_1-2G,\dots$):</strong> Rectangle $A_1$ <strong>MINUS</strong> Triangle $G$!
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>The "Zero-at-Year-1" Anchor Rule (Why $n$ Includes the First Arrow!):</strong> In a standard gradient, Year 1 has $0G$, Year 2 has $1G$, Year 3 has $2G$, $\dots$, Year $n$ has $(n-1)G$. So the gradient's present worth $P_G = G(P/G, i\%, n)$ lands <strong>2 periods before the $1G$ arrow</strong>—which is <strong>1 period before the $0G$ (Base Payment) arrow</strong>! That means $P_A$ and $P_G$ land on the <em>exact same tick</em> with the <em>exact same $n$</em>!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📐 Gradient Formulas &amp; Missing $(F/G)$ Table Trick</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Total Present &amp; Annual Equivalent of a Gradient Series:</strong>
-                $$P_{\text{total}} = P_A \pm P_G = A_1(P/A, i, n) \pm G(P/G, i, n)$$
-                $$A_{\text{total}} = A_1 \pm A_G = A_1 \pm G(A/G, i, n)$$
-                $$\text{Where } (P/G, i, n) = \frac{(1+i)^n - in - 1}{i^2(1+i)^n}, \qquad (A/G, i, n) = \frac{1}{i} - \frac{n}{(1+i)^n - 1}$$
-              </div>
-              <div class="warn-eq">
-                <strong>Missing $(F/G, i, n)$ Column in Factor Tables (Notebook p. 28!):</strong>
-                <span class="text-xs text-slate-600 dark:text-slate-300">Most compound-interest tables do NOT list $(F/G, i, n)$! Compute it in two ways:</span>
-                $$(F/G, i, n) = (F/A, i, n) \cdot (A/G, i, n) = (P/G, i, n) \cdot (F/P, i, n) = \frac{1}{i}\left[(F/A, i, n) - n\right]$$
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SVG Diagram of Gradient Decomposition -->
-        <div class="rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800/70 space-y-3">
-          <div class="font-bold text-sm text-sky-800 dark:text-sky-300">📊 Visual Decomposition: Increasing vs. Decreasing Gradient (Notebook pp. 26 &amp; 30)</div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Increasing Gradient -->
-            <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-abyss-925 border border-sky-200/80 dark:border-sky-800/60">
-              <div class="text-xs font-bold mb-1">Ex. 2.8 (p. 30): $A_1 = 80\text{k}$, $G = +15\text{k}$ ($n = 9, i = 10\%$) $\implies P_0 = P_A + P_G$</div>
-              <svg viewBox="0 0 360 115" class="w-full h-auto text-slate-800 dark:text-slate-100">
-                <line x1="20" y1="90" x2="340" y2="90" stroke="currentColor" stroke-width="2" />
-                <!-- Base rectangle shaded -->
-                <rect x="65" y="65" width="240" height="25" fill="rgba(14,165,233,0.18)" stroke="#0ea5e9" stroke-dasharray="3,2"/>
-                <g stroke="#0284c7" stroke-width="2">
-                  <line x1="65" y1="90" x2="65" y2="65"/>
-                  <line x1="105" y1="90" x2="105" y2="57"/>
-                  <line x1="145" y1="90" x2="145" y2="49"/>
-                  <line x1="185" y1="90" x2="185" y2="41"/>
-                  <line x1="225" y1="90" x2="225" y2="33"/>
-                  <line x1="265" y1="90" x2="265" y2="25"/>
-                  <line x1="305" y1="90" x2="305" y2="17"/>
-                </g>
-                <line x1="65" y1="65" x2="305" y2="17" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <g font-size="9" font-family="monospace" fill="currentColor" text-anchor="middle">
-                  <text x="30" y="102" font-weight="bold" fill="#0ea5e9">0 (P₀)</text>
-                  <text x="65" y="102">1 (0G)</text>
-                  <text x="105" y="102">2 (1G)</text>
-                  <text x="145" y="102">3</text>
-                  <text x="185" y="102">4</text>
-                  <text x="225" y="102">...</text>
-                  <text x="305" y="102">9 (8G)</text>
-                </g>
-                <text x="185" y="14" font-size="10" font-family="monospace" fill="#0284c7" text-anchor="middle" font-weight="bold">P₀ = 80k(P/A,10%,9) + 15k(P/G,10%,9) = $752,035</text>
-              </svg>
-            </div>
-
-            <!-- Decreasing Gradient -->
-            <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-abyss-925 border border-sky-200/80 dark:border-sky-800/60">
-              <div class="text-xs font-bold mb-1">Decreasing Gradient (p. 26): $A_1 = 3000$, $G = -500$ ($n = 8, i = 9\%$) $\implies P_0 = P_A - P_G$</div>
-              <svg viewBox="0 0 360 115" class="w-full h-auto text-slate-800 dark:text-slate-100">
-                <line x1="20" y1="90" x2="340" y2="90" stroke="currentColor" stroke-width="2" />
-                <rect x="65" y="25" width="240" height="65" fill="none" stroke="#94a3b8" stroke-dasharray="3,2"/>
-                <g stroke="#f43f5e" stroke-width="2">
-                  <line x1="65" y1="90" x2="65" y2="25"/>
-                  <line x1="105" y1="90" x2="105" y2="33"/>
-                  <line x1="145" y1="90" x2="145" y2="41"/>
-                  <line x1="185" y1="90" x2="185" y2="49"/>
-                  <line x1="225" y1="90" x2="225" y2="57"/>
-                  <line x1="265" y1="90" x2="265" y2="65"/>
-                  <line x1="305" y1="90" x2="305" y2="73"/>
-                </g>
-                <line x1="65" y1="25" x2="305" y2="73" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <g font-size="9" font-family="monospace" fill="currentColor" text-anchor="middle">
-                  <text x="30" y="102" font-weight="bold" fill="#f43f5e">0 (P₀)</text>
-                  <text x="65" y="102">1 (3000)</text>
-                  <text x="105" y="102">2 (2500)</text>
-                  <text x="145" y="102">3</text>
-                  <text x="225" y="102">...</text>
-                  <text x="305" y="102">8</text>
-                </g>
-                <text x="185" y="14" font-size="10" font-family="monospace" fill="#f43f5e" text-anchor="middle" font-weight="bold">P₀ = 3000(P/A,9%,8) - 500(P/G,9%,8) = $8,161</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2">
-            <!-- Ex 2.8 -->
-            <div class="p-4 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800/50 space-y-2">
-              <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 2.8 (Blank &amp; Tarquin, p. 30): Increasing Gradient ($t = 1 \dots 9$)</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> Maintenance costs for a machine are $\$80,000$ at the end of Year 1 and increase by $\$15,000$ each year through Year 9 (so $\$95,000$ in Yr 2, ..., $\$200,000$ in Yr 9). At $i = 10\%$ per year, calculate the Present Worth $P_0$ at $t = 0$.
-              </p>
-              <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• Base $A_1 = 80{,}000$, Gradient $G = +15{,}000$, $n = 9$ yrs:</div>
-                  <div>• $P_0 = 80{,}000(P/A, 10\%, 9) + 15{,}000(P/G, 10\%, 9)$</div>
-                  <div>• $= 80{,}000(5.7590) + 15{,}000(19.4215) = 460{,}720 + 291{,}322.5 = \mathbf{\$752,042.50}$ (table 4-dec: $\$752,035$).</div>
-                </div>
-              </details>
-            </div>
-
-            <!-- Ex p. 26 -->
-            <div class="p-4 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800/50 space-y-2">
-              <div class="font-bold text-slate-900 dark:text-white">📝 Ex. (Notebook p. 26): Decreasing Gradient ($t = 1 \dots 8$)</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> A cash-flow series starts at $\$3,000$ at the end of Year 1 and decreases by $\$500$ each year through Year 8 ($\$3,000, \$2,500, \dots, -\$500$). At $i = 9\%$ per year, find its Present Worth $P_0$ at $t = 0$.
-              </p>
-              <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• Base $A_1 = 3000$, Decreasing Gradient $G = 500$, $n = 8$ yrs:</div>
-                  <div>• $P_0 = 3000(P/A, 9\%, 8) - 500(P/G, 9\%, 8)$</div>
-                  <div>• $= 3000(5.5348) - 500(16.8877) = 16{,}604.4 - 8{,}443.85 = \mathbf{\$8,160.55}$.</div>
-                </div>
-              </details>
-            </div>
-
-            <!-- Ex 2.10 -->
-            <div class="p-4 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800/50 space-y-2">
-              <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 2.10 (Blank &amp; Tarquin, p. 30): Shifted Decreasing Gradient</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> Cash flows occur at the end of Years 2, 3, 4, and 5 with values $\$100, \$75, \$50,$ and $\$25$, respectively ($\$0$ at Year 1). Find the Present Worth $P_0$ at $t = 0$ if $i = 10\%$ per year.
-              </p>
-              <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• Gradient starts at $t=2$ ($0G$ at $t=2$, $1G$ at $t=3$), so $A_1 = 100, G = 25, n = 4$ yrs:</div>
-                  <div>• Step 1 (lands at $t=1$): $P_1 = 100(P/A,10\%,4) - 25(P/G,10\%,4) = 100(3.170) - 25(4.378) = \mathbf{\$207.55}$.</div>
-                  <div>• Step 2 (shift to $t=0$): $P_0 = 207.55(P/F,10\%,1) = 207.55(0.9091) = \mathbf{\$188.68}$.</div>
-                </div>
-              </details>
-            </div>
-
-            <!-- Ex p. 28 -->
-            <div class="p-4 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800/50 space-y-2">
-              <div class="font-bold text-slate-900 dark:text-white">📝 Ex. (Notebook p. 28): Future Worth $F_5$ of an Increasing Gradient</div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">
-                <strong>Problem:</strong> Annual deposits start at $\$1,500$ at the end of Year 1 and increase by $\$100$ every year for 5 years ($\$1,500, \$1,600, \$1,700, \$1,800, \$1,900$). If $i = 7\%$ per year, find the accumulated Future Worth $F_5$ at the end of Year 5.
-              </p>
-              <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                  <div>• Use $(F/G, 7\%, 5) = (F/A, 7\%, 5)(A/G, 7\%, 5)$:</div>
-                  <div>• $F_5 = 1500(F/A,7\%,5) + 100(F/A,7\%,5)(A/G,7\%,5)$</div>
-                  <div>• $= 1500(5.751) + 100(5.751)(1.865) = 8626.5 + 1072.56 = \mathbf{\$9,699.06}$.</div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 6: SOLVING UNKNOWN n OR i & LINEAR INTERPOLATION             -->
-      <!-- =================================================================== -->
-      <article id="mod-6" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Chapter 2 &amp; Notebook pp. 31, 33–35 • Unknown Parameters</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">6. Solving for Unknown $n$ or $i$ &amp; Linear Table Interpolation</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-6" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>Two Ways to Find a Missing $n$ or $i$:</strong>
-              <br>1. <strong>Direct Calculator Algebra (Fastest for Single Payments $P$ &amp; $F$!):</strong> Use logs for $n$ or the $n$-th root for $i$—exact to 6 decimal places in 10 seconds!
-              <br>2. <strong>Linear Interpolation in Factor Tables (Required when $A$ or $G$ is involved!):</strong> When your calculated factor falls <em>between</em> two rows in the back-of-the-book table, draw a straight line between the lower row $(x_1, y_1)$ and upper row $(x_2, y_2)$ and take the proportional step!
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Decimal Years $\to$ Months Conversion (Notebook p. 33):</strong> If $n = 8.32\text{ years}$, multiply the decimal part by $12$: $0.32 \times 12 = 3.84\text{ months} \approx 4\text{ months}$ (so $8\text{ years and } 4\text{ months}$)!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📐 Direct Equations &amp; Linear Interpolation Ratio</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Direct Closed-Form Solutions (Single Payment $F = P(1+i)^n$):</strong>
-                $$n = \frac{\ln(F/P)}{\ln(1+i)}, \qquad i = \left(\frac{F}{P}\right)^{1/n} - 1$$
-              </div>
-              <div class="warn-eq">
-                <strong>Linear Interpolation Formula (Notebook Proportion Method):</strong>
-                $$\frac{x - x_1}{x_2 - x_1} = \frac{f - f_1}{f_2 - f_1} \implies x = x_1 + \left(\frac{f - f_1}{f_2 - f_1}\right)(x_2 - x_1)$$
-                <span class="text-xs text-slate-600 dark:text-slate-300">Works even when $f$ decreases as $x$ increases (like $(P/F)$), because both numerator and denominator flip sign simultaneously!</span>
-              </div>
-              <div class="space-y-2.5 text-xs">
-                <div class="p-3 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200/70 dark:border-sky-800/50 space-y-1.5">
-                  <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 1 (Notebook p. 31): Unknown $n$ and Unknown $i$</div>
-                  <p class="text-slate-700 dark:text-slate-200">
-                    <strong>Problem:</strong> You deposit $P = \$1,000$ today and want it to grow to $F = \$1,200$. (a) If $i = 1\%$ per year, how many years $n$ will it take (solve by calculator AND by table interpolation given $(F/P,1\%,18)=1.1961$ and $(F/P,1\%,19)=1.2081$)? (b) If instead you want $F = \$1,200$ in $n = 20$ years, what annual interest rate $i$ is required?
-                  </p>
-                  <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                    <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                    <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                      <div>• <strong>(a) Calculator:</strong> $n = \frac{\ln(1200/1000)}{\ln(1.01)} = \frac{\ln(1.2)}{\ln(1.01)} = \mathbf{18.32\text{ yrs}}$.</div>
-                      <div>&nbsp;&nbsp;<strong>Table Interpolation:</strong> $(F/P,1\%,n) = 1.2000 \implies n = 18 + \frac{1.2000 - 1.1961}{1.2081 - 1.1961} = \mathbf{18.33\text{ yrs}}$.</div>
-                      <div>• <strong>(b) Rate $i$:</strong> $i = (1.2)^{1/20} - 1 = \mathbf{0.916\%}$/yr.</div>
-                    </div>
-                  </details>
-                </div>
-
-                <div class="p-3 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200/70 dark:border-sky-800/50 space-y-1.5">
-                  <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 2 &amp; 3 (Notebook pp. 33–34): Interpolation &amp; Years-to-Months</div>
-                  <p class="text-slate-700 dark:text-slate-200">
-                    <strong>Problem (p. 33):</strong> How long (in years and months) does it take $P = \$800$ to grow to $F = \$1,300$ at $i = 6\%$/yr? (Table values: $(F/P,6\%,8) = 1.5938$, $(F/P,6\%,9) = 1.6895$).
-                    <br><strong>Problem (p. 34):</strong> How many years does it take $P = \$10,000$ to reach $F = \$14,000$ at $i = 8\%$/yr? (Table values: $(F/P,8\%,4) = 1.3605$, $(F/P,8\%,5) = 1.4693$).
-                  </p>
-                  <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                    <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                    <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                      <div>• <strong>(p. 33):</strong> $(F/P,6\%,n) = \frac{1300}{800} = 1.6250 \implies n = 8 + \frac{1.6250 - 1.5938}{1.6895 - 1.5938} = \mathbf{8.326\text{ yrs}}$.</div>
-                      <div>&nbsp;&nbsp;Convert decimal to months: $0.326 \times 12 = 3.91\text{ mos} \approx \mathbf{8\text{ years, } 4\text{ months}}$.</div>
-                      <div>• <strong>(p. 34):</strong> $(F/P,8\%,n) = \frac{14000}{10000} = 1.4000 \implies n = 4 + \frac{1.4000 - 1.3605}{1.4693 - 1.3605} = \mathbf{4.36\text{ yrs}}$.</div>
-                    </div>
-                  </details>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Calculator 1: TVM, Gradient & Linear Interpolation Solver -->
-        <div class="rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-400/60 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-bold text-sm text-sky-800 dark:text-sky-300">🧮 Interactive Tool: Compound Factor, Gradient ($P/G, A/G, F/G$) &amp; Unknown $n / i$ Solver</h4>
-            <span class="text-[11px] font-mono text-slate-500">Instant factor &amp; equivalence check</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-            <div>
-              <label class="block font-semibold mb-1">Present $P$ ($)</label>
-              <input id="ee_p" type="number" value="1000" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-sky-50/60 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800 font-mono" />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Annual $A_1$ ($/yr)</label>
-              <input id="ee_a" type="number" value="1500" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-sky-50/60 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800 font-mono" />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Gradient $G$ ($/yr²)</label>
-              <input id="ee_g" type="number" value="100" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-sky-50/60 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800 font-mono" />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Rate $i$ (%/period)</label>
-              <input id="ee_i" type="number" value="7" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-sky-50/60 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800 font-mono" />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Periods $n$</label>
-              <input id="ee_n" type="number" value="5" min="1" step="1" class="w-full px-2.5 py-1.5 rounded-lg bg-sky-50/60 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800 font-mono" />
-            </div>
-          </div>
-          <div id="ee_tvm_out" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono"></div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 7: NOMINAL (r) VS EFFECTIVE (i_eff) INTEREST RATES           -->
-      <!-- =================================================================== -->
-      <article id="mod-7" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Chapter 4 &amp; Notebook pp. 35–42 • Nominal &amp; Effective Rates</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">7. Nominal ($r$) vs. Effective ($i_{\text{eff}}$) Rates &amp; Continuous Compounding</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-7" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition</div>
-            <p class="text-sm leading-relaxed">
-              <strong>"Fake/Sticker Rate" ($r$, Nominal) vs. "True Rate" ($i_{\text{eff}}$, Effective):</strong> In your Arabic lecture notes (p. 35), nominal interest is literally called <em>الربح الوهمي / الكذّابي</em> ("illusion/headline rate") and effective interest is <em>الربح الحقيقي</em> ("real/true rate")!
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Why?</strong> Suppose a bank advertises <strong>"$18\%$ per year, compounded monthly."</strong> They don't wait until December to charge $18\%$. Instead, they chop $18\%$ into 12 monthly slices of $1.5\%$ each! Because every month's $1.5\%$ earns interest on the previous months' interest, by the end of the year you actually pay $(1.015)^{12} - 1 = \mathbf{19.56\%}$!
-            </p>
-            <p class="text-sm leading-relaxed">
-              <strong>Two Golden Rules (Notebook pp. 37–38):</strong>
-              <br>1. <strong>The smaller the compounding period (CP), the HIGHER the effective rate!</strong> (Daily &gt; Monthly &gt; Quarterly &gt; Semiannual &gt; Yearly).
-              <br>2. <strong>Compounding Period (CP) MUST be $\le$ Target Period (PP)!</strong> You CANNOT ask for an "effective monthly rate" when interest only compounds once a quarter—that's impossible because no compounding happens inside a single month!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📐 Nominal, Effective &amp; Continuous Compounding Equations</div>
-            <div class="text-sm space-y-2">
-              <div class="warn-eq">
-                <strong>Core Effective Interest Rate Formulas:</strong>
-                $$i_{\text{CP}} = \frac{r_{\text{given}}}{m_{\text{given}}}, \qquad i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^m - 1 = \left(1 + i_{\text{CP}}\right)^m - 1$$
-                $$r = m \cdot i_{\text{CP}} \quad (\text{Nominal rate simply scales linearly without compounding!})$$
-                <span class="text-xs text-slate-600 dark:text-slate-300">Where $m = \frac{\text{Duration of target time unit}}{\text{Duration of compounding period (CP)}}$ (must be an integer $\ge 1$!).</span>
-              </div>
-              <div class="warn-eq">
-                <strong>Continuous Compounding ($m \to \infty$, Textbook Ex. 4.12):</strong>
-                $$i_{\text{eff}} = e^r - 1 \iff r = \ln(1 + i_{\text{eff}})$$
-                <span class="text-xs text-slate-600 dark:text-slate-300">For any sub-period rate $r_{\text{sub}}$ (e.g. monthly $r_m = 18\%/12 = 1.5\%$), $i_{\text{eff, monthly}} = e^{0.015} - 1 = 1.511\%$ and $i_{\text{eff, annual}} = e^{0.18} - 1 = 19.722\%$.</span>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs border-collapse border border-sky-200 dark:border-sky-800">
-                  <thead class="bg-sky-50 dark:bg-abyss-925">
-                    <tr>
-                      <th class="p-1.5 border border-sky-200 dark:border-sky-800 text-left">Period Name</th>
-                      <th class="p-1.5 border border-sky-200 dark:border-sky-800 text-center">Months</th>
-                      <th class="p-1.5 border border-sky-200 dark:border-sky-800 text-center">$m$ per Year</th>
-                      <th class="p-1.5 border border-sky-200 dark:border-sky-800 text-center">$m$ per Semi-Annual</th>
-                    </tr>
-                  </thead>
-                  <tbody class="font-mono text-center">
-                    <tr><td class="p-1.5 border border-sky-200 dark:border-sky-800 font-sans text-left">Yearly (Annual)</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">12</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">1</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">—</td></tr>
-                    <tr><td class="p-1.5 border border-sky-200 dark:border-sky-800 font-sans text-left">Semi-Annual</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">6</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">2</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">1</td></tr>
-                    <tr><td class="p-1.5 border border-sky-200 dark:border-sky-800 font-sans text-left">Quarterly</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">3</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">4</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">2</td></tr>
-                    <tr><td class="p-1.5 border border-sky-200 dark:border-sky-800 font-sans text-left">Monthly</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">1</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">12</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">6</td></tr>
-                    <tr><td class="p-1.5 border border-sky-200 dark:border-sky-800 font-sans text-left">Weekly / Daily</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">—</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">52 / 365 (or 360)</td><td class="p-1.5 border border-sky-200 dark:border-sky-800">26 / 182.5</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 8: MULTI-PERIOD RATE CONVERSIONS & EXAMPLE 4.5               -->
-      <!-- =================================================================== -->
-      <article id="mod-8" class="study-module scroll-mt-24 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 dark:border-sky-900/60 pb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Notebook pp. 38–50 • Complete Worked Conversion Drills</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">8. Mastering Nominal &amp; Effective Rate Conversions (Sub-Period Anchor Trick)</h3>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 cursor-pointer hover:border-sky-500 transition">
-            <input type="checkbox" data-module="mod-8" class="module-check w-4 h-4 rounded accent-sky-500" />
-            <span>Mark Mastered</span>
-          </label>
-        </div>
-
-        <div class="dual-grid grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div class="eli5-block rounded-2xl p-5 bg-white/95 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-slate-800 dark:text-slate-100 space-y-3">
-            <div class="text-sky-800 dark:text-sky-300 font-bold text-sm">💡 ELI5 Intuition: Your Professor's 2-Step "Atom Rate" Shortcut!</div>
-            <p class="text-sm leading-relaxed">
-              Your professor's handwritten notes (pp. 39–41) highlight the cleanest trick in the entire course: <strong>Always find the single Compounding-Period rate ($i_{\text{CP}}$) FIRST!</strong> Think of $i_{\text{CP}}$ as the fundamental "atom" of interest:
-              <br>• <strong>Step 1 (Find the Atom):</strong> Divide the given nominal rate by how many compounding periods fit inside its stated time unit: $i_{\text{CP}} = \frac{r_{\text{stated}}}{m_{\text{stated}}}$. (At this exact compounding period, <em>Effective = Nominal = $i_{\text{CP}}$</em>!)
-              <br>• <strong>Step 2A (To get ANY Nominal Rate):</strong> Just multiply the atom by how many CPs fit in the new period: $r_{\text{target}} = m_{\text{target}} \times i_{\text{CP}}$.
-              <br>• <strong>Step 2B (To get ANY Effective Rate):</strong> Compound the atom $m_{\text{target}}$ times: $i_{\text{eff, target}} = (1 + i_{\text{CP}})^{m_{\text{target}}} - 1$!
-            </p>
-          </div>
-
-          <div class="math-block rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-sky-200/80 dark:border-sky-900/60 space-y-3">
-            <div class="text-cyan-700 dark:text-cyan-300 font-bold text-sm">📝 Practice &amp; Worked Rate Examples (Notebook pp. 38–50)</div>
-            <div class="text-xs space-y-2.5 leading-relaxed">
-              <!-- Ex A -->
-              <div class="p-3.5 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200/70 dark:border-sky-800/50 space-y-2">
-                <div class="font-bold text-slate-900 dark:text-white">📝 Ex. A (Notebook pp. 38–40): $18\%$ per Year, Compounded Monthly</div>
-                <p class="text-slate-700 dark:text-slate-200">
-                  <strong>Problem:</strong> A credit card charges an interest rate of <strong>$18\%$ per year, compounded monthly</strong>. Find both the <strong>Nominal Rate ($r$)</strong> and the <strong>Effective Rate ($i_{	ext{eff}}$)</strong> for: (a) Monthly, (b) Quarterly, (c) Semi-annual, and (d) Yearly periods.
-                </p>
-                <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                  <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                  <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                    <div>• <strong>(a) Atom (CP = 1 mo):</strong> $i_{\text{monthly}} = \frac{18\%}{12/1} = \mathbf{1.5\%}$ (Nominal = Effective = $1.5\%$).</div>
-                    <div>• <strong>(b) Quarterly (3 mos, $m=3$):</strong> Nom $= 1.5\% \times 3 = \mathbf{4.5\%}$; Eff $= (1.015)^3 - 1 = \mathbf{4.568\%}$.</div>
-                    <div>• <strong>(c) Semi-annual (6 mos, $m=6$):</strong> Nom $= 1.5\% \times 6 = \mathbf{9.0\%}$; Eff $= (1.015)^6 - 1 = \mathbf{9.344\%}$.</div>
-                    <div>• <strong>(d) Yearly (12 mos, $m=12$):</strong> Nom $= 1.5\% \times 12 = \mathbf{18.0\%}$; Eff $= (1.015)^{12} - 1 = \mathbf{19.562\%}$.</div>
-                  </div>
-                </details>
-              </div>
-
-              <!-- Ex B -->
-              <div class="p-3.5 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200/70 dark:border-sky-800/50 space-y-2">
-                <div class="font-bold text-slate-900 dark:text-white">📝 Ex. B (Notebook p. 47): $7.5\%$ per Semi-Annual, Compounded Quarterly</div>
-                <p class="text-slate-700 dark:text-slate-200">
-                  <strong>Problem:</strong> An investment pays <strong>$7.5\%$ per semi-annual period, compounded quarterly</strong>. Determine the effective interest rate per: (a) Quarter, (b) Semi-annual period, (c) Year, and (d) Month.
-                </p>
-                <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                  <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                  <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                    <div>• <strong>(a) Atom (CP = 1 quarter = 3 mos):</strong> $i_Q = \frac{7.5\%}{6/3} = \mathbf{3.75\%}$.</div>
-                    <div>• <strong>(b) Effective Semi-annual ($m=2$):</strong> $(1.0375)^2 - 1 = \mathbf{7.64\%}$.</div>
-                    <div>• <strong>(c) Effective Yearly ($m=4$):</strong> $(1.0375)^4 - 1 = \mathbf{15.865\%}$.</div>
-                    <div>• <strong>(d) Effective Monthly:</strong> <span class="text-rose-500 font-bold">IMPOSSIBLE!</span> (Target period 1 mo &lt; CP 3 mos).</div>
-                  </div>
-                </details>
-              </div>
-
-              <!-- Ex 4.5 -->
-              <div class="p-3.5 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200/70 dark:border-sky-800/50 space-y-2">
-                <div class="font-bold text-slate-900 dark:text-white">📝 Ex. 4.5 (Blank &amp; Tarquin, pp. 48–50): Comparing 3 Financing Bids</div>
-                <p class="text-slate-700 dark:text-slate-200">
-                  <strong>Problem:</strong> A dot-com company plans to place money in a jumbo CD and receives three bank bids:
-                  <br>• <strong>Bid 1:</strong> $9\%$ per year, compounded quarterly.
-                  <br>• <strong>Bid 2:</strong> $3\%$ per quarter, compounded quarterly.
-                  <br>• <strong>Bid 3:</strong> $8.8\%$ per year, compounded monthly.
-                  <br>Compare the <strong>effective semi-annual</strong> and <strong>effective annual</strong> interest rates for all three bids.
-                </p>
-                <details class="rounded-lg bg-white/90 dark:bg-abyss-850 border border-sky-200 dark:border-sky-800 p-2">
-                  <summary class="cursor-pointer font-bold text-sky-700 dark:text-sky-300 select-none">👀 Show / Hide Solution</summary>
-                  <div class="mt-1.5 pt-1.5 border-t border-sky-200/70 dark:border-sky-800 font-mono space-y-1">
-                    <div>• <strong>Bid 1 ($i_Q = 9\%/4 = 2.25\%$):</strong> $i_{\text{eff, semi}} = (1.0225)^2 - 1 = \mathbf{4.55\%}$; $i_{\text{eff, annual}} = (1.0225)^4 - 1 = \mathbf{9.31\%}$.</div>
-                    <div>• <strong>Bid 2 ($i_Q = 3\%$):</strong> $i_{\text{eff, semi}} = (1.03)^2 - 1 = \mathbf{6.09\%}$; $i_{\text{eff, annual}} = (1.03)^4 - 1 = \mathbf{12.55\%}$.</div>
-                    <div>• <strong>Bid 3 ($i_M = 8.8\%/12 = 0.7333\%$):</strong> $i_{\text{eff, semi}} = (1 + 0.088/12)^6 - 1 = \mathbf{4.48\%}$; $i_{\text{eff, annual}} = (1 + 0.088/12)^{12} - 1 = \mathbf{9.16\%}$.</div>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Calculator 2: Nominal & Effective Interest Rate Converter -->
-        <div class="rounded-2xl p-5 bg-white/95 dark:bg-abyss-850 border border-cyan-400/60 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-bold text-sm text-cyan-800 dark:text-cyan-300">🧮 Interactive Tool: Nominal &amp; Effective Interest Rate Converter</h4>
-            <span class="text-[11px] font-mono text-slate-500">Matches your professor's sub-period atom method</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div>
-              <label class="block font-semibold mb-1">Given Nominal Rate $r$ (%)</label>
-              <input id="rate_r" type="number" value="18" step="any" class="w-full px-2.5 py-1.5 rounded-lg bg-cyan-50/50 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800 font-mono" />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Stated Rate Period</label>
-              <select id="rate_stated" class="w-full px-2.5 py-1.5 rounded-lg bg-cyan-50/50 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800 font-mono">
-                <option value="12" selected>Per Year (12 mos)</option>
-                <option value="6">Per Semi-Annual (6 mos)</option>
-                <option value="3">Per Quarter (3 mos)</option>
-                <option value="1">Per Month (1 mo)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Compounding Period (CP)</label>
-              <select id="rate_cp" class="w-full px-2.5 py-1.5 rounded-lg bg-cyan-50/50 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800 font-mono">
-                <option value="12">Yearly (12 mos)</option>
-                <option value="6">Semi-Annual (6 mos)</option>
-                <option value="3">Quarterly (3 mos)</option>
-                <option value="1" selected>Monthly (1 mo)</option>
-                <option value="0">Continuous (e^r - 1)</option>
-              </select>
-            </div>
-          </div>
-          <div id="rate_out" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
-        </div>
-      </article>
-
-      <!-- =================================================================== -->
-      <!-- SLIDE TYPO & TRAP ALERTS + EXAM SANITY CHECKLIST                    -->
-      <!-- =================================================================== -->
-      <section id="cheat-sheet" class="scroll-mt-24 rounded-3xl p-6 bg-gradient-to-br from-sky-500/15 via-cyan-500/10 to-blue-500/15 dark:from-sky-950/50 dark:via-abyss-850 dark:to-cyan-950/35 border border-sky-400/50 space-y-4">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-lg sm:text-xl font-extrabold grad-accent-text">🩵 Slide &amp; Notebook Typo Alerts + Exam Sanity Checklist</h3>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-900 dark:text-sky-200">Don't Memorize a Slide Typo!</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
-          <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-abyss-925/90 border border-rose-300/80 dark:border-rose-800/60">
-            <strong class="text-rose-600 dark:text-rose-400">1. Typo Alert — Ex. 4.5 Bid 3 ($8.8\%$/yr comp. monthly, p. 49):</strong> In the handwritten notes, $0.088/12$ was rounded early to $0.007$ ($0.7\%$) instead of $0.007333\dots$ ($0.7333\%$), AND the semi-annual vs. annual answers ($4.48\%$ and $9.16\%$) were swapped in position (as noted in Arabic: <em>عكس الأجوبة</em>!). Always keep full calculator precision: $(1 + 0.088/12)^6 - 1 = \mathbf{4.48\%}$ (semi-annual) and $(1 + 0.088/12)^{12} - 1 = \mathbf{9.16\%}$ (annual).
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-abyss-925/90 border border-rose-300/80 dark:border-rose-800/60">
-            <strong class="text-rose-600 dark:text-rose-400">2. Typo Alert — Ex. 1.12(a) &amp; (d) OCR/Margin Notes (p. 20):</strong> In Ex. 1.12(a), $98(1.05) = \mathbf{\$102.90}$ (the printed scan blurred "$102.90$" into "$102.00$"). And in Ex. 1.12(d), $\$2887.14$ is <em>1 year earlier</em> ($t = -1$), so moving forward to now ($t = 0$) gives $2887.14(1.05) = \$3031.50 \ne \$3000$ (False!).
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-abyss-925/90 border border-sky-200/80 dark:border-sky-800/60">
-            <strong class="text-sky-700 dark:text-sky-300">3. Trap — "Start of Year $k$" vs. "End of Year $k$":</strong> "Start of Year 6" is Tick <strong>$5$</strong> ($k-1$), NOT Tick $6$! And if payments run from $t=0$ through $t=4$ (Ex. 1.9), count the arrows: there are <strong>$5$</strong> payments ($n = 4 - 0 + 1 = 5$), not $4$!
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-abyss-925/90 border border-sky-200/80 dark:border-sky-800/60">
-            <strong class="text-cyan-700 dark:text-cyan-300">4. Trap — $P_A$ &amp; $P_G$ Location + Missing $(F/G)$ Table:</strong> $(P/A, i, n)$ and $(P/G, i, n)$ BOTH land <strong>1 period BEFORE the first arrow</strong> (where $G$ starts at $0G$). And when asked for $F$ of a gradient, use $(F/G, i, n) = (F/A, i, n)(A/G, i, n)$!
-          </div>
-        </div>
-      </section>
-
-      <footer class="text-center text-xs text-slate-600 dark:text-slate-400 pb-8">
-        Complete Engineering Economy Midterm Guide • BSE0401 (Dr. Yusra Alhadidi) • You've Got This! 🩵
-      </footer>
-    </main>
+<body>
+
+<header>
+  <h1>Engineering Economy — Study Guide</h1>
+  <p>Complete exam prep from Waseem Odeh's handwritten notes: Cash Flow Diagrams, Factor Notation &amp; Shifting, Gradients, Linear Interpolation, Nominal vs. Effective Interest, PW, Capitalized Cost (CC), and AW.</p>
+  <div class="toolbar">
+    <button class="btn active" onclick="setView('full', this)">Full Guide</button>
+    <button class="btn" onclick="setView('cram', this)">Cram Mode (Formulas + Traps + Examples)</button>
+    <button class="btn" onclick="setView('formulas', this)">Formula Sheet Only</button>
+    <button class="btn" onclick="toggleTheme()">Toggle Dark / Light</button>
   </div>
+</header>
 
-  <!-- Interactive Logic -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Theme Toggle
-      const htmlEl = document.documentElement;
-      const themeToggle = document.getElementById('themeToggle');
-      const savedTheme = localStorage.getItem('engecon_theme');
-      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span>Course Mastery Progress</span>
+    <span id="progress-text">0 / 7 Modules Mastered (0%)</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <div class="encouragement" id="encouragement">Ready when you are — mark modules as mastered as you review!</div>
+</div>
 
-      themeToggle.addEventListener('click', () => {
-        htmlEl.classList.toggle('dark');
-        localStorage.setItem('engecon_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-      });
+<div class="container">
+  <nav>
+    <h3>Modules</h3>
+    <a href="#m1" class="nav-item" id="nav-m1"><span>1. Cash Flow &amp; Interest</span><span class="nav-badge">01</span></a>
+    <a href="#m2" class="nav-item" id="nav-m2"><span>2. Factors &amp; Shifting</span><span class="nav-badge">02</span></a>
+    <a href="#m3" class="nav-item" id="nav-m3"><span>3. Arithmetic Gradients</span><span class="nav-badge">03</span></a>
+    <a href="#m4" class="nav-item" id="nav-m4"><span>4. Finding $n$ &amp; Interpolation</span><span class="nav-badge">04</span></a>
+    <a href="#m5" class="nav-item" id="nav-m5"><span>5. Nominal vs. Effective $i$</span><span class="nav-badge">05</span></a>
+    <a href="#m6" class="nav-item" id="nav-m6"><span>6. Present Worth &amp; LCM</span><span class="nav-badge">06</span></a>
+    <a href="#m7" class="nav-item" id="nav-m7"><span>7. Capitalized Cost &amp; AW</span><span class="nav-badge">07</span></a>
+  </nav>
 
-      // 2. View Mode Switcher (Side-by-Side / ELI5 / Math)
-      const modeBtns = document.querySelectorAll('.mode-btn');
-      modeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.mode;
-          document.body.classList.remove('mode-eli5', 'mode-math');
-          if (mode === 'eli5') document.body.classList.add('mode-eli5');
-          if (mode === 'math') document.body.classList.add('mode-math');
+  <main>
 
-          modeBtns.forEach(b => {
-            b.classList.remove('bg-gradient-to-r', 'from-sky-400', 'to-cyan-400', 'text-slate-950', 'font-bold', 'shadow-sm');
-            b.classList.add('text-slate-600', 'dark:text-slate-300');
-          });
-          btn.classList.add('bg-gradient-to-r', 'from-sky-400', 'to-cyan-400', 'text-slate-950', 'font-bold', 'shadow-sm');
-          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
-        });
-      });
+    <!-- MODULE 1 -->
+    <section class="module" id="m1">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 01 • Foundations</span>
+          <h2>Cash Flow Diagrams, Terminology &amp; Interest Types</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m1', this)">Mark Mastered</button>
+      </div>
 
-      // 3. Mobile Sidebar Drawer
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebarBackdrop');
-      const sidebarToggle = document.getElementById('sidebarToggle');
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        Think of a Cash Flow Diagram (CFD) as a timeline of arrows: money entering your pocket points <strong>UP ($\uparrow$, $+$)</strong>, and money leaving your pocket points <strong>DOWN ($\downarrow$, $-$)</strong>. Because a dollar today can earn interest, you cannot simply add arrows at different years together until you move them to the exact same point in time.
+      </div>
 
-      function openSidebar() {
-        sidebar.classList.remove('-translate-x-full');
-        backdrop.classList.remove('hidden');
-      }
-      function closeSidebar() {
-        sidebar.classList.add('-translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-      sidebarToggle.addEventListener('click', () => {
-        sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
-      });
-      backdrop.addEventListener('click', closeSidebar);
-      document.querySelectorAll('#tocList a').forEach(link => {
-        link.addEventListener('click', () => {
-          if (window.innerWidth < 1024) closeSidebar();
-        });
-      });
+      <div class="prose-detail">
+        <table>
+          <thead>
+            <tr><th>Term</th><th>Symbol</th><th>Direction &amp; Timing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>First Cost</strong></td><td>$FC$</td><td>Downward ($\downarrow$) single payment at $t = 0$.</td></tr>
+            <tr><td><strong>Operating / Maintenance Cost</strong></td><td>$OC$ / $MC$</td><td>Downward ($\downarrow$) uniform series ($A$) from $t = 1$ to $t = n$ (unless stated otherwise).</td></tr>
+            <tr><td><strong>Income / Revenue / Savings</strong></td><td>$A$ or $F$</td><td>Upward ($\uparrow$) inflow (reduces net expense or generates profit).</td></tr>
+            <tr><td><strong>Salvage Value</strong></td><td>$SV$</td><td>Upward ($\uparrow$) single inflow at the end of project life ($t = n$).</td></tr>
+            <tr><td><strong>Project Life</strong></td><td>$n$</td><td>Total number of compounding periods (years).</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      // 4. Mastery Checkboxes & Progress Sync
-      const allChecks = document.querySelectorAll('.module-check');
-      const progressText = document.getElementById('progressText');
-      const progressBar = document.getElementById('progressBar');
-      const resetProgress = document.getElementById('resetProgress');
-      const totalModules = 8;
+      <div class="box trap">
+        <div class="box-title">Exam Traps &amp; Timing Rules</div>
+        <ul>
+          <li><strong>Start of Year $k$ = End of Year $k-1$:</strong> An expense at the "start of Year 6" goes at tick <strong>$t = 5$</strong>. "Start of Year 2" goes at <strong>$t = 1$</strong>.</li>
+          <li><strong>Perspective Matters (Borrower vs. Lender):</strong> For a student borrowing $\$20,000$ at $t=0$ and repaying $\$6,000$/yr for 4 years: from the <em>student's</em> view, $t=0$ is $\uparrow$ and $t=1..4$ are $\downarrow$. From the <em>bank's</em> view, all arrows flip.</li>
+          <li><strong>Simple vs. Compound:</strong> Course problems use <strong>Compound Interest</strong> exclusively unless explicitly stated otherwise.</li>
+        </ul>
+      </div>
 
-      let mastered = JSON.parse(localStorage.getItem('engecon_mastered') || '{}');
+      <div class="box formula">
+        <div class="box-title">Key Formulas</div>
+        $$\text{Simple Interest: } F = P(1 + i \cdot n) \qquad \Big| \qquad \text{Compound Interest: } F = P(1 + i)^n$$
+      </div>
 
-      function syncCheckboxes() {
-        allChecks.forEach(cb => {
-          cb.checked = !!mastered[cb.dataset.module];
-        });
-        const count = Object.values(mastered).filter(Boolean).length;
-        const pct = Math.round((count / totalModules) * 100);
-        progressText.textContent = `${count} / ${totalModules} Modules (${pct}%)`;
-        progressBar.style.width = `${pct}%`;
-      }
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example (Machine Purchase)</div>
+        $FC = \$50,000$ today ($t=0, \downarrow$), Annual Income $= \$12,000$/yr at end of each year for $n = 6$ years ($t=1..6, \uparrow$), Salvage Value $SV = \$8,000$ at end of Year 6 ($t=6, \uparrow$). Notice at $t=6$, both the $12,000$ annual arrow and the $8,000$ salvage arrow point upward (total inflow at $t=6$ is $\$20,000$).
+      </div>
+    </section>
 
-      // Cutesy Sky-Blue Confetti & Mini Fireworks Engine
-      const canvas = document.getElementById('celebrationCanvas');
-      const ctx = canvas.getContext('2d');
-      let particles = [];
-      let animId = null;
+    <!-- MODULE 2 -->
+    <section class="module" id="m2">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 02 • Equivalence &amp; Shifting</span>
+          <h2>Standard Factors, Shifting Rules &amp; Equivalent Value $Eq(X)$</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m2', this)">Mark Mastered</button>
+      </div>
 
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        Standard factor tables are picky: $(P/A, i, n)$ only bundles a uniform row of arrows into a single lump sum sitting <strong>one year BEFORE the first arrow</strong>. Meanwhile, $(F/A, i, n)$ bundles them into a lump sum sitting <strong>right ON TOP of the last arrow</strong>. If your uniform series starts late (say at $t=4$), $(P/A)$ lands at $t=3$, and you must use $(P/F)$ to slide it back to $t=0$.
+      </div>
 
-      const palette = ['#38bdf8', '#0ea5e9', '#22d3ee', '#7dd3fc', '#a5f3fc', '#60a5fa', '#34d399'];
-      const cheers = [
-        '🩵 Module Mastered! Cash flows are making total sense now!',
-        '✨ Look at you conquering Engineering Economy! Keep going!',
-        '🌊 Smooth sailing through time-value-of-money math!',
-        '🎆 Boom! Another topic locked in — you’ve got this midterm!',
-        '🌟 Proud of you! That’s clean, trap-free mastery!',
-        '👑 Pure Engineering Economy pro energy!'
-      ];
+      <div class="box formula">
+        <div class="box-title">Core Equivalence Factor Equations</div>
+        $$F = P(F/P, i, n) = P(1+i)^n \qquad P = F(P/F, i, n) = F(1+i)^{-n}$$
+        $$P = A(P/A, i, n) = A\left[\frac{(1+i)^n - 1}{i(1+i)^n}\right] \qquad F = A(F/A, i, n) = A\left[\frac{(1+i)^n - 1}{i}\right]$$
+        $$\text{Factor Chaining (when a factor is missing from tables): } (F/G) = (F/P)(P/G) = (F/A)(A/G)$$
+      </div>
 
-      function showCutesyToast(text) {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        toast.className = 'dopamine-toast px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-xl border border-white/50 whitespace-nowrap';
-        toast.textContent = text;
-        container.innerHTML = '';
-        container.appendChild(toast);
-      }
+      <div class="box trap">
+        <div class="box-title">Critical Sign &amp; Boundary Rules (From Notes)</div>
+        <ul>
+          <li><strong>Counting $n$ for Uniform Series ($A$):</strong> $n$ equals the <strong>exact number of arrows</strong> in the series (or $\text{End Year} - \text{Start Year} + 1$). Example: arrows from $t=4$ to $t=7$ have $n = 7 - 4 + 1 = 4$ arrows.</li>
+          <li><strong>Sign Convention for $Eq(X)$ (Midterm Equivalence):</strong> In your instructor's $Eq(X)$ notation, the equivalent payment $X$ opposes the net cash flow to balance the diagram (or check arrow direction: if all costs are downward and $X$ is drawn upward, $Eq(X)$ sums upward arrows as $+$ and downward arrows as $-$). Always check whether $X$ is drawn $\uparrow$ or $\downarrow$!</li>
+          <li><strong>Adding Cash Flows Rule:</strong> You can only directly add/subtract two cash flows if they are at the <strong>same time point</strong> AND of the <strong>same payment type</strong> (e.g., Single + Single at $t=5$, or Annual + Annual over the exact same span).</li>
+        </ul>
+      </div>
 
-      function drawHeart(c, x, y, size) {
-        c.beginPath();
-        const topCurveHeight = size * 0.3;
-        c.moveTo(x, y + topCurveHeight);
-        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
-        c.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.3, x, y + size);
-        c.bezierCurveTo(x, y + (size + topCurveHeight) / 1.3, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
-        c.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
-        c.closePath();
-        c.fill();
-      }
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example (Shifted Uniform Series + Single Payments)</div>
+        Find $Eq(X)$ at $t = 0$ with $i = 8\%$ for: upward single $\$1,500$ at $t=8$, downward single $\$9,000$ at $t=9$, and downward uniform $\$3,000$/yr from $t=4$ to $t=7$ (4 arrows):
+        <ul>
+          <li>The 4-arrow series ($t=4..7$) has $P(A)$ at $t = 4 - 1 = 3$. Shift 3 years back to $t=0$: $-3000(P/A, 8\%, 4)(P/F, 8\%, 3)$.</li>
+          <li>Combine all terms at $t=0$:
+            $$Eq(X) = +1500(P/F, 8\%, 8) - 9000(P/F, 8\%, 9) - 3000(P/A, 8\%, 4)(P/F, 8\%, 3)$$
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      function drawStar(c, cx, cy, spikes, outerR, innerR) {
-        let rot = (Math.PI / 2) * 3;
-        let step = Math.PI / spikes;
-        c.beginPath();
-        c.moveTo(cx, cy - outerR);
-        for (let i = 0; i < spikes; i++) {
-          c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-          rot += step;
-          c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-          rot += step;
-        }
-        c.closePath();
-        c.fill();
-      }
+    <!-- MODULE 3 -->
+    <section class="module" id="m3">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 03 • Linearly Changing Cash Flows</span>
+          <h2>Arithmetic Gradients ($G$) &amp; Base Payments</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m3', this)">Mark Mastered</button>
+      </div>
 
-      function spawnBurst(x, y, count = 42, isFirework = false) {
-        const shapes = ['heart', 'star', 'ribbon', 'dot'];
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-          const speed = isFirework ? (3 + Math.random() * 5.5) : (2.5 + Math.random() * 6.5);
-          particles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - (isFirework ? 1.5 : 3.2),
-            gravity: isFirework ? 0.11 : 0.16,
-            drag: 0.965,
-            size: 5 + Math.random() * 6,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            shape: shapes[Math.floor(Math.random() * shapes.length)],
-            rotation: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.2,
-            alpha: 1,
-            decay: 0.014 + Math.random() * 0.01
-          });
-        }
-        if (!animId) animateParticles();
-      }
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        An arithmetic gradient increases (or decreases) by a fixed dollar step $G$ every year. Split every gradient problem into two separate layers: a flat rectangle of height <strong>Base Payment ($A$)</strong> for all $n$ years, plus a staircase triangle of step size <strong>$G$</strong> that is $0$ in Year 1 of the series, $1G$ in Year 2, $2G$ in Year 3, up to $(n-1)G$ in Year $n$.
+      </div>
 
-      function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.vx *= p.drag;
-          p.vy = p.vy * p.drag + p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rotation += p.vRot;
-          p.alpha -= p.decay;
+      <div class="box formula">
+        <div class="box-title">Gradient Formulas &amp; Decomposition</div>
+        $$P_G = G(P/G, i, n) = \frac{G}{i}\left[\frac{(1+i)^n - 1}{i(1+i)^n} - \frac{n}{(1+i)^n}\right] \qquad A_G = G(A/G, i, n) = G\left[\frac{1}{i} - \frac{n}{(1+i)^n - 1}\right]$$
+        $$\text{Increasing Series: } P_{\text{total}} = A_{\text{base}}(P/A, i, n) + G(P/G, i, n)$$
+        $$\text{Decreasing Series: } P_{\text{total}} = A_{\text{base}}(P/A, i, n) - G(P/G, i, n)$$
+      </div>
 
-          if (p.alpha > 0) {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.alpha);
-            ctx.fillStyle = p.color;
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rotation);
+      <div class="box trap">
+        <div class="box-title">3 Classic Gradient Traps</div>
+        <ol>
+          <li><strong>The $n$ Trap:</strong> Even though the first non-zero $G$ arrow appears in Year 2 of the series, <strong>$n$ is still the total number of years including the $0G$ year!</strong> Example: $0$ at $t=1$, $600$ at $t=2$, $1200$ at $t=3$, $1800$ at $t=4$, $2400$ at $t=5$, $3000$ at $t=6$ $\implies n = 6$ (NOT 5).</li>
+          <li><strong>Where $P_G$ Lands:</strong> $P_G$ lands <strong>two years before the $1G$ arrow</strong> (which is 1 year before the $0G$ base year). That means $P_A$ and $P_G$ land at the <strong>exact same tick</strong>, so you can shift them together in one bracket: $[A(P/A, i, n) \pm G(P/G, i, n)](P/F, i, \text{shift})$.</li>
+          <li><strong>Decreasing Gradient Sign:</strong> For a decreasing series (e.g., $3000, 2500, 2000\dots$), $A_{\text{base}}$ is the <em>first (largest)</em> arrow ($3000$), and you <strong>subtract</strong> $G(P/G, i, n)$.</li>
+        </ol>
+      </div>
 
-            if (p.shape === 'heart') {
-              drawHeart(ctx, 0, -p.size / 2, p.size * 1.25);
-            } else if (p.shape === 'star') {
-              drawStar(ctx, 0, 0, 5, p.size * 0.85, p.size * 0.38);
-            } else if (p.shape === 'ribbon') {
-              ctx.fillRect(-p.size * 0.7, -p.size * 0.3, p.size * 1.4, p.size * 0.6);
-            } else {
-              ctx.beginPath();
-              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.restore();
-          }
-        });
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example (Shifted Base + Gradient)</div>
+        Arrows start at $t=3$ with $\$2,000$, increasing by $G = \$700$/yr through $t=7$, at $i = 8\%$:
+        <ul>
+          <li>Count total years in the series from $t=3$ to $t=7$: $n = 7 - 3 + 1 = 5$ years.</li>
+          <li>Both $P_A$ and $P_G$ land at $t = 3 - 1 = 2$. Shift 2 years back to $t=0$:
+            $$Eq(X) = \big[2000(P/A, 8\%, 5) + 700(P/G, 8\%, 5)\big](P/F, 8\%, 2)$$
+          </li>
+        </ul>
+      </div>
+    </section>
 
-        particles = particles.filter(p => p.alpha > 0);
-        if (particles.length > 0) {
-          animId = requestAnimationFrame(animateParticles);
-        } else {
-          animId = null;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
+    <!-- MODULE 4 -->
+    <section class="module" id="m4">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 04 • Solving for Unknowns</span>
+          <h2>Finding Unknown $n$ &amp; Linear Interpolation</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m4', this)">Mark Mastered</button>
+      </div>
 
-      function triggerDopamineCelebration(checkboxEl, totalMastered) {
-        const rect = checkboxEl.getBoundingClientRect();
-        const originX = rect.left + rect.width / 2;
-        const originY = rect.top + rect.height / 2;
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        When you know $P$, $F$, and $i$, you isolate the factor value (say $(F/P, 6\%, n) = 1.625$). In your interest tables, $1.625$ sits somewhere between $n=8$ ($1.594$) and $n=9$ ($1.689$). Linear interpolation draws a straight line between those two table rows to find the exact fractional year.
+      </div>
 
-        spawnBurst(originX, originY, 44, false);
+      <div class="box formula">
+        <div class="box-title">Linear Interpolation Ratio Formula</div>
+        $$\frac{n - n_1}{n_2 - n_1} = \frac{f - f_1}{f_2 - f_1} \quad \Longrightarrow \quad n = n_1 + \left(\frac{f - f_1}{f_2 - f_1}\right)(n_2 - n_1)$$
+      </div>
 
-        setTimeout(() => {
-          const fwX = Math.min(window.innerWidth - 80, Math.max(80, originX + (Math.random() - 0.5) * 220));
-          const fwY = Math.max(90, originY - 110);
-          spawnBurst(fwX, fwY, 34, true);
-        }, 180);
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example</div>
+        $P = \$800$ grows to $F = \$1,300$ at $i = 6\%$. Find $n$:
+        <ol>
+          <li>$1300 = 800(F/P, 6\%, n) \implies \text{Factor} = \frac{1300}{800} = 1.625$.</li>
+          <li>From the $6\%$ table: at $n_1 = 8$, factor $f_1 = 1.594$; at $n_2 = 9$, factor $f_2 = 1.689$.</li>
+          <li>Interpolate:
+            $$\frac{8 - n}{8 - 9} = \frac{1.594 - 1.625}{1.594 - 1.689} \implies n = 8.32\text{ years (}\approx 8\text{ years and }4\text{ months)}$$
+          </li>
+        </ol>
+      </div>
 
-        const pill = checkboxEl.closest('label') || checkboxEl.closest('.toc-item');
-        if (pill) {
-          pill.classList.remove('pill-celebrate');
-          void pill.offsetWidth;
-          pill.classList.add('pill-celebrate');
-        }
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget">
+        <h4>Interactive Linear Interpolation Calculator</h4>
+        <div class="widget-grid">
+          <div><label>$n_1$ (or $i_1$)</label><input type="number" id="interp-x1" value="8" step="any"></div>
+          <div><label>Factor $f_1$</label><input type="number" id="interp-y1" value="1.594" step="any"></div>
+          <div><label>Target Factor $f$</label><input type="number" id="interp-y" value="1.625" step="any"></div>
+          <div><label>$n_2$ (or $i_2$)</label><input type="number" id="interp-x2" value="9" step="any"></div>
+          <div><label>Factor $f_2$</label><input type="number" id="interp-y2" value="1.689" step="any"></div>
+        </div>
+        <button class="calc-btn" onclick="calcInterp()">Interpolate Unknown</button>
+        <div class="calc-out" id="interp-out">Result: n = 8.3263</div>
+      </div>
+    </section>
 
-        if (totalMastered === totalModules) {
-          showCutesyToast('👑 8/8 ALL MODULES MASTERED! YOU ARE GOING TO CRUSH THIS MIDTERM! 🎆🩵');
-          setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 55, true), 250);
-          setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 55, true), 450);
-          setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70, true), 650);
-        } else {
-          const msg = cheers[Math.floor(Math.random() * cheers.length)];
-          showCutesyToast(msg);
-        }
-      }
+    <!-- MODULE 5 -->
+    <section class="module" id="m5">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 05 • Interest Rate Conversions</span>
+          <h2>Nominal ($r$) vs. Effective ($i_{\text{eff}}$) Interest Rates</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m5', this)">Mark Mastered</button>
+      </div>
 
-      allChecks.forEach(cb => {
-        cb.addEventListener('change', (e) => {
-          const isChecked = e.target.checked;
-          mastered[e.target.dataset.module] = isChecked;
-          localStorage.setItem('engecon_mastered', JSON.stringify(mastered));
-          syncCheckboxes();
-          if (isChecked) {
-            const count = Object.values(mastered).filter(Boolean).length;
-            triggerDopamineCelebration(e.target, count);
-          }
-        });
-      });
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        A <strong>Nominal rate ($r$)</strong> is a sticker rate that ignores compounding within the period (Waseem calls it "الربع الوهمي / الكذابي"). An <strong>Effective rate ($i_{\text{eff}}$)</strong> is the true interest earned or paid after interest-on-interest is applied. Always find the <strong>base effective rate per compounding period</strong> first ($i_{\text{cp}} = r / m$), then scale up or down to any target period!
+      </div>
 
-      resetProgress.addEventListener('click', () => {
-        mastered = {};
-        localStorage.removeItem('engecon_mastered');
-        syncCheckboxes();
-      });
-      syncCheckboxes();
+      <div class="box formula">
+        <div class="box-title">Golden Conversion Formulas</div>
+        $$\text{Compounding-Period Effective Rate: } i_{\text{cp}} = \frac{r}{m}$$
+        $$\text{Effective Rate for any period containing } k \text{ compounding periods: } i_{\text{eff}} = \left(1 + i_{\text{cp}}\right)^k - 1 = \left(1 + \frac{r}{m}\right)^k - 1$$
+        $$\text{Nominal Rate for any period containing } k \text{ compounding periods: } r_{\text{target}} = k \times i_{\text{cp}}$$
+      </div>
 
-      // 5. Instant Search Filter
-      const searchInput = document.getElementById('searchInput');
-      const clearSearch = document.getElementById('clearSearch');
-      const modules = document.querySelectorAll('.study-module');
-      const noResults = document.getElementById('noResults');
+      <div class="box trap">
+        <div class="box-title">Quick Identification &amp; Shortcut Rules</div>
+        <ul>
+          <li><strong>When is a stated rate already Effective?</strong> Either no compounding period is mentioned (e.g., "$12\%$ per quarter"), OR the compounding period equals the time unit (e.g., "$15\%$ per year compounded yearly").</li>
+          <li><strong>Waseem's "Up Multiply / Down Divide" Rule for Nominal Rates:</strong> Going from smaller to larger period (Month $\to$ Quarter $\to$ Semi-annual $\to$ Year), <strong>multiply</strong>; going from larger to smaller, <strong>divide</strong>.</li>
+          <li><strong>Smallest unit rule:</strong> The compounding period is always $\le$ the rate's time period (e.g., "Semi-annual compounded monthly" is valid; "Monthly compounded yearly" is invalid).</li>
+        </ul>
+      </div>
 
-      searchInput.addEventListener('input', () => {
-        const q = searchInput.value.trim().toLowerCase();
-        clearSearch.classList.toggle('hidden', q.length === 0);
-        let visibleCount = 0;
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example ($i = 18\%$ per year compounded monthly)</div>
+        <ol>
+          <li>Find base monthly effective rate: $i_{\text{month}} = \frac{18\%}{12} = 1.5\%$ per month.</li>
+          <li><strong>Effective rates ($k =$ months in target period):</strong>
+            <ul>
+              <li>Yearly ($k=12$): $i_{\text{eff, yr}} = (1 + 0.015)^{12} - 1 = \mathbf{19.56\%}$</li>
+              <li>Semi-annual ($k=6$): $i_{\text{eff, semi}} = (1 + 0.015)^{6} - 1 = \mathbf{9.34\%}$</li>
+              <li>Quarterly ($k=3$): $i_{\text{eff, Q}} = (1 + 0.015)^{3} - 1 = \mathbf{4.57\%}$</li>
+              <li>Monthly ($k=1$): $i_{\text{eff, M}} = (1 + 0.015)^{1} - 1 = \mathbf{1.50\%}$</li>
+            </ul>
+          </li>
+          <li><strong>Nominal rates ($k \times 1.5\%$):</strong> Yearly $= 18\%$, Semi-annual $= 9\%$, Quarterly $= 4.5\%$, Monthly $= 1.5\%$.</li>
+        </ol>
+      </div>
 
-        modules.forEach(mod => {
-          const match = mod.textContent.toLowerCase().includes(q);
-          mod.classList.toggle('hidden', !match);
-          if (match) visibleCount++;
-        });
-        noResults.classList.toggle('hidden', visibleCount > 0);
-      });
-
-      clearSearch.addEventListener('click', () => {
-        searchInput.value = '';
-        searchInput.dispatchEvent(new Event('input'));
-        searchInput.focus();
-      });
-
-      // 6. Calculator 1: Compound, Uniform & Gradient Solver
-      function updateTvmCalc() {
-        const P = parseFloat(document.getElementById('ee_p').value) || 0;
-        const A = parseFloat(document.getElementById('ee_a').value) || 0;
-        const G = parseFloat(document.getElementById('ee_g').value) || 0;
-        const iPct = parseFloat(document.getElementById('ee_i').value) || 0.0001;
-        const n = Math.max(1, parseInt(document.getElementById('ee_n').value, 10) || 1);
-
-        const i = iPct / 100;
-        const fp = Math.pow(1 + i, n);
-        const pf = 1 / fp;
-        const fa = (fp - 1) / i;
-        const pa = fa / fp;
-        const pg = (fp - i * n - 1) / (i * i * fp);
-        const ag = (1 / i) - (n / (fp - 1));
-        const fg = fa * ag;
-
-        const fSingleComp = P * fp;
-        const fSingleSimp = P * (1 + i * n);
-        const pSeriesGrad = A * pa + G * pg;
-        const fSeriesGrad = A * fa + G * fg;
-
-        document.getElementById('ee_tvm_out').innerHTML = `
-          <div class="p-2.5 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800">
-            <div class="text-slate-400">Single P → F (Compound vs Simple)</div>
-            <div class="font-bold text-sm text-sky-700 dark:text-sky-300">Comp: $${fSingleComp.toFixed(2)}</div>
-            <div class="text-[11px] text-slate-500">Simple: $${fSingleSimp.toFixed(2)} | (F/P)=${fp.toFixed(4)}</div>
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget">
+        <h4>Interactive Nominal &amp; Effective Interest Converter</h4>
+        <div class="widget-grid">
+          <div>
+            <label>Stated Rate (%)</label>
+            <input type="number" id="rate-val" value="18" step="any">
           </div>
-          <div class="p-2.5 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800">
-            <div class="text-slate-400">Series (A₁ + G) Present Worth P₀</div>
-            <div class="font-bold text-sm text-emerald-600 dark:text-emerald-300">$${pSeriesGrad.toFixed(2)}</div>
-            <div class="text-[11px] text-slate-500">(P/A)=${pa.toFixed(3)} | (P/G)=${pg.toFixed(3)}</div>
+          <div>
+            <label>Rate Period</label>
+            <select id="rate-period">
+              <option value="12" selected>Per Year (12 mo)</option>
+              <option value="6">Per Semi-Annual (6 mo)</option>
+              <option value="3">Per Quarter (3 mo)</option>
+              <option value="1">Per Month (1 mo)</option>
+            </select>
           </div>
-          <div class="p-2.5 rounded-xl bg-sky-50/80 dark:bg-abyss-925 border border-sky-200 dark:border-sky-800">
-            <div class="text-slate-400">Series (A₁ + G) Future Worth Fₙ</div>
-            <div class="font-bold text-sm text-cyan-700 dark:text-cyan-300">$${fSeriesGrad.toFixed(2)}</div>
-            <div class="text-[11px] text-slate-500">(F/A)=${fa.toFixed(3)} | (F/G)=${fg.toFixed(3)}</div>
+          <div>
+            <label>Compounded</label>
+            <select id="comp-period">
+              <option value="12">Yearly (12 mo)</option>
+              <option value="6">Semi-Annually (6 mo)</option>
+              <option value="3">Quarterly (3 mo)</option>
+              <option value="1" selected>Monthly (1 mo)</option>
+            </select>
           </div>
-        `;
-      }
-      ['ee_p', 'ee_a', 'ee_g', 'ee_i', 'ee_n'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateTvmCalc);
-      });
-      updateTvmCalc();
+        </div>
+        <button class="calc-btn" onclick="calcRates()">Compute All Rates</button>
+        <div class="calc-out" id="rate-out">Base compounding rate = 1.5000% per 1 month(s)</div>
+      </div>
+    </section>
 
-      // 7. Calculator 2: Nominal & Effective Interest Rate Converter
-      function updateRateCalc() {
-        const r = (parseFloat(document.getElementById('rate_r').value) || 0) / 100;
-        const statedMos = parseFloat(document.getElementById('rate_stated').value) || 12;
-        const cpMos = parseFloat(document.getElementById('rate_cp').value);
+    <!-- MODULE 6 -->
+    <section class="module" id="m6">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 06 • Project Evaluation I</span>
+          <h2>Present Worth ($PW$) &amp; Least Common Multiple (LCM)</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m6', this)">Mark Mastered</button>
+      </div>
 
-        const targets = [
-          { label: 'Yearly (12 mos)', mos: 12 },
-          { label: 'Semi-Annual (6 mos)', mos: 6 },
-          { label: 'Quarterly (3 mos)', mos: 3 },
-          { label: 'Monthly (1 mo)', mos: 1 }
-        ];
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        Present Worth ($PW$) discounts every single cash flow in a project back to $t = 0$ while keeping its <strong>true real-world sign</strong> (inflows $+$, outflows $-$). If you are comparing two machines that last 4 years and 8 years, comparing their raw $PW$ isn't fair—you must repeat the 4-year machine twice so both serve for the <strong>LCM = 8 years</strong>.
+      </div>
 
-        const outEl = document.getElementById('rate_out');
-        if (cpMos === 0) {
-          // Continuous compounding
-          outEl.innerHTML = targets.map(t => {
-            const rNom = r * (t.mos / statedMos);
-            const iEff = Math.exp(rNom) - 1;
-            return `
-              <div class="p-2.5 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800">
-                <div class="text-slate-400">${t.label}</div>
-                <div class="font-bold text-sm text-sky-700 dark:text-sky-300">Eff: ${(iEff * 100).toFixed(3)}%</div>
-                <div class="text-[11px] text-slate-500">Nom: ${(rNom * 100).toFixed(2)}% (cont.)</div>
-              </div>
-            `;
-          }).join('');
-          return;
-        }
+      <div class="box trap">
+        <div class="box-title">PW vs. $Eq(X)$ Sign Difference &amp; LCM Replacement Trap</div>
+        <ul>
+          <li><strong>Sign Rule for $PW$ (and $AW$):</strong> Keep the actual cash flow signs! Costs are <strong>negative ($-$)</strong>, incomes and salvage values are <strong>positive ($+$)</strong>. Pick the alternative with the <strong>highest (least negative)</strong> $PW$.</li>
+          <li><strong>LCM Cycle Overlap Trap:</strong> When repeating Project A ($n=4$) to reach $\text{LCM} = 8$, at $t = 4$ you receive the old machine's Salvage Value ($+SV$) AND pay the replacement machine's First Cost ($-FC$) on the same day! Net cash flow at $t=4$ is $+SV - FC$ (e.g., $+4000 - 10000 = -6000$).</li>
+        </ul>
+      </div>
 
-        const mStated = statedMos / cpMos;
-        if (mStated < 1) {
-          outEl.innerHTML = `<div class="col-span-full p-3 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-600 dark:text-rose-300 font-bold">⚠️ Impossible setup: Compounding Period (${cpMos} mos) cannot be larger than the stated rate period (${statedMos} mos)!</div>`;
-          return;
-        }
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example (Unequal Lives via LCM)</div>
+        Compare at $i = 15\%$:
+        <ul>
+          <li><strong>Project A ($n=4$):</strong> $FC = 10,000$, $MC = 3,000$/yr, $SV = 4,000$.</li>
+          <li><strong>Project B ($n=8$):</strong> $FC = 17,000$, $MC = 1,900$/yr, $SV = 8,000$.</li>
+        </ul>
+        <strong>Solution ($\text{LCM}(4, 8) = 8$ years — repeat A twice):</strong>
+        $$PW_A = -10000 - 3000(P/A, 15\%, 8) + (4000 - 10000)(P/F, 15\%, 4) + 4000(P/F, 15\%, 8) = -\$25,584$$
+        $$PW_B = -17000 - 1900(P/A, 15\%, 8) + 8000(P/F, 15\%, 8) = -\$22,910$$
+        <strong>Decision:</strong> Choose <strong>Project B</strong> because $-\$22,910 > -\$25,584$ (lower total present cost).
+      </div>
+    </section>
 
-        const iAtom = r / mStated; // Atom rate per CP
+    <!-- MODULE 7 -->
+    <section class="module" id="m7">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 07 • Perpetual &amp; Annual Analysis</span>
+          <h2>Capitalized Cost ($CC$, $n=\infty$) &amp; Annual Worth ($AW$)</h2>
+        </div>
+        <button class="master-btn" onclick="toggleMaster('m7', this)">Mark Mastered</button>
+      </div>
 
-        outEl.innerHTML = targets.map(t => {
-          const mTarget = t.mos / cpMos;
-          if (mTarget < 1) {
-            return `
-              <div class="p-2.5 rounded-xl bg-rose-500/10 dark:bg-abyss-925 border border-rose-300/60 dark:border-rose-800/60">
-                <div class="text-slate-400">${t.label}</div>
-                <div class="font-bold text-xs text-rose-500">Impossible (PP &lt; CP)</div>
-                <div class="text-[11px] text-slate-500">Nom: ${(iAtom * mTarget * 100).toFixed(2)}%</div>
-              </div>
-            `;
-          }
-          const rNom = iAtom * mTarget;
-          const iEff = Math.pow(1 + iAtom, mTarget) - 1;
-          return `
-            <div class="p-2.5 rounded-xl bg-cyan-50/70 dark:bg-abyss-925 border border-cyan-200 dark:border-sky-800">
-              <div class="text-slate-400">${t.label}</div>
-              <div class="font-bold text-sm text-sky-700 dark:text-sky-300">Eff: ${(iEff * 100).toFixed(3)}%</div>
-              <div class="text-[11px] text-slate-500">Nom: ${(rNom * 100).toFixed(2)}% (m=${mTarget})</div>
-            </div>
-          `;
-        }).join('');
-      }
-      ['rate_r', 'rate_stated', 'rate_cp'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateRateCalc);
-      });
-      updateRateCalc();
-    });
-  </script>
+      <div class="box eli5">
+        <div class="box-title">ELI5 Intuition</div>
+        <ul>
+          <li><strong>Capitalized Cost ($CC$):</strong> Present Worth of a project that lasts <strong>forever ($n = \infty$)</strong>, like a bridge or dam. If you put $P = A/i$ in the bank, the annual interest $P \cdot i$ pays $A$ forever without touching the principal.</li>
+          <li><strong>Annual Worth ($AW$):</strong> Smears every cost and revenue into an equal yearly paycheck/bill across one life cycle. Because every repeated cycle has the exact same yearly average, <strong>$AW$ NEVER needs LCM</strong> for unequal lives!</li>
+        </ul>
+      </div>
+
+      <div class="box formula">
+        <div class="box-title">Master Equations for $CC$ ($n=\infty$) and $AW$</div>
+        $$\text{Perpetual Uniform Series: } CC = P = \frac{A}{i} \qquad \Longleftrightarrow \qquad AW = P \cdot i$$
+        $$\text{Periodic Lump Sum every } k \text{ years forever: } A_{\text{equiv}} = F_{\text{periodic}}(A/F, i, k) \implies CC = \frac{F_{\text{periodic}}(A/F, i, k)}{i}$$
+        $$\text{Finite Project ($n$ years) repeated forever: } CC = \frac{AW_{\text{1 cycle}}}{i}$$
+      </div>
+
+      <div class="box trap">
+        <div class="box-title">Comparison Decision Matrix (From Final Summary Page)</div>
+        <table>
+          <thead>
+            <tr><th>Scenario</th><th>Present Worth ($PW$)</th><th>Annual Worth ($AW$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Equal Lives ($n_A = n_B$)</strong></td><td>Compute directly over $n$.</td><td>Compute directly over $n$.</td></tr>
+            <tr><td><strong>Unequal Lives ($n_A \neq n_B$)</strong></td><td><strong>MUST use LCM</strong> and repeat cycles.</td><td><strong>NO LCM needed!</strong> Evaluate 1 cycle each.</td></tr>
+            <tr><td><strong>Infinite Life ($n = \infty$)</strong></td><td><strong>Non-recurring:</strong> bring to $t=0$ via $(P/F)$.<br><strong>Recurring:</strong> convert to $A$, divide by $i$.</td><td><strong>Non-recurring:</strong> find $PW_0$, multiply by $i$.<br><strong>Recurring:</strong> just find $A$ per cycle!</td></tr>
+            <tr><td><strong>Finite $n$ vs. Infinite $\infty$</strong></td><td>Convert finite $n$ project to $AW$, then $CC = AW / i$.</td><td>Compare $AW_{\text{finite}}$ directly against $AW_{\infty}$.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box example">
+        <div class="box-title">Worked Notebook Example (Perpetual Project with Recurring &amp; Non-Recurring Flows)</div>
+        Find $CC$ at $i = 7\%$ for a perpetual project ($n = \infty$): $FC = 80,000$ ($t=0$), one-time Extra Cost $= 17,000$ at end of Year 6, Annual Maintenance $= 3,000$/yr forever, Extra Cost $= 15,000$ every 5 years forever, and Annual Income $= 2,000$/yr starting at end of Year 4 forever:
+        <ul>
+          <li><strong>Non-recurring at $t=0$:</strong> $-80000 - 17000(P/F, 7\%, 6)$</li>
+          <li><strong>Recurring forever:</strong> $-\frac{3000}{0.07} - \frac{15000(A/F, 7\%, 5)}{0.07} + \left(\frac{2000}{0.07}\right)(P/F, 7\%, 3)$</li>
+          <li>Sum all terms to get total $CC$.</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 3 -->
+      <div class="widget">
+        <h4>Interactive Engineering Economy Factor &amp; Project Evaluator</h4>
+        <div class="widget-grid">
+          <div><label>First Cost $FC$ ($)</label><input type="number" id="ec-fc" value="25000"></div>
+          <div><label>Annual Cost $OC$ ($/yr)</label><input type="number" id="ec-oc" value="3000"></div>
+          <div><label>Annual Income ($/yr)</label><input type="number" id="ec-inc" value="0"></div>
+          <div><label>Salvage Value $SV$ ($)</label><input type="number" id="ec-sv" value="6000"></div>
+          <div><label>Interest $i$ (%)</label><input type="number" id="ec-i" value="9" step="any"></div>
+          <div><label>Life $n$ (0 for $\infty$)</label><input type="number" id="ec-n" value="4"></div>
+        </div>
+        <button class="calc-btn" onclick="calcProject()">Calculate PW &amp; AW</button>
+        <div class="calc-out" id="proj-out">PW = -$30,455.34 | AW = -$9,405.00 / yr</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const modules = ['m1','m2','m3','m4','m5','m6','m7'];
+  const messages = [
+    "Great start! One module down — keep the momentum rolling!",
+    "Nice work! Cash flow timing is locked in.",
+    "Almost halfway there — gradients and shifting are no match for you!",
+    "Over halfway! You're cruising through Engineering Economy.",
+    "5/7 mastered! Nominal vs. Effective rates are officially conquered.",
+    "6/7 mastered! Just Capitalized Cost & AW left!",
+    "7/7 MASTERED! You are 100% exam-ready!"
+  ];
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  }
+
+  function setView(mode, btn) {
+    document.body.classList.remove('view-cram', 'view-formulas');
+    if (mode === 'cram') document.body.classList.add('view-cram');
+    if (mode === 'formulas') document.body.classList.add('view-formulas');
+    document.querySelectorAll('.toolbar .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function toggleMaster(id, btn) {
+    const card = document.getElementById(id);
+    const nav = document.getElementById('nav-' + id);
+    const isMastered = btn.classList.toggle('mastered');
+    btn.textContent = isMastered ? 'Mastered ✓' : 'Mark Mastered';
+    nav.classList.toggle('done', isMastered);
+
+    if (isMastered) {
+      card.classList.remove('celebrate');
+      void card.offsetWidth;
+      card.classList.add('celebrate');
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const count = document.querySelectorAll('.master-btn.mastered').length;
+    const pct = Math.round((count / modules.length) * 100);
+    document.getElementById('progress-text').textContent = `${count} / ${modules.length} Modules Mastered (${pct}%)`;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('encouragement').textContent = count > 0 ? messages[count - 1] : "Ready when you are — mark modules as mastered as you review!";
+  }
+
+  function calcInterp() {
+    const x1 = parseFloat(document.getElementById('interp-x1').value);
+    const y1 = parseFloat(document.getElementById('interp-y1').value);
+    const y  = parseFloat(document.getElementById('interp-y').value);
+    const x2 = parseFloat(document.getElementById('interp-x2').value);
+    const y2 = parseFloat(document.getElementById('interp-y2').value);
+    const x = x1 + ((y - y1) / (y2 - y1)) * (x2 - x1);
+    document.getElementById('interp-out').textContent = `Interpolated Value = ${x.toFixed(4)}`;
+  }
+
+  function calcRates() {
+    const r = parseFloat(document.getElementById('rate-val').value) / 100;
+    const rateMonths = parseFloat(document.getElementById('rate-period').value);
+    const compMonths = parseFloat(document.getElementById('comp-period').value);
+    if (compMonths > rateMonths) {
+      document.getElementById('rate-out').textContent = "Invalid: Compounding period cannot be larger than the rate period.";
+      return;
+    }
+    const m = rateMonths / compMonths;
+    const icp = r / m;
+    const effY = (Math.pow(1 + icp, 12 / compMonths) - 1) * 100;
+    const effS = (Math.pow(1 + icp, 6 / compMonths) - 1) * 100;
+    const effQ = (Math.pow(1 + icp, 3 / compMonths) - 1) * 100;
+    const effM = (Math.pow(1 + icp, 1 / compMonths) - 1) * 100;
+    document.getElementById('rate-out').innerHTML =
+      `Base i<sub>cp</sub> = ${(icp*100).toFixed(4)}% per ${compMonths} mo &nbsp;|&nbsp; ` +
+      `Effective: Year = ${effY.toFixed(2)}%, Semi = ${effS.toFixed(2)}%, Q = ${effQ.toFixed(2)}%, Month = ${effM.toFixed(2)}%`;
+  }
+
+  function calcProject() {
+    const fc = parseFloat(document.getElementById('ec-fc').value) || 0;
+    const oc = parseFloat(document.getElementById('ec-oc').value) || 0;
+    const inc = parseFloat(document.getElementById('ec-inc').value) || 0;
+    const sv = parseFloat(document.getElementById('ec-sv').value) || 0;
+    const i = (parseFloat(document.getElementById('ec-i').value) || 0) / 100;
+    const n = parseFloat(document.getElementById('ec-n').value) || 0;
+    const netA = inc - oc;
+
+    if (n === 0) {
+      const pw = -fc + (netA / i);
+      const aw = -fc * i + netA;
+      document.getElementById('proj-out').textContent = `Perpetual (n = ∞): CC (PW) = $${pw.toFixed(2)} | AW = $${aw.toFixed(2)} / yr`;
+    } else {
+      const pf = Math.pow(1 + i, -n);
+      const pa = (1 - pf) / i;
+      const ap = i / (1 - pf);
+      const af = i / (Math.pow(1 + i, n) - 1);
+      const pw = -fc + netA * pa + sv * pf;
+      const aw = -fc * ap + netA + sv * af;
+      document.getElementById('proj-out').textContent = `Finite (n = ${n}): PW = $${pw.toFixed(2)} | AW = $${aw.toFixed(2)} / yr`;
+    }
+  }
+</script>
 </body>
-</html>
+</html> 
